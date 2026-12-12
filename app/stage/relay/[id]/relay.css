@@ -1,0 +1,235 @@
+/* Releul: cele trei acte, podul, contribuțiile. */
+.rl {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 22px;
+}
+.rl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+.rl-title {
+  margin: 10px 0 0;
+  font-size: 124px;
+}
+.rl-kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.rl-window {
+  text-align: right;
+  display: grid;
+  gap: 8px;
+  justify-items: end;
+}
+.rl-window .st-mono {
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.rl-window p {
+  margin: 0;
+  font-size: 24px;
+  color: var(--muted);
+}
+
+/* ── Cele trei acte ── */
+.rl-acts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.rl-act {
+  padding: 18px 26px 20px;
+  transition:
+    border-color 300ms ease-out,
+    background-color 300ms ease-out;
+}
+.rl-act-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rl-act h3 {
+  margin: 6px 0 4px;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.rl-act p {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.rl-act-state {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.rl-act[data-state="acum"] {
+  border-color: var(--ruby);
+}
+.rl-act[data-state="acum"] .rl-act-state {
+  color: var(--ruby);
+}
+.rl-act[data-state="gata"] .rl-act-state {
+  color: var(--green);
+}
+.rl-act[data-state="urmeaza"] h3 {
+  color: var(--muted);
+}
+
+/* ── Podul și contribuțiile ── */
+.rl-main {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 640px;
+  gap: 28px;
+}
+.rl-bridge {
+  min-height: 0;
+  padding: 24px 32px 28px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+}
+.rl-ends {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+.rl-end h2 {
+  margin: 0;
+  font-size: 64px;
+}
+.rl-end p {
+  margin: 4px 0 0;
+  font-size: 24px;
+  color: var(--muted);
+}
+.rl-end[data-side="right"] {
+  text-align: right;
+}
+.rl-arc {
+  flex: 1;
+  height: 56px;
+  align-self: center;
+}
+.rl-arc path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+}
+.rl-bridge .st-lane-track {
+  height: 56px;
+}
+.rl-bridge .st-lane-count .st-display {
+  font-size: 64px;
+}
+.rl-bridge .st-lane-name {
+  font-size: 28px;
+}
+.rl-bridge .st-key {
+  height: 76px;
+}
+.rl-bridge .st-key-open .st-display {
+  font-size: 44px;
+}
+.rl-bridge .st-key-closed,
+.rl-bridge .st-key-open {
+  font-size: 24px;
+}
+
+.rl-feed {
+  min-height: 0;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.rl-feed-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.rl-feed ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+.rl-feed li {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.rl-feed li:first-child {
+  border-top: 0;
+}
+.rl-mark {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--green);
+}
+.rl-feed li[data-kind="respinsa"] .rl-mark,
+.rl-feed li[data-kind="respinsa"] .rl-what {
+  color: var(--ruby);
+}
+.rl-feed li[data-kind="pitch"] .rl-mark,
+.rl-feed li[data-kind="brief"] .rl-mark {
+  color: var(--gold);
+}
+.rl-what {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rl-dir {
+  font-family: var(--mono);
+  font-size: 19px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.rl-feed-empty {
+  margin: auto 0;
+  font-size: 28px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.rl-feed-foot {
+  margin: 10px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 20px;
+  color: var(--muted);
+}
+.rl-empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}

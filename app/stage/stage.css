@@ -1,0 +1,511 @@
+/* FAIMA · ecranele de scenă (laptopul B).
+   Fonturile stau local, în public/stage/fonts, ca demo-ul să nu depindă de internet.
+   Anton, Figtree și IBM Plex Mono sunt sub licența SIL OFL 1.1 (Google Fonts). */
+
+/* Anton 400 · latin-ext */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/stage/fonts/anton-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Anton 400 · latin */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/stage/fonts/anton-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Figtree 400-800 · latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: block;
+  src: url(/stage/fonts/figtree-400-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Figtree 400-800 · latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: block;
+  src: url(/stage/fonts/figtree-400-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 400 · latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 400 · latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 500 · latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 500 · latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 600 · latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 600 · latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Pe scenă nu arătăm insigna și fereastra de erori ale Next.js din modul dev. */
+nextjs-portal {
+  display: none !important;
+}
+
+/* ───────── Baza: culori, fonturi, cadrul 16:9 ───────── */
+.st-root {
+  --bg: #121019;
+  --panel: #1b1824;
+  --line: #2e2a3a;
+  --ink: #eeebf4;
+  --muted: #a49fb3;
+  --ruby: #ff4d61;
+  --gold: #e2b54a;
+  --green: #7fd497;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 28px;
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+}
+.st-root *,
+.st-root *::before,
+.st-root *::after {
+  box-sizing: border-box;
+}
+
+/* Pânza are mereu 1920×1080 și e scalată ca să încapă în fereastră: arată la fel pe orice proiector. */
+.st-canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  margin: -540px 0 0 -960px;
+  transform-origin: center center;
+  display: grid;
+  grid-template-rows: 88px minmax(0, 1fr);
+}
+.st-canvas[data-ready="false"] {
+  visibility: hidden;
+}
+
+.st-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+}
+.st-logo {
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+}
+.st-logo i {
+  font-style: normal;
+  color: var(--ruby);
+}
+.st-meta {
+  display: flex;
+  gap: 32px;
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.st-notice {
+  color: var(--green);
+}
+.st-body {
+  min-height: 0;
+  padding: 0 64px 48px;
+}
+/* Pe proiector, cursorul dispare după câteva secunde fără mișcare. */
+.st-root[data-idle="true"],
+.st-root[data-idle="true"] * {
+  cursor: none !important;
+}
+
+/* Zonele ascunse pentru ecranul anterior și următor (merg și tastele ← →, PageUp, PageDown). */
+.st-nav {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 72px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 40px;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 120ms ease-out;
+}
+.st-nav[data-side="prev"] {
+  left: 0;
+}
+.st-nav[data-side="next"] {
+  right: 0;
+}
+.st-nav:hover,
+.st-nav:focus-visible {
+  opacity: 0.45;
+  outline: none;
+}
+.st-nav:active {
+  opacity: 0.9;
+}
+.st-nav:disabled {
+  display: none;
+}
+
+/* ───────── Piese comune ───────── */
+.st-display {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+}
+.st-mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+.st-label {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.st-muted {
+  color: var(--muted);
+}
+.st-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+
+/* Eticheta de proveniență: fiecare cifră spune dacă e observată, estimată sau simulată. */
+.st-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.st-tag[data-kind="simulat"] {
+  color: var(--ruby);
+}
+.st-tag[data-kind="observat"] {
+  color: var(--green);
+}
+.st-tag[data-kind="estimat"] {
+  color: var(--gold);
+}
+
+/* ───────── Banda releului: o direcție, cu pragul ei ───────── */
+.st-lane {
+  --lane: var(--ruby);
+  display: grid;
+  gap: 10px;
+}
+.st-lane[data-dir="IT_RO"] {
+  --lane: var(--gold);
+}
+.st-lane-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  height: 62px;
+}
+.st-lane[data-dir="IT_RO"] .st-lane-head {
+  flex-direction: row-reverse;
+}
+.st-lane[data-flip="true"] .st-lane-head {
+  order: 2;
+  align-items: flex-start;
+}
+.st-lane-name {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.st-lane-name b {
+  color: var(--lane);
+  font-weight: 700;
+  padding: 0 6px;
+}
+.st-lane-count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  line-height: 1;
+}
+.st-lane-count .st-display {
+  font-size: 72px;
+  line-height: 0.85;
+  min-width: 1.1ch;
+  text-align: right;
+  transition: color 300ms ease-out;
+}
+.st-lane[data-done="true"] .st-lane-count .st-display {
+  color: var(--lane);
+}
+.st-lane-count .st-mono {
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.st-lane-track {
+  position: relative;
+  height: 62px;
+  border-radius: 14px;
+  background: #0b0a10;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.st-lane-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--lane);
+  transform-origin: left center;
+  will-change: transform;
+}
+.st-lane[data-dir="IT_RO"] .st-lane-fill {
+  transform-origin: right center;
+}
+/* Scândurile podului: câte una pentru fiecare contribuție până la prag. */
+.st-lane-planks {
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent calc(100% / var(--n) - 4px),
+    var(--bg) calc(100% / var(--n) - 4px),
+    var(--bg) calc(100% / var(--n))
+  );
+}
+
+/* ───────── Tablierul: cele două benzi și cheia de boltă (finalul comun) ───────── */
+.st-deck {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* Cheia de boltă stă închisă până când ambele benzi ating pragul. */
+.st-key {
+  position: relative;
+  height: 84px;
+  flex: none;
+}
+.st-key > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  border-radius: 14px;
+  transition:
+    opacity 320ms ease-out,
+    transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.st-key-closed {
+  border: 1.5px dashed var(--line);
+  font-size: 28px;
+  color: var(--muted);
+}
+.st-key-closed b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.st-key-open {
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 28px;
+  font-weight: 600;
+  opacity: 0;
+  transform: scale(0.97);
+}
+.st-key-open .st-display {
+  font-size: 52px;
+  line-height: 1;
+}
+.st-key[data-open="true"] .st-key-closed {
+  opacity: 0;
+}
+.st-key[data-open="true"] .st-key-open {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-key > div {
+    transition: opacity 200ms ease;
+    transform: none !important;
+  }
+}
+
+/* ───────── Butonul de scenă: răspunde la apăsare, nu la eliberare ───────── */
+.st-btn {
+  appearance: none;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: 14px 26px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 100ms ease-out,
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+.st-btn:hover,
+.st-btn:focus-visible {
+  background: var(--ink);
+  color: var(--bg);
+  outline: none;
+}
+.st-btn:active {
+  transform: scale(0.97);
+}
+.st-btn[data-tone="ruby"] {
+  border-color: var(--ruby);
+  background: var(--ruby);
+  color: var(--bg);
+}
+.st-btn[data-size="small"] {
+  font-size: 22px;
+  padding: 9px 18px;
+  border-width: 1.5px;
+  border-radius: 10px;
+}
+.st-btn[data-on="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.st-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ───────── Lista tastelor de demo (tasta H) ───────── */
+.st-help {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgba(18, 16, 25, 0.82);
+}
+.st-help-panel {
+  width: 1040px;
+  padding: 36px 44px 40px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.st-help dl {
+  margin: 22px 0 0;
+  display: grid;
+  gap: 12px;
+}
+.st-help dl > div {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 24px;
+  color: var(--muted);
+}
+.st-help dl > div[data-own="true"] {
+  color: var(--ink);
+}
+.st-help dt {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.st-help dd {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.25;
+}

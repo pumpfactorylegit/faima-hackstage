@@ -1,0 +1,134 @@
+/* Intro: începutul românesc lângă continuarea italiană. */
+.in {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 800px;
+  gap: 64px;
+  align-items: stretch;
+}
+.in-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 36px;
+}
+/* Majusculele cu diacritice (Î, Ă) au nevoie de mai mult loc între rânduri. */
+.in-phrase {
+  margin: 0;
+  font-size: 112px;
+  line-height: 1.07;
+}
+.in-phrase span {
+  display: block;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: in-rise 700ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.in-phrase span:nth-child(2) {
+  animation-delay: 450ms;
+}
+.in-phrase span:nth-child(3) {
+  animation-delay: 900ms;
+  color: var(--ruby);
+}
+@keyframes in-rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.in-lede {
+  margin: 0;
+  max-width: 880px;
+  font-size: 32px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.in-lede b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.in-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.in-right {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  padding: 8px 0 0;
+}
+.in-clip {
+  --tone: var(--ruby);
+  padding: 30px 30px 32px;
+  display: flex;
+  flex-direction: column;
+}
+.in-clip[data-market="IT"] {
+  --tone: var(--gold);
+  margin-top: 96px;
+}
+.in-clip[data-market="RO"] {
+  margin-bottom: 96px;
+}
+.in-clip h2 {
+  margin: 18px 0 6px;
+  font-size: 108px;
+}
+.in-role {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.in-wave {
+  margin: auto 0 0;
+  width: 100%;
+  height: 150px;
+  display: block;
+}
+.in-wave rect {
+  fill: var(--tone);
+}
+.in-wave rect[data-open="true"] {
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+.in-time {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0 22px;
+  font-family: var(--mono);
+  font-size: 20px;
+  color: var(--muted);
+}
+.in-does {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.in-why {
+  margin: 10px 0 0;
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .in-phrase span {
+    transform: none;
+    animation-name: in-fade;
+  }
+  @keyframes in-fade {
+    to {
+      opacity: 1;
+    }
+  }
+}

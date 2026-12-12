@@ -1,0 +1,307 @@
+/* „Podul de azi”: ecranul-vedetă. Pânza are 1920×1080, sub bara de 88 px. */
+.br {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 300px;
+  gap: 24px;
+}
+.br-loading {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+/* ── Capul: titlul și ziua din sezon ── */
+.br-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+.br-title {
+  margin: 10px 0 14px;
+  font-size: 124px;
+}
+.br-sub {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.br-sub .st-muted {
+  font-weight: 400;
+}
+.br-day {
+  text-align: right;
+}
+.br-day-num {
+  margin: 10px 0 14px;
+  font-size: 124px;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.br-day-num small {
+  font-size: 60px;
+  color: var(--muted);
+  margin-left: 14px;
+}
+.br-day p {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+}
+.br-offline {
+  color: var(--ruby);
+}
+
+/* ── Podul: două maluri și tablierul cu cele două benzi ── */
+.br-hero {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 380px minmax(0, 1fr) 380px;
+  gap: 44px;
+}
+.br-pier {
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+}
+.br-pier[data-side="right"] {
+  text-align: right;
+  align-items: flex-end;
+}
+.br-pier h2 {
+  margin: 0;
+  font-size: 88px;
+}
+.br-pier-verb {
+  margin: 8px 0 0;
+  font-size: 28px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.br-people {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.br-people li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.br-pier[data-side="right"] .br-people li {
+  flex-direction: row-reverse;
+}
+.br-people li span {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.br-people li[data-missing="true"] {
+  color: var(--ruby);
+}
+.br-pier .st-tag {
+  margin-top: 18px;
+  align-self: flex-start;
+}
+.br-pier[data-side="right"] .st-tag {
+  align-self: flex-end;
+}
+
+/* ── Jos: anul și Radarul ── */
+.br-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  gap: 28px;
+}
+.br-foot .st-card {
+  padding: 26px 30px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.br-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.br-season {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1.14fr);
+  gap: 32px;
+}
+
+/* Câte zile pe an: aceeași scară de 365 de zile pentru toate. */
+.br-year {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.br-year-row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+}
+.br-year-name {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.br-year-track {
+  position: relative;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.br-year-bar {
+  height: 100%;
+  min-width: 5px;
+  border-radius: 6px;
+  background: var(--muted);
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  position: relative;
+}
+.br-year-note {
+  font-family: var(--mono);
+  font-size: 24px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.br-year-row[data-full="true"] .br-year-bar {
+  background: var(--ruby);
+  flex: 1;
+  padding-right: 16px;
+}
+.br-year-row[data-full="true"] .br-year-note {
+  color: var(--bg);
+  font-weight: 600;
+}
+.br-year-today {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 6px;
+  margin-left: -3px;
+  border-radius: 3px;
+  background: var(--ink);
+}
+.br-year-extra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  font-size: 21px;
+  line-height: 1.2;
+  color: var(--muted);
+}
+.br-year-extra i {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.br-year-extra b {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.br-next {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 32px;
+  border-left: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.br-next li {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.br-next-day {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.br-next-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.br-next[data-long="true"] .br-next-title {
+  font-size: 26px;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.br-next-note {
+  grid-column: 2;
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.br-radar-rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.br-radar-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.br-radar-row .st-mono {
+  font-size: 28px;
+  font-weight: 500;
+}
+.br-radar-foot {
+  margin: 10px 0 0;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--muted);
+}

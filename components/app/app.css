@@ -1,0 +1,2427 @@
+/* FAIMA · aplicația /app (laptopul B). Același limbaj ca scena: noaptea FAIMA, Anton, Figtree, IBM Plex Mono.
+   Fonturile sunt locale (public/stage/fonts), deci aplicația merge fără internet. Licență: SIL OFL 1.1.
+   Mobil întâi (375 px), apoi 900 px și peste. Mișcarea e doar la ofertă, ștampilă, cifre și bare. */
+
+/* Anton 400 · latin-ext */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/stage/fonts/anton-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Anton 400 · latin */
+@font-face {
+  font-family: 'Anton';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/stage/fonts/anton-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Figtree 400-800 · latin-ext */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: block;
+  src: url(/stage/fonts/figtree-400-800-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Figtree 400-800 · latin */
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: block;
+  src: url(/stage/fonts/figtree-400-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 400 · latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-400-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 400 · latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-400-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 500 · latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 500 · latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-500-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* IBM Plex Mono 600 · latin-ext */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-600-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* IBM Plex Mono 600 · latin */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 600;
+  font-display: block;
+  src: url(/stage/fonts/ibm-plex-mono-600-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+.fa {
+  --bg: #121019;
+  --panel: #1b1824;
+  --panel-2: #231f2e;
+  --line: #2e2a3a;
+  --ink: #eeebf4;
+  --muted: #a49fb3;
+  --faint: #6f6a80;
+  --ruby: #ff4d61;
+  --gold: #e2b54a;
+  --green: #7fd497;
+  --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --pad: 16px;
+
+  flex: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+.fa *,
+.fa *::before,
+.fa *::after {
+  box-sizing: border-box;
+}
+.fa :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* Insigna și fereastra de erori Next.js nu au ce căuta în demo. */
+nextjs-portal {
+  display: none !important;
+}
+
+/* ───────── Antetul și navigarea pe roluri ───────── */
+.fa-top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(18, 16, 25, 0.84);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-bottom: 1px solid var(--line);
+}
+.fa-top-in {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px var(--pad) 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.fa-logo {
+  font-family: var(--display);
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.fa-logo i {
+  font-style: normal;
+  color: var(--ruby);
+}
+.fa-day {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fa-nav {
+  order: 3;
+  width: 100%;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fa-nav::-webkit-scrollbar {
+  display: none;
+}
+.fa-nav a {
+  flex: 1 0 auto;
+  padding: 9px 12px;
+  border-radius: 999px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--muted);
+  text-decoration: none;
+  transition:
+    background-color 120ms ease-out,
+    color 120ms ease-out;
+}
+.fa-nav a:hover {
+  color: var(--ink);
+}
+.fa-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+.fa-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px var(--pad) 48px;
+}
+
+/* ───────── Piese comune ───────── */
+.fa-h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(42px, 9.5vw, 76px);
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.fa-h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.fa-lede {
+  margin: 10px 0 0;
+  max-width: 62ch;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.fa-lede b {
+  color: var(--ink);
+  font-weight: 700;
+}
+.fa-note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.fa-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 18px;
+}
+.fa-sub {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fa-mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Eticheta fiecărei cifre: observat, estimat, simulat, exemplu. La fel peste tot. */
+.fa-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px 2px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--muted);
+}
+.fa-tag[data-kind="simulat"] {
+  color: var(--ruby);
+}
+.fa-tag[data-kind="observat"],
+.fa-tag[data-kind="AI live"] {
+  color: var(--green);
+}
+.fa-tag[data-kind="estimat"],
+.fa-tag[data-kind="exemplu"] {
+  color: var(--gold);
+}
+
+/* Butonul: răspunde la apăsare, spune exact ce face. */
+.fa-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 100ms ease-out,
+    background-color 120ms ease-out,
+    border-color 120ms ease-out,
+    color 120ms ease-out;
+}
+.fa-btn:hover {
+  border-color: var(--ink);
+}
+.fa-btn:active {
+  transform: scale(0.97);
+}
+.fa-btn[data-tone="primary"] {
+  border-color: var(--ruby);
+  background: var(--ruby);
+  color: #1a0b0f;
+}
+.fa-btn[data-tone="primary"]:hover {
+  background: #ff6375;
+  border-color: #ff6375;
+}
+.fa-btn[data-on="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.fa-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+  transform: none;
+}
+.fa-btn[data-wide="true"] {
+  width: 100%;
+}
+.fa-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Ștampila: elementul-semnătură. Cade o dată, apoi stă. */
+.fa-stamp {
+  display: inline-block;
+  padding: 7px 12px 5px;
+  border: 3px solid currentColor;
+  border-radius: 9px;
+  font-family: var(--display);
+  font-size: 21px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  transform: rotate(-8deg);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+  animation: fa-stamp 180ms ease-out both;
+}
+.fa-stamp[data-tone="ok"] {
+  color: var(--green);
+}
+.fa-stamp[data-tone="no"] {
+  color: var(--ruby);
+}
+.fa-stamp[data-tone="gold"] {
+  color: var(--gold);
+}
+.fa-stamp[data-tone="wait"] {
+  color: var(--muted);
+  animation-delay: 430ms;
+}
+.fa-stamp[data-size="big"] {
+  font-size: clamp(26px, 5.4vw, 40px);
+  padding: 10px 18px 8px;
+  border-width: 4px;
+}
+@keyframes fa-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-8deg) scale(1.6);
+  }
+}
+
+/* Versiunea: chip-ul se întoarce când oferta se schimbă. */
+.fa-version {
+  display: inline-block;
+  padding: 3px 12px 4px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.fa-version span {
+  display: inline-block;
+  animation: fa-flip 350ms ease-out both;
+}
+@keyframes fa-flip {
+  from {
+    opacity: 0;
+    transform: perspective(300px) rotateX(90deg);
+  }
+}
+
+/* ───────── Pagina de start: alegi rolul ───────── */
+.fa-home {
+  display: grid;
+  gap: 28px;
+}
+.fa-roles {
+  display: grid;
+  gap: 12px;
+}
+.fa-role {
+  display: grid;
+  gap: 6px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 140ms ease-out,
+    transform 100ms ease-out;
+}
+.fa-role:hover {
+  border-color: var(--ink);
+}
+.fa-role:active {
+  transform: scale(0.985);
+}
+.fa-role b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.fa-role span {
+  font-size: 16.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.fa-role em {
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 15px;
+  font-weight: 700;
+}
+.fa-today {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 15.5px;
+  color: var(--muted);
+}
+.fa-today b {
+  color: var(--ink);
+}
+
+/* ───────── Pașii brandului ───────── */
+.fa-steps {
+  display: flex;
+  gap: 6px;
+  margin: 0 calc(var(--pad) * -1) 22px;
+  padding: 0 var(--pad) 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fa-steps::-webkit-scrollbar {
+  display: none;
+}
+.fa-steps button {
+  appearance: none;
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease-out,
+    color 120ms ease-out,
+    background-color 120ms ease-out;
+}
+.fa-steps button[aria-current="step"] {
+  border-color: var(--ink);
+  background: var(--panel);
+  color: var(--ink);
+}
+.fa-steps button i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--faint);
+  transition:
+    background-color 200ms ease-out,
+    border-color 200ms ease-out;
+}
+.fa-steps button[data-done="true"] i {
+  background: var(--green);
+  border-color: var(--green);
+}
+.fa-step {
+  display: grid;
+  gap: 22px;
+}
+.fa-step-head {
+  display: grid;
+  gap: 6px;
+}
+.fa-step-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fa-cols {
+  display: grid;
+  gap: 16px;
+}
+.fa-stack {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.fa-step-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.fa-alert {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1.5px solid var(--ruby);
+  border-radius: 12px;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ruby);
+}
+
+/* Cifra mare (totalul, numărătoarea). */
+.fa-figure {
+  display: grid;
+  gap: 4px;
+}
+.fa-figure-num {
+  font-family: var(--display);
+  font-size: clamp(54px, 13vw, 96px);
+  line-height: 0.95;
+  white-space: nowrap;
+  color: var(--gold);
+  transition: color 240ms ease-out;
+}
+.fa-figure[data-over="true"] .fa-figure-num,
+.fa-figure[data-over="true"] .fa-figure-line {
+  color: var(--ruby);
+}
+.fa-figure[data-good="true"] .fa-figure-num {
+  color: var(--green);
+}
+.fa-figure-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 240ms ease-out;
+}
+
+/* Echipa propusă în Bursă și „de ce echipa asta”. */
+.fa-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fa-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 14px 7px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  font-size: 18px;
+  font-weight: 800;
+  animation: fa-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-chip small {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.fa-chip[data-later="true"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+.fa-why {
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-left: 4px solid var(--green);
+  border-radius: 4px 14px 14px 4px;
+  background: rgba(127, 212, 151, 0.07);
+  animation: fa-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-why p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+@keyframes fa-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.fa-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--faint);
+}
+.fa-path span[data-on="true"] {
+  color: var(--ink);
+}
+.fa-path i {
+  flex: 0 0 18px;
+  height: 1.5px;
+  background: var(--line);
+}
+
+/* Aprobările pe versiune. Când oferta se schimbă, bifele cad pe rând, de la dreapta. */
+.fa-approvals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.fa-appr {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 220ms ease-out,
+    transform 100ms ease-out;
+  transition-delay: calc(var(--rev, 0) * 80ms), 0ms;
+}
+.fa-appr:active {
+  transform: scale(0.97);
+}
+.fa-appr:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+.fa-appr[data-on="true"] {
+  border-color: var(--green);
+  transition-delay: 0ms;
+}
+.fa-check {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--green);
+  color: var(--bg);
+  font-size: 15px;
+  font-weight: 800;
+  opacity: 0;
+  transform: scale(0.5);
+  transition:
+    opacity 180ms ease-in,
+    transform 180ms ease-in;
+  transition-delay: calc(var(--rev, 0) * 80ms);
+}
+.fa-appr[data-on="true"] .fa-check {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 140ms ease-out,
+    transform 180ms cubic-bezier(0.2, 1.4, 0.4, 1);
+  transition-delay: 0ms;
+}
+.fa-stages {
+  display: grid;
+  gap: 10px;
+}
+.fa-stage {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 220ms ease-out;
+}
+.fa-stage[data-done="true"] {
+  border-color: var(--green);
+}
+.fa-stage b {
+  font-size: 17px;
+}
+.fa-stage span {
+  display: block;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.fa-stage-count {
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.fa-stage[data-done="true"] .fa-stage-count {
+  color: var(--green);
+}
+.fa-stage-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--faint);
+}
+.fa-stage[data-done="true"] .fa-stage-dot {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+/* ───────── Oferta care pleacă spre fiecare artist ───────── */
+.fa-offer {
+  display: grid;
+  gap: 14px;
+}
+.fa-offer-brand {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.fa-offer-brand strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 44px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.fa-offer-rows {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+/* Trunchiul din care pleacă liniile spre fiecare artist. */
+.fa-offer-rows::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 42px;
+  bottom: 42px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--line);
+}
+.fa-offer-aside {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.fa-offer-row {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+}
+/* Linia de la brand la artist: se desenează când pleacă oferta. */
+.fa-wire {
+  position: relative;
+  height: 3px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.fa-wire i {
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 200ms ease-out;
+}
+.fa-offer-row:not([data-status="none"]) .fa-wire i {
+  transform: scaleX(1);
+}
+.fa-offer-row[data-status="acceptata"] .fa-wire i {
+  background: var(--green);
+}
+.fa-offer-row[data-status="refuzata"] .fa-wire i {
+  background: var(--ruby);
+}
+.fa-seat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  min-height: 84px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  transition:
+    border-color 220ms ease-out,
+    opacity 220ms ease-out;
+}
+.fa-offer-row[data-status="none"] .fa-seat {
+  opacity: 0.6;
+}
+.fa-offer-row[data-status="trimisa"] .fa-seat {
+  border-color: var(--gold);
+}
+.fa-offer-row[data-status="acceptata"] .fa-seat {
+  border-color: var(--green);
+}
+.fa-offer-row[data-status="refuzata"] .fa-seat {
+  border-color: var(--ruby);
+  animation: fa-shake 300ms ease-in-out both;
+}
+@keyframes fa-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  17%,
+  50%,
+  83% {
+    transform: translateX(-6px);
+  }
+  33%,
+  67% {
+    transform: translateX(6px);
+  }
+}
+.fa-seat-name {
+  position: relative;
+  justify-self: start;
+  font-family: var(--display);
+  font-size: 34px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.fa-seat-name[data-swap="true"] {
+  animation: fa-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* Refuzul: după tremur, o linie taie numele. */
+.fa-offer-row[data-status="refuzata"] .fa-seat-name {
+  color: var(--muted);
+}
+.fa-offer-row[data-status="refuzata"] .fa-seat-name::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 52%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--ruby);
+  transform-origin: left center;
+  animation: fa-strike 250ms 300ms ease-out both;
+}
+@keyframes fa-strike {
+  from {
+    transform: scaleX(0);
+  }
+}
+.fa-seat-role {
+  grid-column: 1;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.fa-seat-stamp {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 96px;
+  display: flex;
+  justify-content: flex-end;
+}
+.fa-seat-wait {
+  font-size: 13.5px;
+  color: var(--faint);
+}
+.fa-offer-count {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.fa-offer-count b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 54px;
+  line-height: 1;
+  transition: color 240ms ease-out;
+}
+.fa-offer-count[data-all="true"] b {
+  color: var(--green);
+}
+.fa-offer-count span {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.fa-log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.fa-log li[data-new="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ───────── Banii: totalul se desface ───────── */
+.fa-split {
+  display: flex;
+  height: 30px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--line);
+  gap: 0;
+  transition: gap 500ms ease-out;
+}
+.fa-split[data-open="true"] {
+  gap: 3px;
+}
+.fa-split i {
+  display: block;
+  flex: 1 1 0;
+  background: var(--ink);
+  transition:
+    flex-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 500ms ease-out;
+}
+.fa-money {
+  display: grid;
+  gap: 2px;
+}
+.fa-money-row {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.fa-money-row:first-child {
+  border-top: 0;
+}
+.fa-money-row i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  align-self: center;
+}
+.fa-money-row b {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.fa-money-row .fa-mono {
+  font-size: 19px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.fa-money-row small {
+  grid-column: 2 / -1;
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.fa-zero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+.fa-zero b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 54px;
+  line-height: 1;
+  color: var(--green);
+}
+
+/* ───────── Artistul ───────── */
+.fa-who {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 calc(var(--pad) * -1);
+  padding: 0 var(--pad);
+}
+.fa-who::-webkit-scrollbar {
+  display: none;
+}
+.fa-who button {
+  appearance: none;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fa-who button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+.fa-answer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.fa-brief {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+.fa-textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #0d0c13;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.45;
+  resize: vertical;
+}
+.fa-textarea:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+}
+.fa-empty {
+  padding: 40px 0;
+  color: var(--muted);
+}
+
+/* ───────── Modul demo: /app/demo ───────── */
+.fa[data-demo="true"] .fa-nav {
+  display: none;
+}
+.fa[data-demo="true"] .fa-main {
+  max-width: none;
+  padding: 12px var(--pad) 14px;
+  display: flex;
+  flex-direction: column;
+}
+.fa-demo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 12px;
+}
+/* Eticheta scenariului: mereu pe ecran. */
+.fa-demo-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.fa-demo-label b {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+}
+.fa-demo-stage {
+  min-height: 0;
+  display: grid;
+  gap: 14px;
+}
+.fa-demo .fa-seat-name {
+  white-space: nowrap;
+}
+.fa-demo-pane {
+  min-width: 0;
+  min-height: 0;
+  transition: opacity 300ms ease-out;
+}
+.fa-demo-pane[data-dim="true"] {
+  opacity: 0.42;
+}
+.fa-demo-left {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  animation: fa-enter 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-demo-left > .fa-step-kicker {
+  margin-bottom: -6px;
+}
+.fa-demo-left[data-center="true"] {
+  align-content: center;
+}
+
+/* Telefonul artistului. */
+.fa-phone {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  height: 100%;
+  min-height: 520px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--line);
+  border-radius: 38px;
+  background: #0d0c13;
+  overflow: hidden;
+}
+.fa-phone::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  margin-left: -48px;
+  border-radius: 12px;
+  background: #000;
+  z-index: 2;
+}
+.fa-phone-photo {
+  position: relative;
+  flex: none;
+  aspect-ratio: 3 / 1;
+  background: var(--panel-2);
+}
+.fa-phone-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.fa-phone-photo::after {
+  content: "";
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(180deg, transparent, #0d0c13);
+}
+.fa-phone-name {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 4px;
+  z-index: 1;
+  font-family: var(--display);
+  font-size: 42px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.fa-phone-body {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.fa-phone-offer {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px 14px;
+  border: 1.5px solid var(--gold);
+  border-radius: 18px;
+  background: var(--panel);
+  animation: fa-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-phone-offer p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.33;
+}
+.fa-phone-offer small {
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.fa-phone-foot {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+}
+
+/* Câmpul în care „scrie” brandul sau artistul, literă cu literă. */
+.fa-field {
+  display: grid;
+  gap: 6px;
+}
+.fa-field-box {
+  min-height: 46px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  background: #0d0c13;
+  font-size: 17px;
+  line-height: 1.4;
+  transition: border-color 160ms ease-out;
+}
+.fa-field[data-active="true"] .fa-field-box {
+  border-color: var(--ink);
+}
+.fa-field-box:empty::before {
+  content: attr(data-placeholder);
+  color: var(--faint);
+}
+.fa-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--ink);
+  animation: fa-blink 900ms steps(1) infinite;
+}
+@keyframes fa-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.fa-btn[data-pressed="true"] {
+  transform: scale(0.96);
+  box-shadow: 0 0 0 5px rgba(238, 235, 244, 0.28);
+}
+
+/* Cursorul care apasă în locul omului. */
+.fa-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 30;
+  width: 30px;
+  height: 30px;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms ease-out;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+}
+.fa-cursor[data-show="true"] {
+  opacity: 1;
+}
+.fa-cursor svg {
+  display: block;
+  transition: transform 120ms ease-out;
+  transform-origin: 4px 3px;
+}
+.fa-cursor[data-down="true"] svg {
+  transform: scale(0.82);
+}
+
+/* Bara de prezentare: titlul pasului, textul, „De ce FAIMA”, „Următorul”. */
+.fa-bar {
+  display: grid;
+  gap: 12px 28px;
+  padding: 14px 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--panel);
+}
+.fa-bar-text {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+  transition:
+    opacity 150ms ease-in,
+    transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fa-bar-text[data-out="true"] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition-duration: 150ms, 0ms;
+}
+.fa-bar-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.fa-bar-caption {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.fa-bar-why {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--green);
+}
+.fa-bar-ctl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fa-bar-ctl .fa-btn[data-tone="primary"] {
+  flex: 1;
+  min-height: 56px;
+  font-size: 19px;
+}
+
+/* Radarul casei de discuri: poze mari, cifre observate. */
+.fa-rad {
+  display: grid;
+  gap: 10px;
+}
+.fa-rad-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 14px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  animation: fa-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-rad-row img,
+.fa-shot {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--panel-2);
+  display: block;
+}
+.fa-rad-name {
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.fa-rad-num {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.fa-rad-num b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--green);
+}
+.fa-rad-curve {
+  display: none;
+}
+.fa-rad-curve polyline {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: fa-draw 900ms ease-out forwards;
+}
+@keyframes fa-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Cardul artistului din ofertă, cu poza oficială a clipului. */
+.fa-seat[data-photo="true"] {
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+}
+.fa-seat[data-photo="true"] .fa-shot {
+  grid-row: 1 / span 2;
+}
+.fa-seat[data-photo="true"] .fa-seat-role {
+  grid-column: 2;
+}
+.fa-seat[data-photo="true"] .fa-seat-stamp {
+  grid-column: 3;
+}
+.fa-intro {
+  display: grid;
+  gap: 18px;
+  align-content: center;
+  height: 100%;
+}
+.fa-intro .fa-h1 {
+  font-size: clamp(48px, 7.4vw, 124px);
+}
+.fa-faces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 760px;
+}
+.fa-faces figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.fa-faces figcaption {
+  font-size: 15px;
+  font-weight: 700;
+}
+.fa-in {
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border: 1.5px solid var(--green);
+  border-radius: 16px;
+  background: rgba(127, 212, 151, 0.07);
+  animation: fa-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-in b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1;
+  color: var(--green);
+}
+
+/* Aplicația brandului: antetul în culoarea lui, meniul, conținutul pasului. */
+.fa-app {
+  --brand: #f40009;
+  --brand-ink: #ffffff;
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: #15121c;
+  overflow: hidden;
+}
+.fa-app-top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+.fa-app-top::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--brand);
+}
+.fa-avatar {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-family: var(--display);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.fa-app-id {
+  display: grid;
+  gap: 2px;
+}
+.fa-app-id b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.fa-app-id small {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.fa-app-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  width: 100%;
+}
+.fa-app-menu span {
+  padding: 6px 12px 7px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+  transition:
+    background-color 220ms ease-out,
+    color 220ms ease-out;
+}
+.fa-app-menu span[data-on="true"] {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+.fa-app-body {
+  min-height: 0;
+  padding: 16px;
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  overflow: hidden;
+  animation: fa-enter 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-app-body > .fa-step-kicker {
+  margin-bottom: -6px;
+}
+
+/* Pasul 1: înscrierea, apoi aplicația se asamblează. Totul e o singură secvență de ~4 s. */
+.fa-app[data-assembling="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: var(--brand);
+  clip-path: circle(0% at 39px 41px);
+  animation: fa-flood 900ms 1950ms cubic-bezier(0.6, 0, 0.3, 1) both;
+  pointer-events: none;
+}
+@keyframes fa-flood {
+  0% {
+    clip-path: circle(0% at 39px 41px);
+    opacity: 1;
+  }
+  55% {
+    clip-path: circle(150% at 39px 41px);
+    opacity: 1;
+  }
+  100% {
+    clip-path: circle(150% at 39px 41px);
+    opacity: 0;
+  }
+}
+.fa-app[data-assembling="true"] .fa-app-top {
+  animation: fa-fade 300ms 2450ms ease-out both;
+}
+.fa-app[data-assembling="true"] .fa-app-menu span {
+  animation: fa-enter 300ms ease-out both;
+}
+.fa-app[data-assembling="true"] .fa-app-menu span:nth-child(1) {
+  animation-delay: 2600ms;
+}
+.fa-app[data-assembling="true"] .fa-app-menu span:nth-child(2) {
+  animation-delay: 2660ms;
+}
+.fa-app[data-assembling="true"] .fa-app-menu span:nth-child(3) {
+  animation-delay: 2720ms;
+}
+.fa-app[data-assembling="true"] .fa-app-menu span:nth-child(4) {
+  animation-delay: 2780ms;
+}
+.fa-app[data-assembling="true"] .fa-app-menu span:nth-child(5) {
+  animation-delay: 2840ms;
+}
+.fa-app[data-assembling="true"] .fa-app-menu span:nth-child(6) {
+  animation-delay: 2900ms;
+}
+.fa-app[data-assembling="true"] .fa-app-body {
+  animation: none;
+}
+@keyframes fa-fade {
+  from {
+    opacity: 0;
+  }
+}
+.fa-onb {
+  position: relative;
+  height: 100%;
+  display: grid;
+}
+.fa-onb-checks {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: 14px;
+  animation: fa-out 250ms 1900ms ease-in forwards;
+}
+@keyframes fa-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.fa-onb-checks li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 26px;
+  font-weight: 700;
+  animation: fa-enter 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-onb-checks i {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--bg);
+  font-style: normal;
+  font-size: 20px;
+  font-weight: 800;
+}
+.fa-onb-app {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.fa-onb-app > * {
+  animation: fa-enter 420ms 2650ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-onb-tag {
+  margin: 4px 0 0;
+  font-family: var(--display);
+  font-size: clamp(38px, 5.2vw, 76px);
+  line-height: 1.13;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.fa-onb-cards {
+  display: grid;
+  gap: 10px;
+  animation: none !important;
+}
+.fa-onb-cards .fa-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 18px 20px 22px;
+  border-top: 3px solid var(--brand);
+  animation: fa-enter 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-onb-cards b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.08;
+  text-transform: uppercase;
+}
+.fa-onb-cards span {
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.fa-onb-bio {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Cele două numărători: participarea artiștilor și aprobările campaniei, ambele la vedere. */
+.fa-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.fa-two div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  transition: border-color 240ms ease-out;
+}
+.fa-two b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 240ms ease-out;
+}
+.fa-two div > span {
+  font-size: 13.5px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.fa-two div[data-done="true"] {
+  border-color: var(--green);
+}
+.fa-two div[data-done="true"] b {
+  color: var(--green);
+}
+
+/* Telefonul: locul, punctele, contractele. Fără sume. */
+.fa-phone-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.fa-phone-stats div {
+  display: grid;
+  gap: 1px;
+  padding: 8px 10px 9px;
+  border-radius: 12px;
+  background: var(--panel);
+}
+.fa-phone-stats b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1;
+}
+.fa-phone-stats div > span {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Clasamentul sezonului, în locul telefonului la pașii cu bani. */
+.fa-board {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fa-board ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.fa-board li {
+  display: grid;
+  grid-template-columns: 26px 84px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px 8px 8px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.fa-board li[data-lead="true"] {
+  border-color: var(--gold);
+}
+.fa-board-rank {
+  font-family: var(--display);
+  font-size: 26px;
+  text-align: center;
+  color: var(--muted);
+}
+.fa-board li[data-lead="true"] .fa-board-rank {
+  color: var(--gold);
+}
+.fa-board-who {
+  display: grid;
+  min-width: 0;
+}
+.fa-board-who b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fa-board-who small,
+.fa-board-pts small {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.fa-board-pts {
+  display: grid;
+  justify-items: end;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 500;
+}
+.fa-board .fa-note {
+  margin-top: auto;
+}
+
+/* Duelul. */
+.fa-duel {
+  display: grid;
+  gap: 16px;
+}
+.fa-duel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+.fa-duel-head .fa-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.fa-duel-head .fa-sub i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.fa-duel-head .fa-sub[data-live="true"] i {
+  background: var(--ruby);
+  animation: fa-blink 1200ms ease-in-out infinite;
+}
+.fa-duel-rows {
+  position: relative;
+}
+.fa-duel-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 82px;
+  display: grid;
+  grid-template-columns: 30px 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  padding: 0 16px 0 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--panel);
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 300ms ease-out;
+}
+.fa-duel-row[data-lead="true"] {
+  border-color: var(--gold);
+}
+.fa-duel-rank {
+  font-family: var(--display);
+  font-size: 30px;
+  text-align: center;
+  color: var(--muted);
+}
+.fa-duel-row[data-lead="true"] .fa-duel-rank,
+.fa-duel-row[data-lead="true"] .fa-duel-views {
+  color: var(--gold);
+}
+.fa-duel-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fa-duel-name {
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.fa-duel-views {
+  font-family: var(--display);
+  font-size: 30px;
+  line-height: 1;
+  transition: color 300ms ease-out;
+}
+.fa-duel-bar {
+  height: 6px;
+  margin: 7px 0 5px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.fa-duel-bar i {
+  display: block;
+  height: 100%;
+  background: var(--ruby);
+  transform-origin: left center;
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.fa-duel-row[data-lead="true"] .fa-duel-bar i {
+  background: var(--gold);
+}
+.fa-duel-meta {
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--muted);
+}
+.fa-duel-side {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+.fa-duel-post {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  opacity: 0.7;
+}
+.fa-duel-post[data-new="true"] {
+  opacity: 1;
+  animation: fa-enter 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-duel-post b {
+  color: var(--ink);
+}
+.fa-duel-post .fa-mono {
+  font-size: 13px;
+  color: var(--faint);
+}
+.fa-duel-win {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  background: rgba(226, 181, 74, 0.08);
+  animation: fa-enter 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-duel-win b {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.fa-duel-win .fa-stamp {
+  margin: 6px 0 2px 4px;
+}
+.fa-duel-win small {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* Gala. */
+.fa-gala {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.fa-gala .fa-h1 {
+  font-size: clamp(64px, 9vw, 140px);
+  color: var(--gold);
+}
+.fa-gala .fa-h1 span {
+  color: var(--ink);
+}
+.fa-gala .fa-lede {
+  margin: 0;
+  max-width: none;
+}
+.fa-gala-faces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 150px));
+  gap: 10px;
+}
+.fa-gala-faces figure {
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  animation: fa-enter 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-gala-faces figcaption {
+  font-size: 14px;
+  font-weight: 700;
+}
+.fa-gala-wins {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+.fa-gala-wins .fa-card {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px 16px;
+  animation: fa-enter 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-gala-wins .fa-card[data-last="true"] {
+  border-color: var(--gold);
+}
+.fa-gala-wins b {
+  font-size: 22px;
+  line-height: 1.15;
+}
+.fa-gala-wins small {
+  font-size: 14px;
+  color: var(--muted);
+}
+.fa-gala-end {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--muted);
+  animation: fa-enter 500ms 1800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.fa-gala-end b {
+  color: var(--ruby);
+}
+
+/* ───────── De la 900 px în sus: mai aerisit ───────── */
+@media (min-width: 900px) {
+  .fa {
+    --pad: 32px;
+    font-size: 18px;
+  }
+  .fa-top-in {
+    flex-wrap: nowrap;
+    padding: 12px var(--pad);
+  }
+  .fa-logo {
+    font-size: 32px;
+  }
+  .fa-day {
+    margin-left: 0;
+    font-size: 14px;
+  }
+  .fa-nav {
+    order: 0;
+    width: auto;
+    margin-left: auto;
+  }
+  .fa-nav a {
+    flex: 0 0 auto;
+    padding: 9px 18px;
+    font-size: 16px;
+  }
+  .fa-main {
+    padding: 22px var(--pad) 20px;
+  }
+  .fa-step {
+    gap: 18px;
+  }
+  .fa-step-foot {
+    padding-top: 14px;
+  }
+  .fa-lede {
+    font-size: 20px;
+  }
+  .fa-card {
+    padding: 22px 24px;
+  }
+  .fa-roles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .fa-role {
+    padding: 24px 22px 22px;
+    min-height: 220px;
+    align-content: start;
+  }
+  .fa-role em {
+    margin-top: auto;
+  }
+  .fa-role b {
+    font-size: 40px;
+  }
+  .fa-steps {
+    margin: 0 0 22px;
+    padding: 0;
+  }
+  .fa-steps button {
+    font-size: 16px;
+    padding: 10px 18px;
+  }
+  .fa-cols {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .fa-cols[data-even="true"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .fa-approvals {
+    gap: 10px;
+  }
+  .fa-appr {
+    font-size: 16px;
+    padding: 10px 14px;
+  }
+  .fa-offer {
+    grid-template-columns: 330px minmax(0, 1fr);
+    grid-template-areas:
+      "brand rows"
+      "aside rows";
+    grid-template-rows: auto 1fr;
+    gap: 16px 0;
+    align-items: start;
+  }
+  .fa-offer-brand {
+    grid-area: brand;
+  }
+  .fa-offer-rows {
+    grid-area: rows;
+    align-self: center;
+  }
+  .fa-offer-rows::before {
+    top: 44px;
+    bottom: 44px;
+  }
+  .fa-offer-aside {
+    grid-area: aside;
+    padding-right: 28px;
+  }
+  .fa-offer-brand strong {
+    font-size: 56px;
+  }
+  .fa-offer-row {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+  .fa-seat {
+    min-height: 88px;
+    padding: 12px 20px;
+  }
+  .fa-seat-name {
+    font-size: 40px;
+  }
+  .fa-seat-role {
+    font-size: 15.5px;
+  }
+  .fa-stamp {
+    font-size: 24px;
+  }
+  .fa-money-row b {
+    font-size: 18px;
+  }
+  .fa-money-row .fa-mono {
+    font-size: 21px;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Demo-ul ocupă exact ecranul: nimic nu împinge bara de prezentare sub marginea de jos. */
+  .fa[data-demo="true"] {
+    flex: none;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .fa[data-demo="true"] .fa-main {
+    min-height: 0;
+  }
+  .fa-demo-stage {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 28px;
+    overflow: hidden;
+  }
+  .fa-demo .fa-offer {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  .fa-app-top {
+    flex-wrap: nowrap;
+    padding: 14px 18px 12px;
+  }
+  .fa-app-menu {
+    width: auto;
+    margin-left: auto;
+    flex-wrap: nowrap;
+  }
+  .fa-app-body {
+    padding: 16px 18px 18px;
+  }
+  .fa-app-body .fa-h1 {
+    font-size: 44px;
+  }
+  .fa-app-body .fa-figure-num {
+    font-size: 78px;
+  }
+  .fa-app-body .fa-money-row {
+    padding: 7px 0;
+  }
+  .fa-app-body .fa-card {
+    padding: 18px 20px;
+  }
+  .fa-app-body .fa-rad-row {
+    padding: 10px;
+  }
+  .fa-app-body .fa-rad-name,
+  .fa-app-body .fa-rad-num b {
+    font-size: 36px;
+  }
+  .fa-onb-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .fa-duel {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  .fa-gala-wins {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .fa-demo .fa-offer-brand strong {
+    font-size: 48px;
+  }
+  .fa-demo .fa-offer-row {
+    grid-template-columns: 70px minmax(0, 1fr);
+  }
+  .fa-demo .fa-seat-name {
+    font-size: 34px;
+  }
+  .fa-demo .fa-field-box {
+    font-size: 15.5px;
+    padding: 10px 12px;
+  }
+  .fa-demo .fa-cols {
+    gap: 20px;
+  }
+  .fa-demo-left {
+    height: 100%;
+  }
+  .fa-phone {
+    min-height: 0;
+  }
+  .fa-bar {
+    grid-template-columns: minmax(0, 1fr) 330px;
+    align-items: center;
+    padding: 16px 24px 18px;
+  }
+  .fa-bar-title {
+    font-size: 40px;
+  }
+  .fa-bar-caption {
+    font-size: 20px;
+    -webkit-line-clamp: 2;
+  }
+  .fa-bar-why {
+    font-size: 17px;
+  }
+  .fa-rad {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .fa-rad-row {
+    grid-template-columns: 176px minmax(0, 1fr);
+    gap: 4px 18px;
+    padding: 12px;
+  }
+  .fa-rad-name {
+    font-size: 40px;
+  }
+  .fa-rad-num b {
+    font-size: 40px;
+  }
+  .fa-rad-curve {
+    display: block;
+    width: 100%;
+    height: 34px;
+    margin-top: 4px;
+  }
+  .fa-seat[data-photo="true"] {
+    grid-template-columns: 124px minmax(0, 1fr) auto;
+    gap: 0 16px;
+    min-height: 86px;
+    padding: 8px 18px 8px 8px;
+  }
+  .fa-demo .fa-offer-rows::before {
+    top: 43px;
+    bottom: 43px;
+  }
+  .fa-intro .fa-faces {
+    max-width: none;
+    gap: 14px;
+  }
+  .fa-faces figcaption {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-app[data-assembling="true"]::after,
+  .fa-onb-checks {
+    display: none;
+  }
+  .fa-app *,
+  .fa-gala * {
+    animation: none !important;
+  }
+  .fa-duel-row,
+  .fa-duel-bar i {
+    transition: none !important;
+  }
+  .fa-demo-left,
+  .fa-phone-offer,
+  .fa-rad-row,
+  .fa-in,
+  .fa-caret {
+    animation: none !important;
+  }
+  .fa-rad-curve polyline {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+  .fa-cursor {
+    display: none;
+  }
+  .fa-stamp,
+  .fa-version span,
+  .fa-chip,
+  .fa-why,
+  .fa-seat-name[data-swap="true"],
+  .fa-offer-row[data-status="refuzata"] .fa-seat {
+    animation: none !important;
+  }
+  .fa-offer-row[data-status="refuzata"] .fa-seat-name::after {
+    animation: none !important;
+  }
+  .fa-wire i,
+  .fa-split,
+  .fa-split i,
+  .fa-check,
+  .fa-appr {
+    transition: none !important;
+  }
+}

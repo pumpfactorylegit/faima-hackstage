@@ -1,0 +1,221 @@
+/* Rezultatul: trei rezultate raportate separat și bugetul pe rânduri. */
+.rs {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 24px;
+}
+.rs-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+.rs-kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.rs-title {
+  margin: 10px 0 0;
+  font-size: 124px;
+}
+.rs-claim {
+  margin: 0 0 10px;
+  max-width: 620px;
+  text-align: right;
+  font-size: 30px;
+  line-height: 1.25;
+  color: var(--muted);
+}
+.rs-claim b {
+  color: var(--ink);
+}
+.rs-main {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 720px;
+  gap: 28px;
+}
+.rs-results {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1.12fr) minmax(0, 1.12fr) minmax(0, 0.9fr);
+  gap: 18px;
+}
+.rs-result {
+  min-height: 0;
+  padding: 20px 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.rs-result-head {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+.rs-result h2 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.rs-figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  align-items: end;
+}
+.rs-figure {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+.rs-figure .st-display {
+  font-size: 68px;
+  line-height: 0.9;
+  white-space: nowrap;
+}
+/* Un cuvânt („deblocat”, „da”) nu are nevoie de mărimea unei cifre. */
+.rs-figure[data-word="true"] .st-display {
+  font-size: 46px;
+  line-height: 1.33;
+}
+.rs-figure .st-display small {
+  font-size: 30px;
+  color: var(--muted);
+  margin-left: 8px;
+  text-transform: none;
+}
+.rs-figure[data-tone="ruby"] .st-display {
+  color: var(--ruby);
+}
+.rs-figure[data-tone="gold"] .st-display {
+  color: var(--gold);
+}
+.rs-figure-label {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.32;
+  min-height: 2.64em;
+}
+.rs-figure .st-tag {
+  font-size: 14px;
+  padding: 1px 9px 2px;
+  margin-left: 4px;
+  vertical-align: 2px;
+}
+.rs-source {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.rs-result[data-kind="text"] {
+  flex-direction: row;
+  gap: 32px;
+  justify-content: flex-start;
+}
+.rs-result[data-kind="text"] > div[data-next="true"] {
+  padding-left: 28px;
+  border-left: 1px solid var(--line);
+}
+.rs-fans {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 20px;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rs-text {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.rs-text b {
+  font-weight: 800;
+}
+
+.rs-budget {
+  min-height: 0;
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+}
+.rs-budget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.rs-stack {
+  display: flex;
+  height: 28px;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+.rs-stack i {
+  display: block;
+  border-radius: 5px;
+  background: var(--muted);
+}
+.rs-lines {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.rs-line {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 28px;
+  line-height: 1.2;
+}
+.rs-line i {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  align-self: center;
+  background: var(--muted);
+}
+.rs-line .st-mono {
+  font-size: 30px;
+  font-weight: 500;
+}
+.rs-total {
+  margin-top: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 30px;
+  font-weight: 700;
+}
+.rs-total .st-display {
+  font-size: 72px;
+  color: var(--gold);
+}
+.rs-cap {
+  margin: 6px 0 0;
+  font-size: 22px;
+  color: var(--muted);
+  text-align: right;
+}
+.rs-cap[data-over="true"] {
+  color: var(--ruby);
+}
+.rs-empty {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
