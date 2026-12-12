@@ -1,4 +1,7 @@
 "use client";
+import { matches } from "./identity";
+import { CampaignGrid } from "./campaigns";
+import { Solutions, Price, budgetSummary } from "./assistant";
 import { shares } from "./economics";
 import Link from "next/link";
 import { useState } from "react";
@@ -73,7 +76,19 @@ function Campaign() {
       </h3>
       {c ? (
         <>
-          <p>{c.idea.hook}</p>
+          {c.overBudget ? (
+            <Solutions c={c} />
+          ) : (
+            <>
+              <p>{c.idea.hook}</p>
+              <div className="labelCost" key={c.version}>
+                <strong>
+                  <Price /> · în buget
+                </strong>
+                <p>{budgetSummary(c)}</p>
+              </div>
+            </>
+          )}
           <TermsLine c={c} />
           <div className="pair context">
             <b>
@@ -92,7 +107,7 @@ function Campaign() {
           ) : (
             c.status !== "draft" && <Approvals c={c} />
           )}
-          {c.overBudget && <p className="danger">Buget depășit. Modifică oferta în aplicația brandului.</p>}
+
           {c.status === "confirmata" && !s.duel && <Start />}
         </>
       ) : (
@@ -118,7 +133,11 @@ function Money() {
       </div>
       <div className="pair">
         <h3>{euros(m.total)}</h3>
-        {c && <span>Cost {euros(c.total)}</span>}
+        {c && (
+          <span>
+            Cost <Price />
+          </span>
+        )}
       </div>
       <p>Repartizarea bugetului · {brand.name}</p>
       <p className="moneyNote">{m.note}</p>
@@ -149,7 +168,7 @@ function Radar() {
   const [selected, inspect] = useState("");
   const [query, filter] = useState("");
   const rows = [...s.roster]
-    .filter((x) => x.name.toLowerCase().includes(query.trim().toLowerCase()))
+    .filter((x) => matches(x.name, query))
     .sort((a, b) =>
       sort === "rate" ? (b.viewsPerHour ?? 0) - (a.viewsPerHour ?? 0) : a.season.rank - b.season.rank,
     );
@@ -175,6 +194,7 @@ function Radar() {
               {r.channels} canale · {r.readings} citiri
             </small>
           </div>
+          {!e && top && <h2>{top.name} · în monitorizare</h2>}
           {e && (
             <div key={e.artist} className="spotlight enter">
               <div>
@@ -261,7 +281,7 @@ function Radar() {
             </span>
             <b>
               <i style={{ width: (100 * (x.viewsPerHour ?? 0)) / max + "%" }} />
-              {x.viewsPerHour == null ? "—" : n(x.viewsPerHour)}
+              {x.viewsPerHour == null ? <span className="watching">în monitorizare</span> : n(x.viewsPerHour)}
             </b>
           </button>
         ))}
@@ -408,6 +428,7 @@ export default function Label() {
           ))}
         </nav>
       </div>
+      {tab === 1 && <CampaignGrid onSelect={() => go(0)} />}
       <div key={tab} className="dashboard enter">
         {tab === 0 ? <Radar /> : tab === 1 ? <History /> : tab === 2 ? <Revenue /> : <Journal />}
         <div className="stack">

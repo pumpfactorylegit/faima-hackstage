@@ -33,7 +33,9 @@ function Share({ artist: a }: { artist: Talent }) {
   const won = result.winner?.id === a.id;
   const title = won ? "Contract nou" : "Gala FAIMA";
   const line = "Locul " + a.season.rank + " în sezon · " + n(a.season.points) + " pct.";
-  const tag = a.app.shareCard.hashtag;
+  const { hashtag: tag, title: cardTitle, line: cardLine } = a.app.shareCard;
+  const caption =
+    cardLine.includes("Coca-Cola") || cardTitle.startsWith("Locul 1") ? a.app.headline : cardLine;
   async function share(save = false) {
     wait(true);
     warn(false);
@@ -66,16 +68,18 @@ function Share({ artist: a }: { artist: Talent }) {
       const display = getComputedStyle(preview.current!).getPropertyValue("--title");
       write("FAIMA", 176, "112px " + display);
       write(title.toUpperCase(), 1070, "136px " + display, primary);
-      write(a.name, 1290, "136px " + appFont(artistScene(a.id)).fontFamily);
+      write(a.name, 1290, "136px " + appFont(a.app.font).fontFamily);
       write(line, 1430, "bold 58px Arial");
+      write(caption, 1530, "42px Arial");
       write(tag, 1650, "74px " + display, primary);
-      write("Scenariu demonstrativ · Sezon simulat · Vizual AI", 1820, "38px Arial");
+      write("Sezon simulat · Vizual AI", 1760, "38px Arial");
+      write("Scenariu demonstrativ · fără acord comercial atribuit", 1820, "38px Arial");
       const blob = await new Promise<Blob>((resolve, reject) =>
         canvas.toBlob((b) => (b ? resolve(b) : reject())),
       );
       const file = new File([blob], "FAIMA-" + a.id + ".png", { type: "image/png" });
       if (!save && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({ files: [file], title: "FAIMA · " + a.name });
+        await navigator.share({ files: [file], title: "FAIMA · " + a.name + " · " + title });
       } else {
         const link = document.createElement("a");
         link.href = URL.createObjectURL(file);
@@ -98,10 +102,11 @@ function Share({ artist: a }: { artist: Talent }) {
         <h1>{title}</h1>
         <h2>{a.name}</h2>
         <p>{line}</p>
+        <p>{caption}</p>
         <small>Sezon simulat</small>
       </div>
       <button className="cta" disabled={working} onClick={() => share()}>
-        Distribuie cardul <Arrow />
+        {working ? "Se pregătește cardul…" : "Distribuie cardul"} <Arrow />
       </button>
       <button className="quiet" disabled={working} onClick={() => share(true)}>
         Salvează PNG · 1080 × 1920
@@ -288,7 +293,7 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
       )}
       <div className="pair">
         <small>Sezon simulat</small>
-        <small>{a.viewsPerHour == null ? "" : n(a.viewsPerHour) + " viz./h · observat"}</small>
+        <small>{a.viewsPerHour == null ? "În monitorizare" : n(a.viewsPerHour) + " viz./h · observat"}</small>
       </div>
       <div className="stats">
         {[
@@ -323,7 +328,11 @@ export default function Artist({ id, scene }: { id: string; scene?: string }) {
   const { s } = useShow();
   const a = lookup(s, id);
   return (
-    <main className="phone talent" style={a ? theme(a.app.theme, id) : undefined}>
+    <main
+      className="phone talent"
+      data-font={a?.app.font}
+      style={a ? theme(a.app.theme, a.app.font) : undefined}
+    >
       <Top title="Artist" />
       {a ? (
         <>

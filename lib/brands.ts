@@ -34,7 +34,7 @@ export const BRANDS: Record<string, BrandDef> = {
   },
   nibiru: {
     id: "nibiru", name: "NIBIRU", initials: "NB", color: "#7B3FF2", ink: "#FFFFFF",
-    logo: null, role: "Partener HACKSTAGE 2026 · stațiunea de entertainment de la Costinești", market: "România",
+    logo: "/demo/logos/nibiru.svg", role: "Partener HACKSTAGE 2026 · stațiunea de entertainment de la Costinești", market: "România",
     defaults: { budget: 40000, prize: "o seară pe scena NIBIRU", artistIds: ["andrei-banuta", "erika-isac", "majii", "holy-molly"], idea: { title: "Seara NIBIRU", hook: "Patru artiști, o singură seară pe scena NIBIRU. Engagement-ul alege.", format: "Duel · 7 zile" } },
   },
 };
@@ -44,7 +44,7 @@ export const DEFAULT_BRAND = "coca-cola";
 // fără alcool și tutun (campaniile sunt pentru fani 16–30). Fiecare vine cu câți artiști vrea (2–6), din rosterul Global.
 // Scenarii demonstrative (fără acord comercial atribuit), cerute de organizatori (Selly), cu logo-urile reale.
 // Logo-urile reale (Wikimedia Commons, domeniu public / CC0, verificate de A la 01:10): public/demo/logos/. Permisiunea: organizatorii.
-const LOGOS: Record<string, string> = { "banca-transilvania": "/demo/logos/banca-transilvania.svg", lidl: "/demo/logos/lidl.svg", emag: "/demo/logos/emag.svg", "red-bull": "/demo/logos/red-bull.svg" };
+const LOGOS: Record<string, string> = { "banca-transilvania": "/demo/logos/banca-transilvania.svg", lidl: "/demo/logos/lidl.svg", emag: "/demo/logos/emag.svg", "red-bull": "/demo/logos/red-bull.svg", essence: "/demo/logos/essence.svg" };
 const PARTNERS: { id: string; name: string; initials: string; color: string; surface: string; role: string; budget: number; prize: string;
   artistIds: string[]; tagline: string; tone: string; audience: string; brief: string; ideas: { title: string; hook: string; format: string }[] }[] = [
   { id: "banca-transilvania", name: "Banca Transilvania", initials: "BT", color: "#0057B8", surface: "#08142A", role: "Partener oficial NIBIRU · banca", budget: 60000,
@@ -78,11 +78,11 @@ const PARTNERS: { id: string; name: string; initials: string; color: string; sur
       { title: "Black Friday pe scenă", hook: "Cine strânge cel mai mult engagement primește scena.", format: "Duel" },
     ] },
   { id: "red-bull", name: "Red Bull", initials: "RB", color: "#DB0A40", surface: "#0E1430", role: "Partener oficial NIBIRU · energizant", budget: 30000,
-    prize: "o sesiune de studio Red Bull", artistIds: ["adi", "andrei-ursu", "dayana", "gran-error", "sickotoy", "vescan"],
-    tagline: "Șase artiști. O noapte. Un beat.", tone: "intens, sportiv, de noapte", audience: "tineri 18–30, pe YouTube și TikTok",
-    brief: "Vrem o cursă de o noapte între șase artiști, cu fanii pe platforme.",
+    prize: "o sesiune de studio Red Bull", artistIds: ["adi", "andrei-ursu", "gran-error", "sickotoy", "vescan"], // DAYANA: fără clip nou de la 30 apr., ritm observat 0 → rămâne în roster
+    tagline: "Cinci artiști. O noapte. Un beat.", tone: "intens, sportiv, de noapte", audience: "tineri 18–30, pe YouTube și TikTok",
+    brief: "Vrem o cursă de o noapte între cinci artiști, cu fanii pe platforme.",
     ideas: [
-      { title: "Noaptea de studio", hook: "Șase artiști, o noapte, o piesă terminată de fani.", format: "Live · YouTube" },
+      { title: "Noaptea de studio", hook: "Cinci artiști, o noapte, o piesă terminată de fani.", format: "Live · YouTube" },
       { title: "Beat Battle", hook: "Cine ține ritmul cel mai sus câștigă studioul.", format: "Duel · 7 zile" },
       { title: "Refrenul de 3 secunde", hook: "Publicul termină refrenul, artistul reacționează.", format: "Reacție" },
       { title: "Drumul spre scenă", hook: "Ziua unui artist, de la repetiție la concert.", format: "Stories" },

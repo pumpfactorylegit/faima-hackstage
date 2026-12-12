@@ -11,6 +11,7 @@ import cola from "@/components/app/cola.png";
 import mic from "@/components/app/mic.png";
 import gala from "@/components/app/gala.png";
 import { artistScene, lookup, lineup } from "./identity";
+import atlas from "./atlas.png";
 import beach from "./beach.png";
 export { Mark, appFont };
 export const tint = (key: string, color: string) => ({ [key]: color }) as CSSProperties;
@@ -18,7 +19,7 @@ export function Vinyl({ id, studio = false }: { id: string; studio?: boolean }) 
   const { s } = useShow();
   const a = lookup(s, id);
   return (
-    <span aria-hidden className="vinyl" style={a ? theme(a.app.theme, a.id) : undefined}>
+    <span aria-hidden className="vinyl" style={a ? theme(a.app.theme, a.app.font) : undefined}>
       <span>
         {studio ? (
           <Mark type="wave" />
@@ -51,19 +52,68 @@ export function Burst() {
     </span>
   );
 }
-export function BrandArt() {
+const positions: Record<string, string> = {
+  nibiru: "0% 0%",
+  "banca-transilvania": "100% 0%",
+  lidl: "0% 50%",
+  emag: "100% 50%",
+  "red-bull": "0% 100%",
+  essence: "100% 100%",
+};
+export function Photo({ artist: a }: { artist: Pick<Talent, "name" | "id" | "thumbnail"> }) {
+  const [status, finish] = useState(a.thumbnail ? "loading" : "fallback");
+  const ready = status === "ready";
+  const scene = artistScene(a.id);
+  const position = scene === "elia" ? "0%" : scene === "lia" ? "100%" : "50%";
+  return (
+    <span className="still" data-image={status} title={ready ? a.name : a.name + " · Vizual AI"} aria-hidden>
+      {!ready && (
+        <span
+          className="backup"
+          style={{
+            backgroundImage: "url(" + (scene === "mara" ? stadium.src : venues.src) + ")",
+            backgroundPosition: position + " center",
+            backgroundSize: scene === "mara" ? "cover" : "300% auto",
+          }}
+        >
+          <i>Vizual AI</i>
+        </span>
+      )}
+      {a.thumbnail && status !== "fallback" && (
+        <Image
+          fill
+          unoptimized
+          alt=""
+          src={a.thumbnail}
+          referrerPolicy="no-referrer"
+          onLoad={() => finish("ready")}
+          onError={() => finish("fallback")}
+        />
+      )}
+    </span>
+  );
+}
+export function BrandArt({ brand }: { brand?: Pick<State["brand"], "id" | "logo" | "color" | "initials"> }) {
   const { s } = useShow();
-  if (s.brand.id.startsWith("b-"))
+  const b = brand ?? s.brand;
+  const pos = positions[b.id];
+  if (pos)
     return (
-      <div className="backdrop customArt" aria-hidden style={tint("--paint", s.brand.color)}>
+      <div className="backdrop atlas" aria-hidden>
+        <i style={{ backgroundImage: "url(" + atlas.src + ")", backgroundPosition: pos }} />
+      </div>
+    );
+  if (b.id.startsWith("b-"))
+    return (
+      <div className="backdrop customArt" aria-hidden style={tint("--paint", b.color)}>
         <i />
         <i />
         <i />
         <Wave count={38} />
-        <b>{s.brand.initials}</b>
+        <b>{b.initials}</b>
       </div>
     );
-  return <Art scene={s.brand.logo ? "cola" : "beach"} />;
+  return <Art scene={b.id === "beach-please" ? "beach" : "cola"} />;
 }
 export function Counts() {
   const {
@@ -108,7 +158,7 @@ export function Acceptances() {
         <div key={a.id}>
           <Link href={"/beta/artist/" + a.id}>
             <div className="tile">
-              <Art scene={a.id} />
+              <Photo artist={a} />
             </div>
             {a.name}
           </Link>
@@ -153,7 +203,7 @@ export function theme(t: Talent["app"]["theme"], id: string) {
     "--second": t.accent,
     "--surface": t.surface,
     "--ink": t.ink,
-    "--personal": appFont(id === "brand" ? id : artistScene(id)).fontFamily,
+    "--personal": appFont(id).fontFamily,
   } as CSSProperties;
 }
 export function Art({ scene }: { scene: string }) {
@@ -184,30 +234,41 @@ export function Art({ scene }: { scene: string }) {
 }
 export function Top({ title, extra }: { title: string; extra?: ReactNode }) {
   return (
-    <header className="top">
-      <Link href="/beta" aria-label="FAIMA · Start" className="word">
-        <Mark type="wave" />
-        FAIMA
-      </Link>
-      <div className="mode">{title}</div>
-      <div className="spacer" />
-      {extra}
-      <small>Scenariu demonstrativ</small>
-    </header>
+    <>
+      <header className="top">
+        <Link href="/beta" aria-label="FAIMA · Start" className="word">
+          <Mark type="wave" />
+          FAIMA
+        </Link>
+        <div className="mode">{title}</div>
+        <div className="spacer" />
+        {extra}
+      </header>
+      <div className="disclosure">Scenariu demonstrativ · fără acord comercial atribuit</div>
+    </>
   );
 }
-export function Logo({ brand }: { brand?: Pick<State["brand"], "name" | "logo" | "color" | "initials"> }) {
+export function Logo({
+  brand,
+}: {
+  brand?: Pick<State["brand"], "id" | "name" | "logo" | "color" | "initials">;
+}) {
   const { s } = useShow();
   const b = brand ?? s.brand;
-  if (!b.logo)
+  const logo = b.logo ?? (b.id === "nibiru" || b.id === "essence" ? "/demo/logos/" + b.id + ".svg" : null);
+  if (logo && b.id !== "coca-cola")
+    return (
+      <span className="brandLogo" data-id={b.id}>
+        <Image alt={b.name} src={logo} unoptimized fill priority />
+      </span>
+    );
+  if (!logo)
     return (
       <span className="bp" role="img" aria-label={b.name} style={{ background: b.color }}>
         {b.initials}
       </span>
     );
-  return (
-    <span aria-label={b.name} role="img" className="coke" style={{ maskImage: "url(" + b.logo + ")" }} />
-  );
+  return <span aria-label={b.name} role="img" className="coke" style={{ maskImage: "url(" + logo + ")" }} />;
 }
 export function Arrow() {
   return (
@@ -297,8 +358,37 @@ export function Board({
         .slice(0, large ? 4 : s.roster.length)
         .map((x) => lookup(s, x.id)!)
         .filter(Boolean)
-    : lineup(s);
+    : d
+      ? d.rows.map((r) => lookup(s, r.id)!).filter(Boolean)
+      : lineup(s);
   const total = items.length;
+  if (!season && total === 2 && d)
+    return (
+      <div className={"versus" + (large ? " big" : "")} data-count={total}>
+        {items.map((a, i) => {
+          const r = d.rows[i];
+          return (
+            <div className="opponent" key={a.id} style={theme(a.app.theme, a.app.font)} data-rank={r.rank}>
+              <Photo artist={a} />
+              <b className="place">{i === 0 ? <Mark type="crown" /> : "#2"}</b>
+              <strong>{a.name}</strong>
+              <b className="points" key={r.score}>
+                {n(r.score)} <small>pct.</small>
+              </b>
+              <small>
+                {n(r.continuations)} continuări · {n(r.engagement)}%
+              </small>
+              {large && (
+                <div className="metrics">
+                  <Platforms rows={[r]} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+        <span>VS</span>
+      </div>
+    );
   const unit = large ? Math.min(15, 44 / total) + "cqh" : "70px";
   const max = season ? items[0]?.season.points : d?.rows[0].score;
   return (
@@ -316,7 +406,7 @@ export function Board({
           <div
             key={a.id}
             className={"lane" + (a.id === focus ? " mine" : "") + (first ? " champ" : "")}
-            style={{ ...theme(a.app.theme, a.id), transform: "translateY(" + (rank - 1) * 100 + "%)" }}
+            style={{ ...theme(a.app.theme, a.app.font), transform: "translateY(" + (rank - 1) * 100 + "%)" }}
           >
             <div className="track">
               <div className="trackFill" style={{ width: (100 * score) / Math.max(1, max ?? 1) + "%" }} />
@@ -324,7 +414,7 @@ export function Board({
                 {first ? <Mark type="crown" /> : !d && !season ? "–" : rank}
               </b>
               <div className="tile">
-                <Art scene={a.id} />
+                <Photo artist={a} />
               </div>
               <div className="info">
                 <strong>{a.name}</strong>

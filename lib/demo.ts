@@ -206,7 +206,7 @@ export function duel(cast: Record<string, { name: string; thumbnail: string | nu
   const climbText = (k: number, fallback: string) => climbs[k]?.[0] ? `urcă pe locul ${climbs[k][0].rank}` : fallback;
   const feed: DuelEvent[] = [
     ...ev(0, row(1), "a postat refrenul provocării"),
-    ...ev(1, row(2), `a postat varianta ei, cu un vers nou, și conduce: ${de(at(1, 2)?.views ?? 0, "vizualizări")}`, "estimat"),
+    ...ev(1, row(2), `a postat varianta nouă, cu un vers nou, și conduce: ${de(at(1, 2)?.views ?? 0, "vizualizări")}`, "estimat"),
     ...ev(2, row(3), "a răspuns cu un clip live din concert"),
     ...ev(3, row(4), "a postat refrenul, acustic"),
     ...ev(4, row(2), `a primit ${de(at(4, 2)?.continuations ?? 0, "continuări")} de la fani`),

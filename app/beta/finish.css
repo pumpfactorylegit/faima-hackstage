@@ -1,0 +1,484 @@
+.fb {
+  & .loading {
+    overflow: hidden;
+    isolation: isolate;
+    position: relative;
+    background: radial-gradient(ellipse at center, #28131e, #0a0b12 72%);
+    text-transform: none;
+  }
+  & .loading > span {
+    font: 600 16px/1.35 system-ui;
+    color: #eee;
+    letter-spacing: normal;
+  }
+  & .loading small {
+    color: #b4adbd;
+    letter-spacing: 0.03em;
+    padding: 0 12px;
+  }
+  & .loadBars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 52px;
+  }
+  & .loadBars i {
+    height: 100%;
+    width: 5px;
+    border-radius: 4px;
+    background: var(--ruby);
+    animation: fb-play 0.54s alternate infinite ease-in-out;
+  }
+  & .loadBars i:nth-child(2n) {
+    animation-delay: -0.33s;
+    height: 73%;
+  }
+  & .loadBars i:first-child,
+  & .loadBars i:last-child {
+    animation-delay: -0.24s;
+    height: 43%;
+  }
+  & .pendingSignal,
+  & .switchNotice {
+    position: fixed;
+    left: 50%;
+    bottom: max(28px, env(safe-area-inset-bottom));
+    translate: -50%;
+    box-shadow: 0 8px 55px #000b;
+    border: 1px solid #fff2;
+    background: #181721f5;
+    z-index: 25;
+    max-width: 95vw;
+    width: max-content;
+    border-radius: 25px;
+    padding: 13px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    font-size: 15px;
+    line-height: 1.2;
+    font-weight: 600;
+    pointer-events: none;
+    animation: fx-note 0.22s 0.18s ease-out backwards;
+  }
+  & .pendingSignal i,
+  & .switchNotice i {
+    border: 2px solid #ffffff3b;
+    border-right-color: var(--ice);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    animation: f-disc 0.68s linear infinite;
+  }
+  & .switchNotice {
+    position: sticky;
+    bottom: 0;
+    left: 0;
+    translate: none;
+    width: 100%;
+    font-size: 14px;
+  }
+  & .settle {
+    color: inherit !important;
+    white-space: nowrap;
+    letter-spacing: inherit;
+    font: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+  & .still .backup {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+  & .still[data-image="loading"] img {
+    opacity: 0;
+  }
+  & .still .backup i {
+    display: none;
+  }
+  & .lineup .still .backup i,
+  & .opponent .still .backup i {
+    display: block;
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    font: 600 10px/1.1 system-ui;
+    font-style: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: white;
+    background: #0a0817bc;
+    border-radius: 5px;
+    padding: 4px 6px;
+  }
+  & .core .still .backup i {
+    font-size: 1.86cqw;
+  }
+  & .tile .backup:after,
+  & .castRow .backup:after {
+    content: "AI";
+    position: absolute;
+    bottom: 1px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font: 700 10px/1.25 system-ui;
+    background: #0a0817ac;
+    color: white;
+  }
+  & .phone.talent .album h1 {
+    font-family: var(--personal);
+    line-height: 1.16;
+    overflow-wrap: anywhere;
+  }
+  & .phone.talent .album > small {
+    line-height: 1.36;
+    letter-spacing: 0.06em;
+    text-shadow: 0 1px 5px #000c;
+  }
+  & .phone.talent .album .official:after {
+    background: linear-gradient(180deg, #04030c20, transparent 22%, #08091370 56%, #080811 100%);
+  }
+  & .phone.talent .album > .vinyl {
+    pointer-events: none;
+  }
+  & .talent .story:not(.invite) h2 {
+    font: 400 36px/1.25 var(--personal);
+    overflow-wrap: anywhere;
+  }
+  & .talent[data-font="Pacifico"] :is(.album, .story) h1,
+  & .talent[data-font="Pacifico"] > section > h1 {
+    letter-spacing: 0.005em;
+    line-height: 1.38;
+    font-weight: 400;
+  }
+  & .talent[data-font="Pacifico"] .album h1 {
+    font-size: 37px;
+  }
+  & .talent[data-font="Pacifico"] .story h1 {
+    font-size: 34px;
+  }
+  & .talent .notification strong {
+    line-height: 1.22;
+  }
+  & .talent .notification {
+    background-blend-mode: normal;
+    box-shadow: inset 0 0 0 300px #05051718;
+  }
+  & .brandLogo[data-id="banca-transilvania"] img {
+    padding: 4%;
+  }
+  & .brandLogo[data-id="nibiru"] {
+    background: #110923;
+    border: 1px solid #ffffff24;
+  }
+  & .sponsor[data-brand] .cover:not(.intro) {
+    position: relative;
+  }
+  & .sponsor .brandName {
+    align-self: start;
+  }
+  & .sponsor .cover:has(.brandName) {
+    justify-content: space-between;
+  }
+  & .sponsor .cover:has(.brandName) > small {
+    text-shadow: 0 2px 6px #000;
+  }
+  & .sponsor[data-brand] .cta {
+    background: var(
+      --action,
+      linear-gradient(110deg, var(--main), color-mix(in srgb, var(--main) 74%, var(--surface)))
+    );
+    color: var(--actionInk, white);
+    border-radius: var(--actionRadius, 17px);
+  }
+  & .sponsor[data-brand] .segments [aria-pressed="true"] {
+    background: color-mix(in srgb, var(--main) 45%, var(--surface));
+  }
+  & .sponsor[data-brand] .pricing {
+    background:
+      radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--main) 42%, transparent), transparent 90%),
+      #ffffff08;
+  }
+  & .sponsor[data-brand] .ideas button:first-child {
+    background: linear-gradient(115deg, color-mix(in srgb, var(--main) 39%, var(--surface)), var(--surface));
+  }
+  & .sponsor[data-brand="beach-please"] {
+    --action: linear-gradient(115deg, #fa279e, #cc1272);
+    --actionRadius: 9px;
+  }
+  & .sponsor[data-brand="beach-please"] .cover {
+    border-radius: 10px 30px 10px 30px;
+  }
+  & .sponsor:is([data-brand="beach-please"], [data-brand="red-bull"]) .stack:has(.briefBox) > h1 {
+    font: 400 45px/1.07 var(--title);
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+  }
+  & .sponsor[data-brand="nibiru"] {
+    --action: linear-gradient(112deg, #713bf1, #ad27ba);
+    --actionRadius: 40px;
+  }
+  & .sponsor[data-brand="nibiru"] .cover {
+    box-shadow: 0 8px 50px #713afa33;
+  }
+  & .sponsor[data-brand="banca-transilvania"] {
+    --action: #ffd338;
+    --actionInk: #041432;
+    --actionRadius: 12px;
+  }
+  & .sponsor[data-brand="banca-transilvania"] .cover {
+    border-bottom: 3px solid #ffd338;
+    border-radius: 16px;
+  }
+  & .sponsor[data-brand="lidl"] {
+    --action: #ffed00;
+    --actionInk: #002965;
+    --actionRadius: 10px;
+  }
+  & .sponsor[data-brand="lidl"] .cover {
+    border-radius: 12px 12px 28px 28px;
+  }
+  & .sponsor[data-brand="emag"] {
+    --action: linear-gradient(110deg, #c90626, #922390 45%, #174bce);
+    --actionRadius: 14px;
+  }
+  & .sponsor[data-brand="emag"] .cover {
+    border-radius: 16px;
+  }
+  & .sponsor[data-brand="red-bull"] {
+    --action: linear-gradient(115deg, #e4073b, #ac113e);
+    --actionRadius: 7px;
+  }
+  & .sponsor[data-brand="red-bull"] .cover {
+    border-radius: 7px 7px 38px 7px;
+  }
+  & .sponsor[data-brand="essence"] {
+    --action: #ffa2ce;
+    --actionInk: #30071f;
+    --actionRadius: 40px;
+  }
+  & .sponsor[data-brand="essence"] .cover {
+    border-radius: 34px;
+  }
+  & .sponsor[data-brand="essence"] .stack:has(.briefBox) > h1 {
+    font-family: var(--title);
+    font-size: 44px;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    text-transform: lowercase;
+  }
+  & .phone .cover .brandLogo[data-id="banca-transilvania"] {
+    width: 161px;
+  }
+  & .handset .phone.sponsor .cover .brandLogo {
+    max-height: 48px;
+  }
+  & .handset .phone.sponsor .cover .brandLogo:is([data-id="beach-please"], [data-id="lidl"]) {
+    width: 48px;
+  }
+  & .sponsor .ideas button {
+    animation: fx-idea 0.35s var(--ease) backwards;
+  }
+  & .core .wall > div {
+    animation: fx-idea 0.42s var(--ease) backwards;
+  }
+  & .core .wall > div[data-chosen="true"] {
+    transform: scale(1.05);
+  }
+  & .core .wall > div {
+    font-size: min(2.2cqw, 1.93cqh);
+    line-height: 1.13;
+  }
+  & .theatre .sleeveTitle strong {
+    font-size: 2.24em;
+  }
+  & .theatre .sleeveText {
+    font-size: 1.12em;
+    line-height: 1.17;
+  }
+  & .theatre .sleeve .castNames {
+    font-size: 0.98em;
+    line-height: 1.17;
+    margin-block: 0.48em 0.82em;
+    min-height: 2.34em;
+  }
+  & .theatre .castRow {
+    margin-top: 0.65em;
+  }
+  & .theatre .castRow b {
+    font-size: 0.98em;
+  }
+  & .theatre .sleeveTitle {
+    margin-top: 0.46em;
+  }
+  & .theatre .campaignStatus {
+    font-size: 0.95em;
+  }
+  & .theatre .sleeveArt .brandLogo:not([data-id="beach-please"], [data-id="lidl"]) {
+    width: 7.8em;
+  }
+  & .theatre .sleeveArt .brandLogo[data-id="banca-transilvania"] {
+    width: 8.5em;
+  }
+  & .theatre .sleeveArt .coke {
+    width: 7.35em;
+  }
+  & .theatre .gallery h2 {
+    font-size: min(4.55cqw, 7.4dvh);
+  }
+  & .theatre .gallery > .pair small {
+    font-size: 1.02em;
+    letter-spacing: 0.02em;
+  }
+  & .theatre .core .proposals h2 {
+    font-size: min(7.85cqw, 6.45cqh);
+  }
+  & .core .proposals .options button strong {
+    font-size: min(4.35cqw, 3.54cqh);
+  }
+  & .core .options :is(.keep, .optionText) {
+    font-size: min(2.95cqw, 2.4cqh);
+  }
+  & .core .options button {
+    padding-block: 1.15cqh;
+  }
+  & .core .optionHead b {
+    font-size: min(5.2cqw, 4.4cqh);
+  }
+  & .core .optionHead small {
+    font-size: 2.42cqw;
+  }
+  & .core .racehead h1 {
+    font-size: min(13.45cqw, 10cqh);
+  }
+  & .core .racehead small,
+  & .core .racekey small {
+    font-size: 2.2cqw;
+    letter-spacing: 0;
+  }
+  & .core .big .track {
+    gap: 1cqw;
+    padding-inline: 1.3cqw;
+  }
+  & .core .big .score {
+    font-size: 5.25cqw;
+    width: 2.6em;
+  }
+  & .core .big .track .info strong {
+    font-size: 3.55cqw;
+    line-height: 1.06;
+  }
+  & .core .big:is([data-count="5"], [data-count="6"]) .track .info strong {
+    font-size: 3.05cqw;
+  }
+  & .core .big .track .info small {
+    font-size: 2.11cqw;
+    line-height: 1.15;
+    font-family: inherit;
+  }
+  & .core .big .networks b {
+    font: 400 3.35cqw/1.05 var(--title);
+    letter-spacing: 0.01em;
+  }
+  & .core .big .networks > div {
+    font-size: 2cqw;
+    gap: 0.45cqw;
+  }
+  & .core .big .networks span {
+    font-size: 1.95cqw;
+  }
+  & .core .big .networks > div svg {
+    width: 1em;
+  }
+  & .core .race .math {
+    font-size: min(2.24cqw, 1.98cqh);
+  }
+  & .core .big .opponent > small {
+    font-size: 2.3cqw;
+  }
+  & .core .big .opponent strong {
+    font-size: 5.25cqw;
+  }
+  & .core .awards h1 {
+    font-size: 12cqw;
+    line-height: 1.05;
+    color: #fff4d9;
+  }
+  & .core .awards > b {
+    font-size: 5.55cqw;
+    line-height: 1.1;
+    max-width: 95%;
+    text-shadow: 0 3px 14px #000;
+  }
+  & .core .awards .prizes {
+    font-size: 2.96cqw;
+    gap: 0.51cqh;
+    line-height: 1.2;
+  }
+  & .core .awards .galaWhat {
+    font-size: 2.65cqw;
+    max-width: 65%;
+    margin-top: 0.25cqh;
+  }
+  & .core .wins span {
+    font-size: 2.9cqw;
+    line-height: 1.15;
+  }
+  & .theatre .anthem > strong {
+    font-size: min(12vw, 20dvh);
+    line-height: 1.06;
+    text-shadow: 0 4px 45px #010109;
+  }
+  & .theatre .anthem > strong[data-long="true"] {
+    font-size: min(9vw, 15dvh);
+  }
+  & .theatre .anthem > small:first-of-type {
+    font-size: min(2vw, 3.35dvh);
+    letter-spacing: 0.12em;
+    color: var(--gold);
+  }
+  & .theatre .anthem > span:not(.burst) {
+    max-width: 88vw;
+    line-height: 1.13;
+    text-wrap: balance;
+  }
+  & .theatre .anthem > small:last-child {
+    font-size: min(1.1vw, 1.9dvh);
+  }
+  @media (max-aspect-ratio: 1/1), (max-width: 760px) {
+    & .theatre .gallery h2 {
+      font-size: 36px;
+    }
+    & .theatre .gallery > .pair small {
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .loadBars i,
+    & .pendingSignal,
+    & .pendingSignal i,
+    & .switchNotice,
+    & .switchNotice i,
+    & .sponsor .ideas button,
+    & .core .wall > div {
+      animation: none !important;
+    }
+  }
+}
+@keyframes fx-note {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+}
+@keyframes fx-idea {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.976);
+  }
+}

@@ -1,8 +1,8 @@
 "use client";
 import { useRef, useState } from "react";
 import { useShow } from "./session";
-import { lineup } from "./identity";
-import { Mark, Arrow, Art, Wave, n } from "./ui";
+import { lineup, matches } from "./identity";
+import { Mark, Arrow, Photo, Wave, n } from "./ui";
 
 export function NewBrand() {
   const { s, busy, notice, act } = useShow();
@@ -95,7 +95,7 @@ export function Wishlist() {
   const [query, search] = useState("");
   const [ids, set] = useState<string[]>([]);
   const cast = lineup(s);
-  const rows = s.roster.filter((a) => a.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const rows = s.roster.filter((a) => matches(a.name, query));
   if (s.campaign) return null;
   return (
     <>
@@ -110,7 +110,7 @@ export function Wishlist() {
         <span>
           {cast.map((a) => (
             <span className="tile" key={a.id}>
-              <Art scene={a.id} />
+              <Photo artist={a} />
             </span>
           ))}
         </span>
@@ -150,12 +150,12 @@ export function Wishlist() {
                 onClick={() => set(index < 0 ? [...ids, a.id] : ids.filter((x) => x !== a.id))}
               >
                 <span className="tile">
-                  <Art scene={a.id} />
+                  <Photo artist={a} />
                 </span>
                 <span>
                   <b>{a.name}</b>
                   <small>
-                    {a.viewsPerHour == null ? "Ritm indisponibil" : n(a.viewsPerHour) + " viz./h · observat"}
+                    {a.viewsPerHour == null ? "În monitorizare" : n(a.viewsPerHour) + " viz./h · observat"}
                   </small>
                 </span>
                 <i>{index < 0 ? "＋" : index + 1}</i>

@@ -3,6 +3,9 @@ import { Session } from "@/components/beta/session";
 import "./beta.css";
 import "./r2.css";
 import "./r3.css";
+import "./multi.css";
+import "./brief.css";
+import "./finish.css";
 import type { CSSProperties } from "react";
 
 export const metadata = {

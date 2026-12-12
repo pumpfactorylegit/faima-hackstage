@@ -24,6 +24,7 @@ export function useCue(s: State) {
           cache: "no-store",
           signal: AbortSignal.timeout(3000),
         }).then((r) => r.json());
+        if (!disposed && !value) set(null);
         if (!disposed && value)
           set((old) =>
             old?.rev === value.rev && old?.scene === value.scene && old?.brand === value.brand ? old : value,

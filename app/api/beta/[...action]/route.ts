@@ -1,4 +1,4 @@
-import { accept, approve, auto, BetaError, createBrand, createCampaign, finishDuel, fan, hideFan, ideas, join, nextOrder, reset, send, setWishlist, simulateFans, startDuel, terms, view } from "@/lib/beta";
+import { accept, approve, auto, BetaError, createBrand, createCampaign, finishDuel, fan, hideFan, ideas, join, nextOrder, reset, send, solve, setWishlist, simulateFans, startDuel, terms, view } from "@/lib/beta";
 import { publicOrigin } from "@/lib/betaOrigin";
 
 // POST /api/beta/<acțiune>: acțiunile beta (vezi docs/BETA-API.md). Răspunsul e mereu starea completă, sau { error } cu 400.
@@ -15,6 +15,7 @@ export async function POST(req: Request, ctx: { params: Promise<{ action: string
       case "brand/ideas": await ideas(String(body.brief ?? "")); break;
       case "campaign": createCampaign(String(body.ideaTitle ?? ""), Number(body.budget ?? 0), Array.isArray(body.artistIds) ? (body.artistIds as unknown[]).map(String) : undefined); break;
       case "campaign/terms": terms(String(body.usage ?? ""), String(body.track ?? "")); break;
+      case "campaign/solve": solve(String(body.id ?? "")); break;
       case "campaign/send": send(); break;
       case "artist/accept": accept(String(body.artistId ?? "")); break;
       case "campaign/approve": approve(String(body.role ?? ""), body.version === undefined ? undefined : Number(body.version)); break;

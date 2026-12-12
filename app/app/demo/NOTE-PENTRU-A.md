@@ -39,7 +39,7 @@ Testele locale folosesc „reguli”. Miniaturile oficiale YouTube necesită re�
 | 00:40–01:12 | Buget și drepturi | O postare organică încape în 50.000 €. Reclama plătită ridică suma la 52.000 €. Înregistrarea B include drepturile. Versiunea nouă cere aprobări noi. |
 | 01:12–01:44 | Notificarea și acordurile | Alex vede condițiile, acceptă și apare propunerea lui. Înscrierea celor patru artiști și aprobarea versiunii sunt decizii separate. |
 | 01:44–02:06 | Duelul | Lasă cursa să se încheie. Continuările fanilor aduc câte 10 puncte. Alex urcă în ultimele secunde. |
-| 02:06–02:30 | Raport și contract | În exemplul de 50.000 €, FAIMA obține 10.000 € brut. Fanii participă gratuit. Onorariile rămân agregate, iar câștigătorul primește următoarea comandă. |
+| 02:06–02:30 | Raport și contract | În exemplul de 50.000 €, FAIMA obține 1.000 € brut (2%). Fanii participă gratuit. Onorariile rămân agregate, iar câștigătorul primește următoarea comandă. |
 | 02:30–02:50 | Gala | Finala anuală este o propunere. Punctele din sezon duc la trofee, iar artistul are pregătit cardul de story. |
 | După 02:50 | Întrebări | Prezintă sursele de venit, ritmul săptămânal și pilotul. Măsurăm timpul până la aprobare și dacă brandul revine cu altă comandă. Încheie cu „Cu ce brief începem?” |
 

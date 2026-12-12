@@ -9,6 +9,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { EPILOGUE } from "./epilogue";
 import { getState } from "./store";
+import { ideasFromBrief } from "./briefIdeas";
 
 export type Phase = "inscriere" | "idei" | "campanie" | "oferta" | "aprobari" | "duel" | "incheiat";
 export type Role = "brand" | "manager" | "partener" | "titular";
@@ -31,11 +32,11 @@ interface Beta {
   wishlist: Record<string, string[]>;
   phase: Phase;
   joined: boolean;
-  ideas: null | { brief: string; list: { title: string; hook: string; format: string }[]; source: "AI live" | "reguli" };
+  ideas: null | { brief: string; list: { title: string; hook: string; format: string }[]; source: "AI live" | "reguli" | "din brief · reguli"; custom?: boolean };
   campaign: null | {
     idea: { title: string; hook: string; format: string };
     budget: number; usage: "organic" | "paid"; track: "A" | "B"; version: number;
-    approvals: Record<Role, boolean>; status: "draft" | "trimisa" | "confirmata" | "incheiata";
+    approvals: Record<Role, boolean>; status: "draft" | "trimisa" | "confirmata" | "incheiata"; base?: number;
   };
   invites: Record<string, "none" | "trimisa" | "acceptata">;
   season: Record<string, Season>;
@@ -146,8 +147,22 @@ function rerank(s: Beta) {
 export class BetaError extends Error {}
 const fail = (m: string): never => { throw new BetaError(m); };
 
-/** Prețul: organic = bugetul; plătit cu înregistrarea A = +4% (la 50.000 €: 52.000 €, peste plafon); plătit cu B = bugetul (drepturile incluse). */
-function total(c: NonNullable<Beta["campaign"]>) { return c.usage === "paid" && c.track === "A" ? c.budget + Math.round(c.budget * 0.04) : c.budget; }
+/** Prețul: organic = costul de bază; plătit cu înregistrarea A = +4% (la 50.000 €: 52.000 €, peste plafon); plătit cu B = baza (drepturile incluse).
+ *  Baza (`base`) e costul campaniei la creare; bugetul (`budget`) e plafonul brandului și poate crește („mărește bugetul”). */
+function base(c: NonNullable<Beta["campaign"]>) { return c.base ?? c.budget; }
+function total(c: NonNullable<Beta["campaign"]>) { return c.usage === "paid" && c.track === "A" ? base(c) + Math.round(base(c) * 0.04) : base(c); }
+
+/** Peste buget nu înseamnă „nu” (ideea evaluatorului): FAIMA propune soluții, fiecare aplicabilă dintr-o apăsare (`campaign/solve {id}`). */
+function solutions(c: NonNullable<Beta["campaign"]>) {
+  const t = total(c);
+  if (t <= c.budget) return [];
+  const over = t - c.budget;
+  return [
+    { id: "track-b", title: "Înregistrarea B", detail: "Păstrați reclama plătită; drepturile pentru B sunt incluse în preț.", total: base(c), delta: base(c) - t, keeps: "reclama plătită", recommended: true },
+    { id: "raise", title: `Măriți bugetul cu ${fmt(over)} €`, detail: `Păstrați înregistrarea A și reclama plătită; bugetul devine ${fmt(t)} €.`, total: t, delta: 0, keeps: "înregistrarea A și reclama plătită", recommended: false },
+    { id: "organic", title: "Postare organică", detail: "Fără reclamă plătită; înregistrarea A rămâne, în buget.", total: base(c), delta: base(c) - t, keeps: "înregistrarea A", recommended: false },
+  ];
+}
 /**
  * ÎMPĂRȚIREA BANILOR: O SINGURĂ SETARE (omul, 00:35): procentele sunt EXEMPLU și se stabilesc după, cu partenerii.
  * Se schimbă doar aici și se actualizează peste tot (telefoane, proiector, panoul Global Records, testele de sume).
@@ -209,10 +224,14 @@ export function setWishlist(artistIds: string[]) {
 export async function ideas(brief: string) {
   const s = b();
   if (!s.joined) fail("Coca-Cola trebuie întâi să intre în FAIMA.");
-  const text = String(brief ?? "").trim().slice(0, 300) || (await appFor(s)).brief;
   const app = await appFor(s);
-  s.ideas = { brief: text, list: app.ideas, source: app.ideasSource };
-  note(s, brandOf(s).name, `a primit ${app.ideas.length} idei de campanie · ${app.ideasSource}`);
+  const text = String(brief ?? "").replace(/\s+/g, " ").trim().slice(0, 300) || app.brief;
+  if (!clean(text)) fail("Brief-ul n-a trecut filtrul.");
+  // Brief-ul presetat → lista pregătită a brandului (ca în demo). Orice alt text → idei din textul scris (AI live sau reguli).
+  const custom = text.toLowerCase() !== app.brief.trim().toLowerCase();
+  const r = custom ? await ideasFromBrief(text, brandOf(s).name, Object.values(cast()).map((a) => a.name)) : { list: app.ideas, source: app.ideasSource };
+  s.ideas = { brief: text, list: r.list, source: r.source, custom };
+  note(s, brandOf(s).name, custom ? `a scris un brief nou („${text.slice(0, 60)}${text.length > 60 ? "…" : ""}”) și a primit ${r.list.length} idei · ${r.source}` : `a primit ${r.list.length} idei de campanie · ${r.source}`);
   bump(s);
 }
 
@@ -232,7 +251,7 @@ export function createCampaign(ideaTitle: string, budget: number, artistIds?: st
   if (ids.length < 2 || ids.length > 6) fail("Alege între 2 și 6 artiști din roster.");
   s.castIds = ids;
   s.invites = Object.fromEntries(ids.map((id) => [id, "none"]));
-  s.campaign = { idea, budget: amount, usage: "organic", track: "A", version: 1, approvals: { brand: false, manager: false, partener: false, titular: false }, status: "draft" };
+  s.campaign = { idea, budget: amount, base: amount, usage: "organic", track: "A", version: 1, approvals: { brand: false, manager: false, partener: false, titular: false }, status: "draft" };
   s.phase = "campanie";
   note(s, brandOf(s).name, `a creat campania „${idea.title}”, buget ${fmt(amount)} €, cu ${ids.map((id) => all[id].name).join(", ")}`);
   bump(s);
@@ -250,10 +269,25 @@ export function terms(usage: string, track: string) {
   bump(s);
 }
 
+/** Aplică o soluție pentru o campanie peste buget: track-b | raise | organic. Versiune nouă, aprobările de la zero. */
+export function solve(id: string) {
+  const s = b();
+  const c = s.campaign ?? fail("Nu există încă o campanie.");
+  if (c.status === "confirmata" || c.status === "incheiata") fail("Campania e deja confirmată; condițiile nu se mai schimbă.");
+  const sol = solutions(c).find((x) => x.id === id) ?? fail("Soluția nu se aplică: campania e deja în buget.");
+  if (id === "track-b") c.track = "B";
+  else if (id === "organic") c.usage = "organic";
+  else if (id === "raise") { c.base = base(c); c.budget = total(c); }
+  c.version += 1;
+  c.approvals = { brand: false, manager: false, partener: false, titular: false };
+  note(s, brandOf(s).name, `a ales soluția FAIMA „${sol.title}”: ${fmt(total(c))} € din ${fmt(c.budget)} €, versiunea ${c.version}`);
+  bump(s);
+}
+
 export function send() {
   const s = b();
   const c = s.campaign ?? fail("Nu există încă o campanie.");
-  if (total(c) > c.budget) fail(`Totalul ${fmt(total(c))} € depășește bugetul de ${fmt(c.budget)} €. Alegeți înregistrarea B.`);
+  if (total(c) > c.budget) fail(`Totalul ${fmt(total(c))} € depășește bugetul de ${fmt(c.budget)} €. Alegeți una dintre soluții: înregistrarea B, bugetul +${fmt(total(c) - c.budget)} € sau postare organică.`);
   for (const id of Object.keys(s.invites)) if (s.invites[id] === "none") s.invites[id] = "trimisa";
   c.status = "trimisa";
   s.phase = "oferta";
@@ -385,7 +419,7 @@ export async function auto(to: string) {
   if (target >= 3) { const c = s.campaign!; if (total(c) > c.budget) terms("paid", "B"); if (c.status === "draft") send(); }
   if (target >= 4) for (const id of Object.keys(s.invites)) if (s.invites[id] !== "acceptata") accept(id);
   if (target >= 5) for (const r of ROLES) if (!s.campaign!.approvals[r]) approve(r);
-  if (target >= 6 && !s.duel) startDuel(90);
+  if (target >= 6 && !s.duel) startDuel(25); // ca butonul din Operator (raportul lui Fable)
   note(s, "Operator", `planul B: fluxul dus direct la faza „${to}”`);
   bump(s);
 }
@@ -480,7 +514,8 @@ export async function view(origin: string) {
     ideas: s.ideas,
     campaign: camp && {
       idea: camp.idea, budget: camp.budget, usage: camp.usage, track: camp.track, total: t, overBudget: t > camp.budget,
-      note: t > camp.budget ? `Cu înregistrarea A depășiți plafonul cu ${fmt(t - camp.budget)} €. Varianta B intră în buget.` : camp.usage === "paid" ? "Înregistrarea B: drepturile pentru reclama plătită sunt incluse." : "Postare organică, în buget.",
+      solutions: solutions(camp),
+      note: t > camp.budget ? `Cu înregistrarea A depășiți plafonul cu ${fmt(t - camp.budget)} €. FAIMA vă propune ${solutions(camp).length} soluții.` : camp.usage === "paid" ? (camp.track === "B" ? "Înregistrarea B: drepturile pentru reclama plătită sunt incluse." : `Înregistrarea A și reclama plătită, în bugetul mărit la ${fmt(camp.budget)} €.`) : "Postare organică, în buget.",
       version: camp.version, approvals: camp.approvals, status: camp.status,
     },
     duel: s.duel && {

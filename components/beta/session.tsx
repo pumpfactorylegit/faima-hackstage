@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { cue } from "./preview";
-import { normalize } from "./identity";
+
 import type { view } from "@/lib/beta";
 
 export type State = Awaited<ReturnType<typeof view>>;
@@ -11,6 +11,9 @@ type Channel = {
   notice: string;
   s: State;
   busy: boolean;
+  pending: string;
+  previous?: Pick<Campaign, "total" | "budget">;
+  readingBrief: boolean;
   act: (path: string, body?: Record<string, unknown>) => Promise<boolean>;
 };
 const ChannelContext = createContext<Channel | null>(null);
@@ -29,8 +32,13 @@ async function request(path: string, body?: Record<string, unknown>): Promise<St
     }),
   });
   const result = await res.json();
-  if (!res.ok) throw new Refusal(result.error || "Încearcă din nou.");
-  return normalize(result);
+  if (!res.ok) {
+    if (res.status === 400 && typeof result?.error === "string") throw new Refusal(result.error);
+    throw new Refusal("Serviciul nu răspunde momentan. Încearcă din nou.");
+  }
+  if (!result?.brand?.app || !result.artists?.length || !result.money || !Number.isInteger(result.rev))
+    throw new Error("state");
+  return result;
 }
 class Refusal extends Error {}
 
@@ -38,8 +46,24 @@ export function Session({ children }: { children: React.ReactNode }) {
   const [s, set] = useState<State>();
   const [epoch, advance] = useState(0);
   const lastRevision = useRef(0);
+  const lastState = useRef<State | null>(null);
+  const [previous, remember] = useState<Channel["previous"]>();
   function publish(data: State) {
     if (data.rev < lastRevision.current) advance((id) => id + 1);
+    if (lastRevision.current !== data.rev) {
+      const before = lastState.current;
+      const c = before?.campaign;
+      remember(
+        before?.brand.id === data.brand.id &&
+          c?.overBudget &&
+          data.campaign &&
+          !data.campaign.overBudget &&
+          data.campaign.version === c.version + 1
+          ? { total: c.total, budget: c.budget }
+          : undefined,
+      );
+    }
+    lastState.current = data;
     lastRevision.current = data.rev;
     set((old) =>
       old?.rev === data.rev &&
@@ -54,7 +78,20 @@ export function Session({ children }: { children: React.ReactNode }) {
   }
   const [offline, disconnect] = useState(false);
   const [error, warn] = useState("");
-  const [busy, wait] = useState(false);
+  const [pending, wait] = useState("");
+  const busy = !!pending;
+  const message: Record<string, string> = {
+    "brand/join": "Se deschide aplicația brandului…",
+    "brand/create": "Se pregătește aplicația…",
+    "campaign/solve": "Se aplică soluția…",
+    "campaign/terms": "Se recalculează costul…",
+    "campaign/send": "Se trimit invitațiile…",
+    "campaign/next": "Se confirmă comanda…",
+    "duel/start": "Se pregătește duelul…",
+    "artist/accept": "Se confirmă participarea…",
+    reset: "Se pregătește sesiunea…",
+  };
+  const [readingBrief, readBrief] = useState(false);
   const writing = useRef(false);
   const generation = useRef(0);
   useEffect(() => {
@@ -89,7 +126,12 @@ export function Session({ children }: { children: React.ReactNode }) {
     if (writing.current) return false;
     writing.current = true;
     generation.current++;
-    wait(true);
+    wait(path);
+    const isBrief = path === "brand/ideas";
+    if (isBrief && s) {
+      readBrief(true);
+      cue(s, "reading");
+    }
     warn("");
     try {
       const data = await request(path, body);
@@ -99,6 +141,7 @@ export function Session({ children }: { children: React.ReactNode }) {
       disconnect(false);
       return true;
     } catch (e) {
+      if (isBrief && s) cue(s, "off");
       warn(
         e instanceof Refusal
           ? e.message
@@ -107,24 +150,48 @@ export function Session({ children }: { children: React.ReactNode }) {
       return false;
     } finally {
       writing.current = false;
-      wait(false);
+      if (isBrief) readBrief(false);
+      wait("");
     }
   }
   return (
     <>
       {s ? (
         <ChannelContext.Provider
-          value={{ s, busy, act, notice: offline ? "Conexiune întreruptă. Încercăm din nou…" : error }}
+          value={{
+            s,
+            busy,
+            pending,
+            previous,
+            readingBrief,
+            act,
+            notice: offline ? "Conexiune întreruptă. Încercăm din nou…" : error,
+          }}
         >
           <div key={epoch + "-" + s.brand.id}>{children}</div>
         </ChannelContext.Provider>
       ) : (
-        <div className="loading">
-          FAIMA<small>Scenariu demonstrativ</small>
+        <div className="loading" role="status">
+          <div className="loadBars" aria-hidden>
+            <i />
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+          FAIMA
+          <span>{offline ? "Se reface conexiunea…" : "Se pregătește scena…"}</span>
+          <small>Scenariu demonstrativ · fără acord comercial atribuit</small>
         </div>
       )}
       {busy && <div className="sending" role="status" aria-label="Se trimite" />}
-      {(offline || error) && (
+      {busy && !readingBrief && (
+        <div className="pendingSignal" role="status">
+          <i />
+          {message[pending] ?? "Se actualizează sesiunea…"}
+        </div>
+      )}
+      {(offline || error) && s && (
         <div role="alert" className="toast">
           {offline ? "Conexiune întreruptă. Încercăm din nou…" : error}
           {error && (

@@ -1,6 +1,8 @@
 "use client";
+import { BrandPicker } from "./campaigns";
 import { cue } from "./preview";
-import { useState } from "react";
+import { Reading, Solutions, Price, budgetSummary } from "./assistant";
+import { useState, useRef } from "react";
 import { shares } from "./economics";
 import { currentOrder } from "./identity";
 import { NewBrand, Wishlist } from "./roster";
@@ -28,14 +30,26 @@ import {
 } from "./ui";
 
 function Brief({ back }: { back?: () => void }) {
-  const { s, act, busy } = useShow();
+  const { s, act, busy, readingBrief } = useShow();
   const app = s.brand.app;
+  const input = useRef<HTMLTextAreaElement>(null);
   const [brief, write] = useState(s.ideas?.brief ?? app.brief);
+  const custom = brief.trim().replace(/\s+/g, " ").toLowerCase() !== app.brief.trim().toLowerCase();
+  const count = custom ? 24 : app.ideas.length;
+  if (readingBrief)
+    return (
+      <Reveal key="pending">
+        <Reading />
+      </Reveal>
+    );
   return (
     <Reveal>
       <div className="cover">
         <BrandArt />
-        <Logo />
+        <div className="brandName">
+          <Logo />
+          {s.brand.id.startsWith("b-") && <strong>{s.brand.name}</strong>}
+        </div>
         <small>Vizual AI</small>
       </div>
       <div className="inline accent">
@@ -43,14 +57,34 @@ function Brief({ back }: { back?: () => void }) {
       </div>
       <h1>Care e ideea ta?</h1>
       <p>{app.tagline}</p>
+      <p className="voice">Ton · {app.tone}</p>
       <small>Premiu · {s.brand.prize}</small>
-      <textarea
-        aria-label="Ideea campaniei"
-        maxLength={300}
-        rows={4}
-        value={brief}
-        onChange={(e) => write(e.target.value)}
-      />
+      <div className="briefBox">
+        <div className="pair">
+          <label htmlFor="brandBrief">Brief-ul campaniei</label>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              write(brief.trim() ? "" : app.brief);
+              input.current?.focus();
+            }}
+          >
+            {brief.trim() ? "Scrie alt brief" : "Revino la exemplu"}
+          </button>
+        </div>
+        <textarea
+          id="brandBrief"
+          ref={input}
+          placeholder="Ce vreți să facă artiștii?"
+          disabled={busy}
+          aria-label="Ideea campaniei"
+          maxLength={300}
+          rows={3}
+          value={brief}
+          onChange={(e) => write(e.target.value)}
+        />
+      </div>
       <button
         className="cta"
         disabled={busy || !brief.trim()}
@@ -58,8 +92,8 @@ function Brief({ back }: { back?: () => void }) {
           if (await act("brand/ideas", { brief })) back?.();
         }}
       >
-        Vezi {app.ideas.length}
-        {app.ideas.length >= 20 ? " de" : ""} idei <Arrow />
+        Vezi {count}
+        {count >= 20 ? " de" : ""} idei <Arrow />
       </button>
       <Wishlist />
       {back && (
@@ -80,14 +114,15 @@ function Ideas({ choose }: { choose: (i: Campaign["idea"]) => void }) {
   return (
     <Reveal>
       <div className="pair">
-        <small>Propuneri · {s.ideas.source}</small>
+        <small>{s.ideas.source}</small>
         <button className="quiet" onClick={() => toggle(true)}>
           Modifică ideea
         </button>
       </div>
+      {s.ideas.custom && <blockquote className="quoteBrief">„{s.ideas.brief}”</blockquote>}
       <h1>
         {s.ideas.list.length}
-        {s.ideas.list.length >= 20 ? " de" : ""} idei de campanie
+        {s.ideas.list.length >= 20 ? " de" : ""} idei {s.ideas.custom ? "din brief-ul vostru" : "de campanie"}
       </h1>
       <input
         type="search"
@@ -97,13 +132,18 @@ function Ideas({ choose }: { choose: (i: Campaign["idea"]) => void }) {
         onChange={(e) => filter(e.target.value)}
       />
       <Wishlist />
-      <div className="ideas">
+      <div className="ideas" data-custom={s.ideas.custom}>
         {s.ideas.list
           .filter((item) =>
             (item.title + " " + item.format).toLowerCase().includes(query.trim().toLowerCase()),
           )
           .map((idea, i) => (
-            <button aria-label={idea.title} key={idea.title + i} onClick={() => choose(idea)}>
+            <button
+              style={{ animationDelay: Math.min(i, 6) * 55 + "ms" }}
+              aria-label={idea.title}
+              key={idea.title + i}
+              onClick={() => choose(idea)}
+            >
               <i>{String(s.ideas!.list.indexOf(idea) + 1).padStart(2, "0")}</i>
               <small>{idea.format}</small>
               <strong>{idea.title}</strong>
@@ -120,25 +160,41 @@ function Ideas({ choose }: { choose: (i: Campaign["idea"]) => void }) {
 function Conditions({ c, edit, close }: { c: Campaign; edit: () => void; close: () => void }) {
   const { act, busy } = useShow();
   const draft = c.status === "draft";
-  const message = c.overBudget
-    ? "Peste plafon cu " + euros(c.total - c.budget) + ". Alege înregistrarea B."
-    : c.note;
+  if (c.overBudget)
+    return (
+      <Reveal key="solutions">
+        <small>
+          Condiții · Versiunea {c.version} · {c.idea.title}
+        </small>
+        <Solutions c={c} />
+        {draft && (
+          <button className="quiet" onClick={edit}>
+            Modifică bugetul sau ideea
+          </button>
+        )}
+      </Reveal>
+    );
   return (
     <Reveal>
       <small>Condiții · Versiunea {c.version}</small>
       <h1>{c.idea.title}</h1>
       <p>{c.idea.hook}</p>
-      <div className="box pricing">
+      <div className="box pricing aligned" key={c.version} data-wide={c.total >= 100000}>
         <Wave count={34} />
         <div className="pair">
           <small>Total · exemplu</small>
-          <span>Buget {euros(c.budget)}</span>
+          <span>
+            Buget <Price field="budget" />
+          </span>
         </div>
-        <div key={c.total} className={"amount enter" + (c.overBudget ? " danger" : "")}>
-          {euros(c.total)}
+        <div className="amount enter">
+          <Price />
         </div>
-        <p className={c.overBudget ? "danger" : ""} role="status">
-          {message}
+        <p role="status">
+          <span className="approvedTotal">
+            <Mark type="check" /> În buget
+          </span>{" "}
+          {budgetSummary(c)}
         </p>
       </div>
       {!draft && <p>Fiecare modificare șterge aprobările versiunii anterioare.</p>}
@@ -174,7 +230,7 @@ function Conditions({ c, edit, close }: { c: Campaign; edit: () => void; close: 
       </fieldset>
       {draft ? (
         <>
-          <button className="cta" disabled={busy || c.overBudget} onClick={() => act("campaign/send")}>
+          <button className="cta" disabled={busy} onClick={() => act("campaign/send")}>
             Trimite provocarea <Arrow />
           </button>
           <button className="quiet" onClick={edit}>
@@ -240,7 +296,8 @@ function CampaignView({ c }: { c: Campaign }) {
       </Reveal>
     );
   const confirmed = c.status === "confirmata";
-  if (edit && !confirmed) return <Conditions c={c} edit={() => {}} close={() => toggle(false)} />;
+  if ((edit || c.overBudget) && !confirmed)
+    return <Conditions c={c} edit={() => {}} close={() => toggle(false)} />;
   return (
     <Reveal>
       <small>{confirmed ? "Campanie confirmată" : "Provocare trimisă"}</small>
@@ -269,7 +326,7 @@ function CampaignView({ c }: { c: Campaign }) {
           După ce acceptă toți, poți aproba pe roluri. Atinge un nume pentru a deschide telefonul artistului.
         </p>
       )}
-      {c.overBudget && <p className="danger">Schimbă condițiile pentru a respecta bugetul.</p>}
+
       <Approvals c={c} />
     </Reveal>
   );
@@ -381,6 +438,7 @@ function Compose({ initial }: { initial?: number }) {
     );
   return (
     <Ideas
+      key={s.ideas?.brief}
       choose={(idea) => {
         choose(idea);
         cue(s, "idea-" + s.ideas!.list.indexOf(idea));
@@ -388,16 +446,20 @@ function Compose({ initial }: { initial?: number }) {
     />
   );
 }
-export default function Brand({ initial }: { initial?: number }) {
+export default function Brand({ initial, receiving = false }: { initial?: number; receiving?: boolean }) {
   const { s } = useShow();
   return (
-    <main className="phone sponsor" style={theme(s.brand.app.theme, "brand")}>
+    <main
+      className="phone sponsor"
+      data-brand={s.brand.id}
+      style={theme(s.brand.app.theme, s.brand.app.font)}
+    >
       <Top
         title="Brand"
         extra={
           <>
             <NewBrand />
-            <Logo />
+            <BrandPicker />
           </>
         }
       />
@@ -415,7 +477,23 @@ export default function Brand({ initial }: { initial?: number }) {
           ))}
         </div>
       )}
-      <Compose initial={initial} />
+      {receiving ? (
+        <Reveal>
+          <div className="cover intro">
+            <BrandArt />
+            <div className="pair">
+              <Logo />
+              <small>Vizual AI</small>
+            </div>
+            <div className="welcome">
+              <Wave />
+              <h1>Brief primit</h1>
+            </div>
+          </div>
+        </Reveal>
+      ) : (
+        <Compose initial={initial} />
+      )}
     </main>
   );
 }

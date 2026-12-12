@@ -54,15 +54,17 @@ export default function Home() {
                       choose("");
                       return;
                     }
-                    if (!x.active && b.joined && !s.duel?.winner) {
+                    if (!x.active && s.campaign && !s.duel?.winner) {
                       choose(x.id);
                       return;
                     }
                     await act("brand/join", { brandId: x.id });
                   }}
                 >
-                  <i />
-                  {x.name}
+                  <span className="hubLogo" aria-hidden>
+                    <Logo brand={x} />
+                  </span>
+                  <span>{x.name}</span>
                   {x.active && <Mark type="check" />}
                 </button>
               ))}
@@ -105,7 +107,7 @@ export default function Home() {
                     {i === 0 ? (
                       <>
                         <Logo />
-                        {!b.logo && <h2>{b.name}</h2>}
+                        {b.id.startsWith("b-") && <h2>{b.name}</h2>}
                       </>
                     ) : (
                       <h2>

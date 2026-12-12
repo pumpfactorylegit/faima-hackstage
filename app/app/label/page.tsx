@@ -111,7 +111,7 @@ export default function LabelView() {
                   </div>
                 ))}
               </div>
-              {money.totals.confirmedLaunches === 0 && <p style={{ color: C.muted, margin: "10px 0 0" }}>Nicio lansare confirmată încă. Exemplul Nova: din 50.000 €, 24.000 € merg la talente prin contractele lor, iar 1.000 € (2%) e taxa FAIMA.</p>}
+              {money.totals.confirmedLaunches === 0 && <p style={{ color: C.muted, margin: "10px 0 0" }}>Nicio lansare confirmată încă. Exemplul Nova: din 50.000 €, 47.500 € merg la creatori, 1.500 € acoperă producția, iar 1.000 € (2%) e taxa FAIMA.</p>}
               {money.returningBrands.map((b) => (
                 <p key={b.brand} style={{ margin: "10px 0 0", color: C.gold, fontWeight: 600 }}>{b.proposal}</p>
               ))}
