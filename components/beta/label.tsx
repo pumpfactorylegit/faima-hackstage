@@ -362,7 +362,8 @@ function Revenue() {
         </small>
         <div className="pace">{euros(m.faimaGross)}</div>
         <p>
-          {m.campaigns} campanii, inclusiv {s.orders.length} comenzi noi
+          {m.campaigns === 1 ? "1 campanie" : m.campaigns + " campanii"}
+          {s.orders.length > 0 && (s.orders.length === 1 ? ", inclusiv o comandă nouă" : ", inclusiv " + s.orders.length + " comenzi noi")}
         </p>
         {s.history.map((h, i) => (
           <div key={i} className="pair sum">

@@ -285,7 +285,7 @@ export function setWishlist(artistIds: string[]) {
 
 export async function ideas(brief: string) {
   const s = b();
-  if (!s.joined) fail("Coca-Cola trebuie întâi să intre în FAIMA.");
+  if (!s.joined) fail("Brandul trebuie întâi să intre în FAIMA.");
   const app = await appFor(s);
   const text = String(brief ?? "").replace(/\s+/g, " ").trim().slice(0, 300) || app.brief;
   if (!clean(text)) fail("Brief-ul n-a trecut filtrul.");
@@ -299,7 +299,7 @@ export async function ideas(brief: string) {
 
 export function createCampaign(ideaTitle: string, budget: number, artistIds?: string[]) {
   const s = b();
-  if (!s.joined) fail("Coca-Cola trebuie întâi să intre în FAIMA.");
+  if (!s.joined) fail("Brandul trebuie întâi să intre în FAIMA.");
   const list = s.ideas?.list ?? [];
   const def = brandOf(s).defaults;
   const idea = list.find((i) => i.title === ideaTitle) ?? list[0] ?? def.idea;
