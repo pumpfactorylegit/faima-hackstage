@@ -1261,7 +1261,7 @@
     flex: none;
   }
   & .dashboard > .activity {
-    max-height: 73vh;
+    max-height: 73dvh;
   }
   & .dashboard .panel.activity {
     align-content: start;

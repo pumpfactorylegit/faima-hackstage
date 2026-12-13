@@ -13,6 +13,8 @@ import {
   Platforms,
   Acceptances,
   BrandArt,
+  BrandArrival,
+  simulatedHour,
   Burst,
   Wave,
   Top,
@@ -86,7 +88,7 @@ function Brief({ back }: { back?: () => void }) {
         />
       </div>
       <button
-        className="cta"
+        className="cta editAction"
         disabled={busy || !brief.trim()}
         onClick={async () => {
           if (await act("brand/ideas", { brief })) back?.();
@@ -281,10 +283,14 @@ function CampaignView({ c }: { c: Campaign }) {
               Comandă campania următoare <Arrow />
             </button>
           ))}
-        <small>Ora {s.duel.hour} · Vizualizări estimate</small>
+        <small>{simulatedHour(s.duel.hour)} · Vizualizări estimate</small>
         <Platforms rows={s.duel.rows} />
         <small>Continuări pe platforme · simulat</small>
         <Board />
+        {s.duel.winner && <details className="scoreRule">
+          <summary>Cum se calculează scorul?</summary>
+          <p>{s.duel.formula}</p>
+        </details>}
         <Link className="quiet" href="/beta/duel">
           Vezi proiecția <Arrow />
         </Link>
@@ -379,6 +385,7 @@ function Compose({ initial }: { initial?: number }) {
         <label htmlFor="budget">Bugetul campaniei · EUR · exemplu</label>
         <input
           id="budget"
+          enterKeyHint="done"
           className="amount"
           inputMode="numeric"
           value={budget}
@@ -402,7 +409,7 @@ function Compose({ initial }: { initial?: number }) {
         )}
         {c && <p>Un buget nou readuce campania la postare organică și înregistrarea A.</p>}
         <button
-          className="cta"
+          className="cta editAction"
           disabled={busy || Number(budget) < 10000 || Number(budget) > 1000000}
           onClick={async () => {
             if (await act("campaign", { ideaTitle: choice.title, budget: Number(budget) })) {
@@ -454,6 +461,7 @@ export default function Brand({ initial, receiving = false }: { initial?: number
       data-brand={s.brand.id}
       style={theme(s.brand.app.theme, s.brand.app.font)}
     >
+      {initial === undefined && s.brand.joined && !s.ideas && !s.campaign && <BrandArrival />}
       <Top
         title="Brand"
         extra={

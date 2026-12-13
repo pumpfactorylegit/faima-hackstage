@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { Top, Art, QR, Arrow, Wave, phases, Logo, Mark, Time, BrandArt, tint } from "@/components/beta/ui";
+import { Top, Art, Photo, QR, Arrow, Wave, phases, Logo, Mark, Time, BrandArt, tint } from "@/components/beta/ui";
 import { useShow } from "@/components/beta/session";
 import { lineup } from "@/components/beta/identity";
 import { NewBrand } from "@/components/beta/roster";
@@ -30,49 +30,41 @@ export default function Home() {
         }
       />
       <div className="hub enter">
-        <div className="pair headline">
-          <div>
-            <small className="status">
-              <em />
-              {phases[s.phase]} · {b.name}
-            </small>
-            <h1>
-              Intră în <span>joc.</span>
-            </h1>
-          </div>
-          <div className="selectors">
-            <small>{live ? "Duel în curs" : b.joined ? "Brand activ" : "Alege brandul"}</small>
-            <div className="switches">
-              {s.brands.map((x) => (
-                <button
-                  key={x.id}
-                  aria-pressed={x.active}
-                  style={tint("--brand", x.color)}
-                  disabled={busy || live}
-                  onClick={async () => {
-                    if (x.active && b.joined) {
-                      choose("");
-                      return;
-                    }
-                    if (!x.active && s.campaign && !s.duel?.winner) {
-                      choose(x.id);
-                      return;
-                    }
-                    await act("brand/join", { brandId: x.id });
-                  }}
-                >
-                  <span className="hubLogo" aria-hidden>
-                    <Logo brand={x} />
-                  </span>
-                  <span>{x.name}</span>
-                  {x.active && <Mark type="check" />}
-                </button>
-              ))}
-              <NewBrand />
-            </div>
-          </div>
+        <div className="juryHeading">
+          <h1>{live ? "Duel în curs" : "Alege brandul"}</h1>
+          <small className="status"><em />{phases[s.phase]} · {b.name}</small>
+          <NewBrand />
         </div>
-        {target && (
+        <div className="juryGrid" role="group" aria-label="Branduri">
+          {s.brands.map((x, index) => {
+            const active = x.active && b.joined;
+            return (
+              <button
+                key={x.id}
+                className="juryBrand"
+                data-id={x.id}
+                aria-label={x.name}
+                aria-pressed={active}
+                style={{ ...tint("--brand", x.color), animationDelay: index * 42 + "ms" }}
+                disabled={busy || live}
+                onClick={async () => {
+                  if (active && !s.duel?.winner) return choose("");
+                  if (!x.active && s.campaign && !s.duel?.winner) return choose(x.id);
+                  choose("");
+                  await act("brand/join", { brandId: x.id });
+                }}
+              >
+                <BrandArt brand={x} />
+                <Logo brand={x} />
+                <strong>{x.name}</strong>
+                {active && <span className="chosen">
+                  {s.duel?.winner ? "Campanie nouă" : <Mark type="check" />}
+                </span>}
+              </button>
+            );
+          })}
+        </div>
+        {target && !live && (
           <div className="replace inline">
             <b>Înlocuiești campania în lucru cu {target.name}?</b>
             <button className="quiet" onClick={() => choose("")}>
@@ -97,7 +89,7 @@ export default function Home() {
                   href={href}
                   aria-label={["Deschide brandul", "Deschide scena FAIMA", "Deschide artistul"][i]}
                 >
-                  {i === 0 ? <BrandArt /> : <Art scene={i === 2 ? a.id : "gala"} />}
+                  {i === 0 ? <BrandArt /> : i === 2 ? <Photo key={a.id} artist={a} /> : <Art scene="gala" />}
                   <div className="passhead">
                     <small>{["Brand", "Proiector", "Artist"][i]}</small>
                     <Arrow />

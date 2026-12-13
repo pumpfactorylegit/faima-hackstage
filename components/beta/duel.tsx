@@ -11,6 +11,8 @@ import { currentOrder, lineup } from "./identity";
 import {
   Art,
   Time,
+  BrandArrival,
+  simulatedHour,
   Board,
   Wave,
   Mark,
@@ -254,13 +256,11 @@ function Race() {
   return (
     <section className="race">
       <div className="pair racehead">
-        <h1>
-          {d.winner ? "Final" : "Duel"} <span>{d.hour}</span>
-        </h1>
         <div>
-          <Time />
-          <small>48 h · simulat</small>
+          <h1>{d.winner ? "Final" : "Duel"}</h1>
+          <small>{simulatedHour(d.hour)} · simulat</small>
         </div>
+        {!d.winner && <Time />}
       </div>
       <div className="countdown">
         <i
@@ -286,14 +286,14 @@ function Race() {
       {f && (
         <div className="comment" key={f.at}>
           <small>
-            {f.at} · {f.source}
+            {f.source}
           </small>
           <div>
             <b>{f.name}</b> {f.text}
           </div>
         </div>
       )}
-      <p className="math">{d.formula}</p>
+
     </section>
   );
 }
@@ -504,6 +504,7 @@ export default function Duel() {
         ...tint("--tone", d ? "#ffd37b" : s.phase === "aprobari" ? "#78eac2" : "#ff5962"),
       }}
     >
+      {s.brand.joined && !s.ideas && !s.campaign && <BrandArrival />}
       <div className="rig" aria-hidden>
         <i />
         <i />

@@ -1,0 +1,214 @@
+/* The projector's two handsets keep their own coordinate system. */
+.fb {
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  & .handset { --safe-t: 0px; --safe-b: 0px; --safe-l: 0px; --safe-r: 0px; }
+  & :is(input, textarea, select, summary, label) { touch-action: manipulation; }
+  & :is(.phone, .console, .sheet, .operator) :is(button, select, summary),
+  & .theatre :is(.galleryToggle, .onair a) {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  & .phone.sponsor .top .addBrand, & .sheet .pair button { min-height: 44px; }
+  & .phone :is(.quiet, .word, summary), & .console .top a, & .stub :is(a, select) {
+    min-height: 44px;
+    min-width: 44px;
+    align-content: center;
+  }
+  & .stub > div a { display: block; }
+  & .phone .scoreRule summary { padding-block: 12px; }
+  & .console, & .theatre {
+    padding-top: var(--safe-t);
+    padding-bottom: max(var(--safe-b), 0px);
+  }
+  & .console { padding-inline: var(--safe-l) var(--safe-r); }
+  & .phone {
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding-left: max(20px, var(--safe-l));
+    padding-right: max(20px, var(--safe-r));
+    padding-bottom: calc(28px + var(--safe-b));
+  }
+  & .phone .top {
+    height: calc(65px + var(--safe-t));
+    padding-top: var(--safe-t);
+  }
+  & .arrival {
+    height: 100dvh;
+    padding: var(--safe-t) var(--safe-r) var(--safe-b) var(--safe-l);
+  }
+  & .arrival > span { bottom: max(4dvh, var(--safe-b)); }
+  & .sheet, & .operator {
+    overscroll-behavior: contain;
+    overflow-y: auto;
+    padding-bottom: calc(18px + var(--safe-b));
+    padding-left: max(18px, var(--safe-l));
+    padding-right: max(18px, var(--safe-r));
+  }
+  & .operator {
+    padding-top: calc(16px + var(--safe-t));
+    max-height: 100dvh;
+  }
+  & .operator[open] > * { flex-shrink: 0; }
+  & .sheet[open] {
+    bottom: var(--fb-bottom, 0px);
+    max-height: calc(var(--fb-visible, 100dvh) - var(--safe-t) - 6px);
+  }
+  & .sheet.picker[open] { height: min(840px, calc(var(--fb-visible, 100dvh) - var(--safe-t) - 6px)); }
+  & .sheet.register .stack { gap: 12px; }
+  & .sheet.register .editAction {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    box-shadow: 0 12px 0 #12121c, 0 -12px 16px #12121c;
+  }
+  & .register:has(input:focus) .monogram { display: none; }
+  & .picker:has(input:focus) :is(h2,p:not([role="alert"])) { display: none; }
+  & .sheet:has(input:focus) { padding-block: 8px; }
+  & .picker:has(input:focus) .catalog { min-height: 74px; }
+  & .register:has(input:focus) h2 { font-size: 24px; }
+  & .phone :is(input, textarea), & .sheet input { scroll-margin-block: 86px; }
+  & .phone input:not(.amount), & .phone .briefBox textarea, & .console input,
+  & .phone select, & .console select, & .sheet input { font-size: 16px; }
+  & .phone .briefBox textarea { font-size: 17px; line-height: 1.34; }
+  & .phone .amount { max-width: 100%; }
+  & .phone .top .currentBrand { flex-shrink: 0; }
+
+  @media (max-width: 980px), (pointer: coarse) {
+    & .phone.sponsor:has(:is(#budget, #brandBrief):focus) {
+      padding-bottom: calc(94px + var(--fb-bottom, 0px) + var(--safe-b));
+    }
+    & .phone.sponsor .stack:has(:is(#budget, #brandBrief):focus) > .editAction {
+      position: sticky;
+      bottom: calc(8px + var(--fb-bottom, 0px));
+      z-index: 4;
+      box-shadow: 0 9px 0 var(--night), 0 -10px 24px #08080bbf;
+    }
+    & .theatre { padding-inline: max(3vw, var(--safe-l)) max(3vw, var(--safe-r)); }
+    & .theatre .onair { gap: 10px; }
+    & .theatre .onair a:last-child { display: inline-flex; align-items: center; }
+    & .theatre .core .race .board.big .track .tile {
+      width: min(9cqw, 8cqh);
+      height: min(9cqw, 8cqh);
+    }
+    & .core .chapters { overflow-x: auto; gap: 8px; justify-content: start; }
+    & .core .chapters button { min-width: 52px; min-height: 44px; font-size: 12px; }
+    & .core .lineup button, & .core .wall button { min-height: 44px; }
+    & .label .headline button { min-height: 44px; }
+    & :is(button,a,summary):active { opacity: .84; }
+    & .toast { bottom: calc(var(--safe-b) + var(--fb-bottom, 0px) + 10px); }
+  }
+  @media (max-width: 440px) {
+    & .phone .top { gap: 7px; }
+    & .sponsor .top .currentBrand { gap: 4px; }
+    & .sponsor .top .currentBrand .brandLogo:not([data-id="lidl"],[data-id="beach-please"]) { width: 82px; }
+    & .sponsor .wishOpen:has(.tile:nth-child(6)) { padding-inline: 8px; gap: 6px; }
+    & .sponsor .wishOpen:has(.tile:nth-child(6)) b { font-size: 13px; }
+    & .theatre .onair { font-size: 13px; }
+    & .theatre .onair .word { font-size: 22px; }
+    & .phone .story h2, & .phone .story h1 { max-width: 100%; overflow-wrap: anywhere; }
+    & .phone .sheet .cta { min-height: 48px; }
+  }
+  @media (max-height: 720px) and (max-width: 440px) {
+    & .phone > .stack { padding-top: 12px; gap: 12px; }
+    & .phone .top { height: calc(56px + var(--safe-t)); }
+    & .phone.sponsor .stack:has(.briefBox) { gap: 8px; }
+    & .phone.sponsor[data-brand] .cover:not(.intro) { height: 112px; }
+    & .phone.sponsor .stack:has(.briefBox) h1 { font-size: 32px; }
+    & .phone.sponsor .stack:has(.briefBox) p { font-size: 14px; margin: 0; }
+    & .phone .briefBox textarea { min-height: 84px; padding: 10px 12px; }
+    & .phone.sponsor .intro { height: clamp(240px, 44svh, 300px); }
+    & .phone.sponsor .intro h1 { font-size: 35px; }
+  }
+  @media (max-height: 520px) and (max-width: 980px) {
+    & .phone { max-width: 700px; }
+    & .phone .top { position: relative; height: calc(52px + var(--safe-t)); }
+    & .phone .cover:not(.intro) { height: 118px; }
+    & .phone.sponsor .cover.intro { height: 246px; }
+    & .phone > .stack { padding-top: 12px; gap: 10px; }
+    & .phone .briefBox textarea { min-height: 60px; height: 74px; }
+    & .phone.sponsor .stack:has(#budget:focus) .budgetPreview { display: none; }
+    & .phone.sponsor .stack:has(:is(#budget,#brandBrief):focus) > .editAction { min-height: 44px; }
+    & .register .monogram, & .register h2, & .register p:not(.danger,.warn) { display: none; }
+    & .sheet.register .stack { gap: 8px; }
+    & .sheet.picker[open] { gap: 6px; padding-block: 6px; }
+    & .picker :is(h2,p:not([role="alert"])) { display: none; }
+    & .picker .catalog { min-height: 80px; }
+    & .phone .portrait.album { max-width: 460px; align-self: center; }
+    & .arrivalTitle { gap: 3svh; }
+    & .arrivalTitle strong { font-size: min(8vw, 10svh); }
+    & .arrivalTitle .coke { width: min(42vw, 54svh); }
+    & .arrivalTitle .wave { height: 5svh; }
+  }
+}
+
+.fb {
+  /* WebKit can force an intrinsic 24px native picker despite min-height. */
+  & .stub select, & .start select {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 46px;
+    min-height: 46px;
+    padding: 0 29px 0 11px;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    background-position: right 15px center, right 10px center;
+  }
+  & .phone.sponsor .sheet .cta:enabled {
+    background: var(--gold);
+    color: #160f19;
+  }
+  & .phone .signers a, & .label .signers a, & .label .scope a {
+    min-height: 44px;
+    align-content: center;
+  }
+  & .theatre .core .chapters button, & .theatre .core .options button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  @media (max-width: 980px) and (max-height: 520px) and (orientation: landscape) {
+    & .theatre {
+      height: auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: clip;
+      font-size: 15px;
+    }
+    & .theatre .onair { height: 52px; flex: none; }
+    & .theatre .onair .word { font-size: 24px; }
+    & .theatre .episode { display: none; }
+    & .theatre .trio {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      justify-items: center;
+      gap: 20px;
+    }
+    & .theatre .trio .core {
+      order: -1;
+      grid-column: 1 / -1;
+      width: min(100%, 124dvh);
+      height: max(360px, 100dvh);
+    }
+    & .theatre .lineup button { padding: 1.4cqw; }
+    & .theatre .trio .handset { width: min(100%, 390px); }
+    & .theatre .credits { padding-block: 14px; font-size: 12px; }
+    & .theatre .onair > a:last-child { font-size: 14px; }
+    & .theatre .core .race .board.big[data-count="6"] .track .tile {
+      width: 7.7cqh;
+      height: 7.7cqh;
+    }
+  }
+  @media (max-width: 980px) {
+    & .core:has(.chapters) { grid-template-rows: 7% minmax(0,1fr) 46px; }
+    & .core:has(.chapters) .race { grid-template-rows: 12cqh .5cqh 5.5cqh 52cqh 10cqh; }
+    & .core:has(.chapters) .race .comment { min-height: 8cqh; }
+  }
+}

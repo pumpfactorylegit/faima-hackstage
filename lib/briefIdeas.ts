@@ -4,67 +4,91 @@
 import { gemini } from "./ai";
 
 export type Idea = { title: string; hook: string; format: string };
-export type BriefIdeas = { list: Idea[]; source: "AI live" | "din brief · reguli" };
+export type BriefIdeas = { list: Idea[]; source: "AI live" | "din brief · reguli" | "lista brandului · brief prea scurt" };
 
+// 02:55 (raportul lui Fable): tema = EXPRESIA din brief („prietenia la munte”, „băutură pentru gameri”), nu un cuvânt;
+// fără verbe, fără nume de artiști, fără bani; comparația merge și fără diacritice; cuvinte de legătură și în engleză.
+const fold = (w: string) => w.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const STOP = new Set(
-  ("vrem vreau dorim dorește dorim facem face fie fost este sunt suntem eram care căre ceea acest această aceste acești asta astea " +
-    "pentru prin între despre după până fără către spre lângă sub peste într dintr printre cu din la de pe în și sau dar iar nici " +
-    "mai foarte mult multă mulți multe toți toate tot toată fiecare orice ceva cineva noi voi ei ele lor nostru noastră noștri " +
-    "brand brandul brandului campanie campania campanii artiști artiștii artistul fanii fani fan unui unei unor una unul doua două " +
-    "trei patru care cum când unde ăsta asta aceasta acesta vara vară anul azi acum nou nouă noi noile noul să se îl îi le ne vă")
+  ("vrem vreau dorim doreste facem face fie fost este sunt suntem eram ceva cineva orice tot toata toate toti " +
+    "care ca ce cum cand unde acest aceasta aceste acesti asta astea ala aia " +
+    "pentru prin intre despre dupa pana fara catre spre langa sub peste intr dintr printre cu din la de pe in si sau dar iar nici " +
+    "mai foarte mult multa multi multe putin putina " +
+    "noi voi ei ele lor nostru noastra nostri noastre vostru meu mea tau ta sau sa se il ii le ne va o un unui unei unor una unul " +
+    "brand brandul brandului campanie campania campanii campaniei idee ideea ceva " +
+    "bani banii buget bugetul ieftin ieftina scump cost costuri euro lei bun buna bune buni frumos frumoasa tare cool nou noua mare super " +
+    "we want wanna need something some for the a an and with our your to of in on at is are be make like really very")
     .split(/\s+/),
 );
+/** Cuvinte de legătură care pot sta ÎN expresie (între două cuvinte cu sens). */
+const JOIN = new Set("la de cu pentru din in pe si al ale a for of and with nostru noastra nostri noastre".split(" "));
+const VERB = /(am|em|im|ez|ati|eti|iti|esc|eaza)$/;
 
-/** Cuvintele care contează din brief, în ordinea în care apar (fără cuvinte de legătură). */
-export function keywords(brief: string): string[] {
-  const words = brief
-    .toLowerCase()
-    .replace(/[„”"'’.,;:!?()[\]{}…–—-]+/g, " ")
-    .split(/\s+/)
-    .filter((w) => w.length > 3 && !STOP.has(w) && !/^\d+$/.test(w));
-  return [...new Set(words)].slice(0, 4);
+/** Expresia-temă din brief (cu majusculele originale) sau null dacă nu rămâne nimic cu sens. */
+export function themeOf(brief: string, exclude: string[] = []): string | null {
+  const ex = new Set(exclude.flatMap((n) => fold(n).split(/\s+/)));
+  const parts = brief.split(/[,.;:!?\n]+/);
+  let bestPhrase: string[] = [];
+  for (const part of parts) {
+    const words = part.replace(/[„”"'’()[\]{}…–—-]+/g, " ").split(/\s+/).filter(Boolean);
+    let cur: string[] = [], pendingJoin: string[] = [];
+    const flush = () => { if (cur.length > bestPhrase.length) bestPhrase = cur; cur = []; pendingJoin = []; };
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i], f = fold(w), prev = i ? fold(words[i - 1]) : "";
+      const isContent = !STOP.has(f) && !ex.has(f) && !/^\d+$/.test(f) && !(VERB.test(f) && f.length > 4 && !cur.length) && prev !== "sa" && (f.length > 1 || cur.length > 0);
+      if (isContent) { cur.push(...pendingJoin, w); pendingJoin = []; if (cur.length >= 5) flush(); }
+      else if (cur.length && JOIN.has(f)) pendingJoin.push(w);
+      else flush();
+    }
+    flush();
+    if (bestPhrase.length >= 2) break;
+  }
+  return bestPhrase.length ? bestPhrase.join(" ") : null;
 }
 
-const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
+/** Păstrat pentru compatibilitate: cuvintele care contează (din expresia-temă). */
+export function keywords(brief: string): string[] {
+  return (themeOf(brief) ?? "").split(/\s+/).filter(Boolean);
+}
 
-/** 24 de idei din reguli, toate legate de cuvintele brief-ului (formulări care nu cer declinare). */
-export function ruleIdeas(brief: string, brand: string): Idea[] {
-  const k = keywords(brief);
-  const a = k[0] ?? brand.toLowerCase();
-  const b = k[1] ?? a;
-  const c = k[2] ?? b;
-  const A = cap(a), B = cap(b), C = cap(c);
-  const short = brief.length > 70 ? brief.slice(0, 67).trimEnd() + "…" : brief;
+/** 24 de idei din reguli: tema în ~8 titluri, restul formate de campanie cu tema în cârlig. Premiul brandului, nu „scena” lui. */
+export function ruleIdeas(brief: string, brand: string, opts: { prize?: string; exclude?: string[] } = {}): Idea[] | null {
+  const theme = themeOf(brief, [...(opts.exclude ?? []), brand]);
+  if (!theme) return null;
+  const words = theme.split(/\s+/);
+  const t = words.length > 4 ? words.slice(0, 4).join(" ") : theme;
+  const T = t.charAt(0).toUpperCase() + t.slice(1);
+  const prize = opts.prize ?? `campania următoare cu ${brand}`;
   return [
-    { title: `${A} în 15 secunde`, hook: `Artiștii pornesc de la „${short}”, fanii termină pe platforme.`, format: "Refren deschis · TikTok" },
-    { title: `Duelul: ${a}`, hook: `Artiștii se întrec o săptămână pe tema „${a}”; câștigă engagement-ul real.`, format: "Duel · 7 zile" },
-    { title: `${A}, varianta fanilor`, hook: `Fiecare artist dă tonul pentru „${a}”, fanii continuă.`, format: "Co-creație" },
-    { title: `${B} pe scenă`, hook: `Câștigătorul duce „${b}” pe scena ${brand}.`, format: "Recompensă" },
-    { title: `Refren: ${a} și ${b}`, hook: `Un refren scurt despre ${a} și ${b}, terminat de public.`, format: "Refren deschis" },
-    { title: `${A} live`, hook: `Sesiuni live scurte pe tema „${a}”.`, format: "Live" },
-    { title: `${B}, remix`, hook: `Fanii trimit ritmul pentru „${b}”, artiștii fac remixul.`, format: "Remix" },
-    { title: `Harta: ${a}`, hook: `Fiecare continuare despre ${a} aprinde un oraș pe hartă.`, format: "Hartă live" },
-    { title: `Echipe pe ${a}`, hook: "Fiecare artist își face echipa de fani pe aceeași temă.", format: "Echipe" },
-    { title: `${C}, în 5 story-uri`, hook: `O zi cu ${brand}, prin ${c}, în 5 story-uri.`, format: "Stories" },
-    { title: `Dansul: ${a}`, hook: `Un pas de dans pentru „${a}”, o mie de variante.`, format: "Challenge" },
-    { title: `Sunetul: ${b}`, hook: `Sunetul campaniei despre ${b}, folosit de cei mai mulți creatori.`, format: "Sound" },
-    { title: `Countdown: ${a}`, hook: `Un refren pe zi despre ${a}, până la lansare.`, format: "Serie" },
-    { title: `${A} acustic`, hook: `Varianta acustică pentru „${a}”, filmată la apus.`, format: "Acustic · Shorts" },
-    { title: `Prima strofă: ${b}`, hook: `Fanii aleg prima strofă despre ${b}.`, format: "Co-creație" },
-    { title: `${A} în 3 limbi`, hook: "Fanii din alte țări continuă în limba lor.", format: "Internațional" },
-    { title: `Ultimele 3 secunde: ${a}`, hook: "Publicul termină refrenul, artistul reacționează.", format: "Reacție" },
-    { title: `Duet cu fanii: ${b}`, hook: `Cel mai bun duet pe tema „${b}” primește campania următoare.`, format: "Duet · Reels" },
-    { title: `${C} backstage`, hook: `Ce se întâmplă înainte de show, pe tema „${c}”.`, format: "Stories" },
-    { title: `Playlist: ${a}`, hook: `Câștigătorul intră în playlistul ${brand}.`, format: "Playlist" },
-    { title: `Fanii pe scenă: ${a}`, hook: "Cei mai buni fani urcă pe scenă cu artistul.", format: "Recompensă" },
-    { title: `Noul nume: ${b}`, hook: `Artistul nou al sezonului pe „${b}”, ales de engagement.`, format: "Titlu" },
-    { title: `${A} × ${brand}`, hook: `O serie scurtă în care ${brand} și artiștii duc „${a}” mai departe.`, format: "Serie · Reels" },
-    { title: `Gala începe cu ${a}`, hook: "Punctele din campanie duc spre Gala FAIMA.", format: "Sezon" },
+    { title: `${T} în 15 secunde`, hook: `Artiștii încep un refren despre ${theme}, fanii îl termină pe platforme.`, format: "Refren deschis · TikTok" },
+    { title: `Duelul: ${t}`, hook: `O săptămână de duel pe tema „${theme}”; câștigă engagement-ul real și ${prize}.`, format: "Duel · 7 zile" },
+    { title: `${T}, varianta fanilor`, hook: `Fiecare artist dă tonul pentru ${theme}, fanii continuă cu varianta lor.`, format: "Co-creație" },
+    { title: `Refren: ${t}`, hook: `Un refren scurt despre ${theme}, terminat de public în ultimele 3 secunde.`, format: "Refren deschis" },
+    { title: `${T} live`, hook: `Sesiuni live scurte, cu artiștii, despre ${theme}.`, format: "Live" },
+    { title: `Harta: ${t}`, hook: `Fiecare continuare despre ${theme} aprinde un oraș pe hartă.`, format: "Hartă live" },
+    { title: `${T} × ${brand}`, hook: `O serie scurtă în care ${brand} și artiștii duc „${theme}” mai departe.`, format: "Serie · Reels" },
+    { title: `Countdown: ${t}`, hook: `Un refren pe zi despre ${theme}, până la lansare.`, format: "Serie" },
+    { title: "Duet cu fanii", hook: `Cel mai bun duet pe tema „${theme}” primește ${prize}.`, format: "Duet · Reels" },
+    { title: "Ultimele 3 secunde", hook: `Artistul cântă despre ${theme}, publicul termină refrenul.`, format: "Reacție" },
+    { title: "Remixul fanilor", hook: `Fanii trimit ritmul pentru ${theme}, artiștii fac remixul.`, format: "Remix" },
+    { title: "Prima strofă", hook: `Fanii aleg prima strofă a piesei despre ${theme}.`, format: "Co-creație" },
+    { title: "Echipele de fani", hook: `Fiecare artist își face echipa pe tema „${theme}”.`, format: "Echipe" },
+    { title: "Varianta acustică", hook: `Refrenul despre ${theme}, filmat acustic.`, format: "Acustic · Shorts" },
+    { title: "Dansul campaniei", hook: `Un pas de dans pentru ${theme}, o mie de variante.`, format: "Challenge" },
+    { title: "Sunetul campaniei", hook: `Sunetul despre ${theme}, folosit de cei mai mulți creatori.`, format: "Sound" },
+    { title: "Backstage în 5 story-uri", hook: `O zi cu artiștii și ${brand}, pe tema „${theme}”.`, format: "Stories" },
+    { title: "Refrenul în 3 limbi", hook: `Fanii din alte țări continuă în limba lor, pe tema „${theme}”.`, format: "Internațional" },
+    { title: "Fanii aleg câștigătorul", hook: `Engagement-ul decide cine primește ${prize}.`, format: "Vot" },
+    { title: "Noul nume al sezonului", hook: `Artistul nou al sezonului pe „${theme}”, ales de engagement.`, format: "Titlu" },
+    { title: "Playlistul campaniei", hook: `Cele mai bune piese despre ${theme} intră în playlistul ${brand}.`, format: "Playlist" },
+    { title: "Soundcheck live", hook: `Repetiția dinaintea lansării, live, cu tema „${theme}”.`, format: "Live" },
+    { title: "Fanii în clip", hook: `Cele mai bune continuări despre ${theme} intră în clipul final.`, format: "Recompensă" },
+    { title: "Gala începe aici", hook: "Punctele din campanie duc spre Gala FAIMA.", format: "Sezon" },
   ];
 }
 
 /** Ideile pentru un brief nou: AI live (24 de idei, JSON), altfel reguli pe cuvintele brief-ului. */
-export async function ideasFromBrief(brief: string, brand: string, artists: string[]): Promise<BriefIdeas> {
+export async function ideasFromBrief(brief: string, brand: string, artists: string[], opts: { prize?: string; exclude?: string[]; fallback?: Idea[] } = {}): Promise<BriefIdeas> {
   const prompt = `Ești FAIMA, platforma în care brandurile lansează provocări pentru artiștii Global Records, iar fanii continuă pe TikTok, Instagram și YouTube.
 Brandul ${brand} a scris brief-ul: „${brief}”. Artiștii propuși: ${artists.join(", ")}.
 Propune 24 de idei de campanie, în română, legate STRICT de brief: titlu scurt (max 5 cuvinte), cârlig (max 14 cuvinte), format (ex. „Duel · 7 zile”, „Refren deschis · TikTok”).
@@ -83,5 +107,8 @@ Răspunde DOAR cu JSON: {"ideas":[{"title":"...","hook":"...","format":"..."}]}`
       /* cade pe reguli */
     }
   }
-  return { list: ruleIdeas(brief, brand), source: "din brief · reguli" };
+  const rules = ruleIdeas(brief, brand, { prize: opts.prize, exclude: [...artists, ...(opts.exclude ?? [])] });
+  if (rules) return { list: rules, source: "din brief · reguli" };
+  // Brief fără nimic cu sens („vară” e ok; „ceva bun” nu): lista pregătită a brandului, spus sincer.
+  return { list: opts.fallback ?? [], source: "lista brandului · brief prea scurt" };
 }

@@ -60,6 +60,7 @@ export function NewBrand() {
             value={name}
             onChange={(e) => write(e.target.value)}
             autoComplete="organization"
+            enterKeyHint="done"
             placeholder="Numele brandului"
             minLength={2}
             maxLength={40}
@@ -80,7 +81,7 @@ export function NewBrand() {
               {notice}
             </p>
           )}
-          <button type="submit" className="cta" disabled={busy || locked || duplicate || clean.length < 2}>
+          <button type="submit" className="cta editAction" disabled={busy || locked || duplicate || clean.length < 2}>
             Creează aplicația <Arrow />
           </button>
         </form>
@@ -150,7 +151,7 @@ export function Wishlist() {
                 onClick={() => set(index < 0 ? [...ids, a.id] : ids.filter((x) => x !== a.id))}
               >
                 <span className="tile">
-                  <Photo artist={a} />
+                  <Photo artist={a} lazy />
                 </span>
                 <span>
                   <b>{a.name}</b>

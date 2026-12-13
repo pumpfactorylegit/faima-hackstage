@@ -18,6 +18,7 @@ import {
   Board,
   Platforms,
   Time,
+  simulatedHour,
   TermsLine,
   n,
   Wave,
@@ -120,7 +121,7 @@ function Share({ artist: a }: { artist: Talent }) {
 function Cover({ artist: a }: { artist: Talent }) {
   const [state, set] = useState<"loading" | "ready" | "fallback">(a.thumbnail ? "loading" : "fallback");
   return (
-    <div className="portrait album" data-cover={state}>
+    <div className="portrait album" data-artist={a.id} data-cover={state}>
       {state !== "ready" && (
         <>
           <Vinyl id={a.id} />
@@ -134,16 +135,16 @@ function Cover({ artist: a }: { artist: Talent }) {
             src={a.thumbnail}
             unoptimized
             fill
-            priority
+            decoding="async"
+            loading="eager"
             referrerPolicy="no-referrer"
             onLoad={() => set("ready")}
             onError={() => set("fallback")}
           />
         </div>
       )}
-      <small>
-        {a.app.headline} · {a.app.source}
-      </small>
+      <small>{a.app.headline}</small>
+      <span className="albumSource">{a.app.source}</span>
       <h1>{a.name}</h1>
       <small>
         {a.app.vibe.join(" · ")} · {state === "ready" ? "Clip oficial YouTube" : "Vizual AI"}
@@ -203,7 +204,7 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
           </button>
         ) : (
           <>
-            <small>Ora {d.hour} · Vizualizările tale estimate</small>
+            <small>{simulatedHour(d.hour)} · Vizualizările tale estimate</small>
             <Platforms rows={d.rows.filter((r) => r.id === a.id)} />
             <small>Engagement simulat</small>
           </>

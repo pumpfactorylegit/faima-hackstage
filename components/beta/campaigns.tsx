@@ -6,7 +6,7 @@ import { BrandArt, Logo, Photo, Mark, Arrow, tint } from "./ui";
 function useSelection(onSelect: () => void) {
   const { s, busy, act } = useShow();
   async function choose(id: string) {
-    if (s.brand.id === id && s.brand.joined) return onSelect();
+    if (s.brand.id === id && s.brand.joined && !s.duel?.winner) return onSelect();
     if (
       s.campaign &&
       !s.duel?.winner &&

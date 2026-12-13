@@ -26,13 +26,16 @@ interface Beta {
   brandId: string;
   /** Campaniile încheiate pe platformă (pentru bani și panoul Global Records). */
   history: { brand: string; title: string; budget: number; fee: number; winner: string | null }[];
+  /** Rezultatul fiecărui duel încheiat (pentru Gala FAIMA): câștigătorul, scorul, cel mai bun engagement și cele mai multe continuări. */
+  duels?: { at: string; brand: string; title: string; winnerId: string; score: number; gap: number;
+    rows: { id: string; name: string; score: number; engagement: number; continuations: number }[] }[];
   /** Brandurile noi înscrise în beta (aplicația creată automat). */
   customBrands: Record<string, BrandDef>;
   /** Wish-list-ul fiecărui brand: artiștii din roster pe care îi vrea (campania pornește cu ei). */
   wishlist: Record<string, string[]>;
   phase: Phase;
   joined: boolean;
-  ideas: null | { brief: string; list: { title: string; hook: string; format: string }[]; source: "AI live" | "reguli" | "din brief · reguli"; custom?: boolean };
+  ideas: null | { brief: string; list: { title: string; hook: string; format: string }[]; source: "AI live" | "reguli" | "din brief · reguli" | "lista brandului · brief prea scurt"; custom?: boolean };
   campaign: null | {
     idea: { title: string; hook: string; format: string };
     budget: number; usage: "organic" | "paid"; track: "A" | "B"; version: number;
@@ -73,6 +76,54 @@ function officialRoster() {
     official = (JSON.parse(fs.readFileSync(path.join(process.cwd(), "data", "roster.global.json"), "utf8")).artists ?? []) as { artist: string; thumbnail: string | null }[];
   } catch { official = []; }
   return official;
+}
+
+/**
+ * Gala FAIMA reală (02:30): fiecare trofeu are câștigătorul, 3 nominalizați și motivul, calculate din TOT sezonul
+ * (toate duelurile, pe toate brandurile). Înainte de primul duel: doar „Artistul anului” (din sezon), restul „se decide”.
+ * Ordinea = ordinea ceremoniei (ultimul e marele trofeu). Etichetă: simulat (engagement-ul e simulat).
+ */
+function galaAwards(s: Beta) {
+  const all = roster();
+  const who = (id: string) => ({ id, name: all[id]?.name ?? id, thumbnail: all[id]?.thumbnail ?? null });
+  const duels = s.duels ?? [];
+  const best = <T,>(items: T[], val: (x: T) => number) => [...items].sort((a, b) => val(b) - val(a));
+  const flat = duels.flatMap((d) => d.rows.map((r) => ({ ...r, brand: d.brand })));
+  const perArtist = (val: (r: (typeof flat)[number]) => number) => {
+    const m = new Map<string, { id: string; v: number; brand: string }>();
+    for (const r of flat) { const v = val(r); if (!m.has(r.id) || v > m.get(r.id)!.v) m.set(r.id, { id: r.id, v, brand: r.brand }); }
+    return best([...m.values()], (x) => x.v);
+  };
+  const fmt1 = (n: number) => n.toLocaleString("ro-RO", { maximumFractionDigits: 1 });
+  const awards: { id: string; title: string; winner: ReturnType<typeof who> | null; nominees: (ReturnType<typeof who> & { why: string })[]; why: string; label: "simulat" }[] = [];
+  const pending = (id: string, title: string) => awards.push({ id, title, winner: null, nominees: [], why: "se decide după primul duel", label: "simulat" });
+
+  if (duels.length) {
+    const eng = perArtist((r) => r.engagement).slice(0, 3);
+    awards.push({ id: "engagement", title: "Engagementul anului", winner: who(eng[0].id), why: `${fmt1(eng[0].v)}% engagement, cel mai mare din sezon (${eng[0].brand})`, label: "simulat",
+      nominees: eng.map((x) => ({ ...who(x.id), why: `${fmt1(x.v)}% · ${x.brand}` })) });
+    const com = perArtist((r) => r.continuations).slice(0, 3);
+    awards.push({ id: "comunitate", title: "Comunitatea anului", winner: who(com[0].id), why: `${com[0].v.toLocaleString("ro-RO")} de continuări ale fanilor pe platforme (${com[0].brand})`, label: "simulat",
+      nominees: com.map((x) => ({ ...who(x.id), why: `${x.v.toLocaleString("ro-RO")} continuări · ${x.brand}` })) });
+    const ds = best(duels, (d) => d.score).slice(0, 3);
+    awards.push({ id: "duel", title: "Duelul anului", winner: who(ds[0].winnerId), why: `${ds[0].brand} · „${ds[0].title}”: ${ds[0].score.toLocaleString("ro-RO")} de puncte`, label: "simulat",
+      nominees: ds.map((d) => ({ ...who(d.winnerId), why: `${d.brand} · ${d.score.toLocaleString("ro-RO")} pct.` })) });
+  } else { pending("engagement", "Engagementul anului"); pending("comunitate", "Comunitatea anului"); pending("duel", "Duelul anului"); }
+
+  // Brandul anului: cele mai multe campanii; la egalitate, bugetul total mai mare.
+  const brands = new Map<string, { n: number; budget: number }>();
+  for (const h of s.history) { const x = brands.get(h.brand) ?? { n: 0, budget: 0 }; brands.set(h.brand, { n: x.n + 1, budget: x.budget + h.budget }); }
+  const bs = best([...brands.entries()].map(([name, x]) => [name, x.n, x.budget] as const), (x) => x[1] * 1e9 + x[2]).slice(0, 3);
+  awards.push(bs.length
+    ? { id: "brand", title: "Brandul anului", winner: { id: bs[0][0], name: bs[0][0], thumbnail: null }, why: `${bs[0][1]} ${bs[0][1] === 1 ? "campanie" : "campanii"} cu artiștii Global în sezon`, label: "simulat",
+        nominees: bs.map(([name, n]) => ({ id: name, name, thumbnail: null, why: `${n} ${n === 1 ? "campanie" : "campanii"}` })) }
+    : { id: "brand", title: "Brandul anului", winner: null, nominees: [], why: "se decide după prima campanie", label: "simulat" });
+
+  const top = Object.entries(s.season).sort((x, y) => y[1].points - x[1].points).slice(0, 3);
+  awards.push({ id: "artist", title: "Artistul anului FAIMA", winner: top[0] ? who(top[0][0]) : null, label: "simulat",
+    why: top[0] ? `${top[0][1].points.toLocaleString("ro-RO")} de puncte în sezon, ${top[0][1].contractsWon} ${top[0][1].contractsWon === 1 ? "contract câștigat" : "contracte câștigate"}` : "",
+    nominees: top.map(([id, x]) => ({ ...who(id), why: `${x.points.toLocaleString("ro-RO")} pct. · ${x.contractsWon} ${x.contractsWon === 1 ? "contract" : "contracte"}` })) });
+  return awards;
 }
 
 /** Campaniile de pe platformă, pe toate brandurile (Coca-Cola, Beach, Please!, NIBIRU și brandurile noi): fiecare cu artiștii ei. */
@@ -181,6 +232,16 @@ export async function reset() { g.__faimaBeta = fresh(); persist(g.__faimaBeta);
 export function join(brandId?: string) {
   const s = b();
   const id = brandId && (BRANDS[brandId] || s.customBrands[brandId]) ? brandId : s.brandId;
+  // Același brand, după o campanie încheiată: pornește o campanie nouă (raportul lui Fable; nativ în motor, nu doar în interfață).
+  if (id === s.brandId && s.joined && s.phase === "incheiat") {
+    const ids = s.castIds;
+    s.ideas = null; s.campaign = null; s.duel = null; s.fans = []; s.lastFanAt = {};
+    s.invites = Object.fromEntries(ids.map((x) => [x, "none"]));
+    note(s, brandOf(s).name, "pornește o campanie nouă pe aceeași platformă");
+    s.phase = "idei";
+    bump(s);
+    return;
+  }
   if (id !== s.brandId || !s.joined) {
     if (id !== s.brandId) { // alt brand intră: flux nou pentru el; sezonul, istoria și banii rămân
       s.brandId = id; s.ideas = null; s.campaign = null; s.duel = null; s.fans = [];
@@ -229,7 +290,7 @@ export async function ideas(brief: string) {
   if (!clean(text)) fail("Brief-ul n-a trecut filtrul.");
   // Brief-ul presetat → lista pregătită a brandului (ca în demo). Orice alt text → idei din textul scris (AI live sau reguli).
   const custom = text.toLowerCase() !== app.brief.trim().toLowerCase();
-  const r = custom ? await ideasFromBrief(text, brandOf(s).name, Object.values(cast()).map((a) => a.name)) : { list: app.ideas, source: app.ideasSource };
+  const r = custom ? await ideasFromBrief(text, brandOf(s).name, Object.values(cast()).map((a) => a.name), { prize: brandOf(s).defaults.prize, exclude: Object.values(roster()).map((a) => a.name), fallback: app.ideas }) : { list: app.ideas, source: app.ideasSource };
   s.ideas = { brief: text, list: r.list, source: r.source, custom };
   note(s, brandOf(s).name, custom ? `a scris un brief nou („${text.slice(0, 60)}${text.length > 60 ? "…" : ""}”) și a primit ${r.list.length} idei · ${r.source}` : `a primit ${r.list.length} idei de campanie · ${r.source}`);
   bump(s);
@@ -389,6 +450,8 @@ export function finishDuel() {
   d.status = "incheiat";
   d.winner = { id: w.id, name: w.name };
   if (s.campaign) { s.campaign.status = "incheiata"; s.history.unshift({ brand: brandOf(s).name, title: s.campaign.idea.title, budget: s.campaign.budget, fee: split(s.campaign.budget).faimaGross, winner: w.name }); }
+  (s.duels ??= []).unshift({ at: new Date().toISOString(), brand: brandOf(s).name, title: s.campaign?.idea.title ?? "", winnerId: w.id, score: w.score, gap: w.score - (rows[1]?.score ?? 0),
+    rows: rows.map((r) => ({ id: r.id, name: r.name, score: r.score, engagement: r.engagement, continuations: r.continuations })) });
   s.phase = "incheiat";
   note(s, "FAIMA", `duelul s-a încheiat: ${w.name} câștigă (${w.score} puncte, ${w.continuations} continuări de la fani) și semnează contractul următor`);
   bump(s);
@@ -540,7 +603,8 @@ export async function view(origin: string) {
       return {
         title: "Gala FAIMA", when: "la finalul sezonului (propunere)",
         what: "Finala sezonului: cei mai buni artiști ai anului primesc trofeele pe scenă, în fața brandurilor și a fanilor.",
-        trophies: ["Artistul anului FAIMA", "Duelul anului", "Engagementul anului", "Comunitatea anului"],
+        trophies: ["Artistul anului FAIMA", "Duelul anului", "Engagementul anului", "Comunitatea anului", "Brandul anului"],
+        awards: galaAwards(s),
         leader: top ? { id: top[0], name: all[top[0]]?.name ?? top[0], points: top[1].points, thumbnail: all[top[0]]?.thumbnail ?? null } : null,
         everyoneWins: [
           { who: "Platformele", get: "primesc engagement zilnic" },

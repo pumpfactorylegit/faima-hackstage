@@ -5,14 +5,14 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { appFont } from "@/lib/fonts";
 import { Mark } from "@/components/app/StageArt";
 import { useShow, type Talent, type State, type Campaign } from "./session";
-import stadium from "@/components/app/stadium.png";
-import venues from "@/components/app/venues.png";
-import cola from "@/components/app/cola.png";
-import mic from "@/components/app/mic.png";
-import gala from "@/components/app/gala.png";
+import stadium from "./stadium.webp";
+import venues from "./venues.webp";
+import cola from "./cola.webp";
+import mic from "./mic.webp";
+import gala from "./gala.webp";
 import { artistScene, lookup, lineup } from "./identity";
-import atlas from "./atlas.png";
-import beach from "./beach.png";
+import atlas from "./atlas.webp";
+import beach from "./beach.webp";
 export { Mark, appFont };
 export const tint = (key: string, color: string) => ({ [key]: color }) as CSSProperties;
 export function Vinyl({ id, studio = false }: { id: string; studio?: boolean }) {
@@ -60,13 +60,13 @@ const positions: Record<string, string> = {
   "red-bull": "0% 100%",
   essence: "100% 100%",
 };
-export function Photo({ artist: a }: { artist: Pick<Talent, "name" | "id" | "thumbnail"> }) {
+export function Photo({ artist: a, lazy = false }: { artist: Pick<Talent, "name" | "id" | "thumbnail">; lazy?: boolean }) {
   const [status, finish] = useState(a.thumbnail ? "loading" : "fallback");
   const ready = status === "ready";
   const scene = artistScene(a.id);
   const position = scene === "elia" ? "0%" : scene === "lia" ? "100%" : "50%";
   return (
-    <span className="still" data-image={status} title={ready ? a.name : a.name + " · Vizual AI"} aria-hidden>
+    <span className="still" data-artist={a.id} data-image={status} title={ready ? a.name : a.name + " · Vizual AI"} aria-hidden>
       {!ready && (
         <span
           className="backup"
@@ -85,6 +85,8 @@ export function Photo({ artist: a }: { artist: Pick<Talent, "name" | "id" | "thu
           unoptimized
           alt=""
           src={a.thumbnail}
+          decoding="async"
+          loading={lazy ? "lazy" : "eager"}
           referrerPolicy="no-referrer"
           onLoad={() => finish("ready")}
           onError={() => finish("fallback")}
@@ -223,12 +225,12 @@ export function Art({ scene }: { scene: string }) {
       <Image
         alt=""
         src={source}
-        sizes={source === venues ? "1200px" : "800px"}
+        unoptimized
         className="scene"
         fill
-        priority
+        loading="eager"
       />
-      {scene === "mara" && <Image src={mic} alt="" sizes="240px" className="mic" priority />}
+      {scene === "mara" && <Image src={mic} alt="" unoptimized className="mic" loading="eager" />}
     </div>
   );
 }
@@ -270,6 +272,27 @@ export function Logo({
     );
   return <span aria-label={b.name} role="img" className="coke" style={{ maskImage: "url(" + logo + ")" }} />;
 }
+export function BrandArrival() {
+  const { s } = useShow();
+  const [visible, show] = useState(true);
+  useEffect(() => {
+    const timer = setTimeout(() => show(false), 2000);
+    return () => clearTimeout(timer);
+  }, []);
+  if (!visible) return null;
+  return (
+    <div className="arrival" role="status" style={tint("--paint", s.brand.color)}>
+      <BrandArt />
+      <div className="arrivalTitle">
+        <Logo />
+        <strong>{s.brand.name} intră în FAIMA</strong>
+        <Wave count={35} />
+      </div>
+      <span>Scenariu demonstrativ · fără acord comercial atribuit · Vizual AI</span>
+    </div>
+  );
+}
+
 export function Arrow() {
   return (
     <svg
@@ -313,6 +336,12 @@ export function Wave({ count = 42 }: { count?: number }) {
     </span>
   );
 }
+export function simulatedHour(hour: string) {
+  const [hours, minutes] = hour.split(":").map(Number);
+  return hours === 0 ? "Minutul " + minutes + " din 48 h"
+    : "Ora " + hours + (minutes ? " și " + minutes + " min" : "") + " din 48";
+}
+
 export function Time() {
   const {
     s: { duel: d },
@@ -365,12 +394,12 @@ export function Board({
   if (!season && total === 2 && d)
     return (
       <div className={"versus" + (large ? " big" : "")} data-count={total}>
-        {items.map((a, i) => {
-          const r = d.rows[i];
+        {(!d.winner ? lineup(s) : items).map((a) => {
+          const r = d.rows.find((row) => row.id === a.id)!;
           return (
             <div className="opponent" key={a.id} style={theme(a.app.theme, a.app.font)} data-rank={r.rank}>
               <Photo artist={a} />
-              <b className="place">{i === 0 ? <Mark type="crown" /> : "#2"}</b>
+              <b className="place" key={r.rank}>{r.rank === 1 ? <Mark type="crown" /> : "#2"}</b>
               <strong>{a.name}</strong>
               <b className="points" key={r.score}>
                 {n(r.score)} <small>pct.</small>
@@ -389,7 +418,7 @@ export function Board({
         <span>VS</span>
       </div>
     );
-  const unit = large ? Math.min(15, 44 / total) + "cqh" : "70px";
+  const unit = large ? (season ? 44 : 52) / total + "cqh" : "70px";
   const max = season ? items[0]?.season.points : d?.rows[0].score;
   return (
     <div

@@ -1,5 +1,6 @@
 "use client";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useDuelScreen, usePhoneViewport } from "./device";
 import { cue } from "./preview";
 
 import type { view } from "@/lib/beta";
@@ -21,10 +22,19 @@ export function useShow() {
   return useContext(ChannelContext)!;
 }
 
-async function request(path: string, body?: Record<string, unknown>): Promise<State> {
-  const res = await fetch("/api/beta/" + path, {
+async function request(path: string, body?: Record<string, unknown>, controller = new AbortController()): Promise<State> {
+  const timeout = window.setTimeout(() => controller.abort(), body ? 30000 : 12000);
+  try {
+    return await fetchState(path, body, controller.signal);
+  } finally {
+    window.clearTimeout(timeout);
+  }
+}
+
+async function fetchState(path: string, body: Record<string, unknown> | undefined, signal: AbortSignal): Promise<State> {
+  const res = await fetch(path === "replay" ? "/beta/replay" : "/api/beta/" + path, {
     cache: "no-store",
-    signal: AbortSignal.timeout(body ? 30000 : 12000),
+    signal,
     ...(body && {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -44,6 +54,8 @@ class Refusal extends Error {}
 
 export function Session({ children }: { children: React.ReactNode }) {
   const [s, set] = useState<State>();
+  usePhoneViewport();
+  useDuelScreen(s?.duel?.status === "live");
   const [epoch, advance] = useState(0);
   const lastRevision = useRef(0);
   const lastState = useRef<State | null>(null);
@@ -52,6 +64,8 @@ export function Session({ children }: { children: React.ReactNode }) {
     if (data.rev < lastRevision.current) advance((id) => id + 1);
     if (lastRevision.current !== data.rev) {
       const before = lastState.current;
+      if (before?.duel?.winner && !data.duel && data.brand.id === before.brand.id && data.brand.joined)
+        advance((id) => id + 1);
       const c = before?.campaign;
       remember(
         before?.brand.id === data.brand.id &&
@@ -95,34 +109,48 @@ export function Session({ children }: { children: React.ReactNode }) {
   const writing = useRef(false);
   const generation = useRef(0);
   useEffect(() => {
-    let reading = false,
-      disposed = false;
+    let current: AbortController | undefined;
+    let disposed = false;
     const poll = async () => {
-      if (reading || writing.current || document.hidden) return;
-      reading = true;
+      if (current || writing.current || document.hidden || disposed) return;
+      const controller = new AbortController();
+      current = controller;
       const token = generation.current;
       try {
-        const data = await request("state");
-        if (!disposed && token === generation.current) {
+        const data = await request("state", undefined, controller);
+        if (!disposed && current === controller && token === generation.current) {
           disconnect(false);
           publish(data);
         }
       } catch {
-        if (!disposed && token === generation.current) disconnect(true);
+        if (!disposed && current === controller && token === generation.current) disconnect(true);
       } finally {
-        reading = false;
+        if (current === controller) current = undefined;
       }
+    };
+    // Never replay a POST. Replace only an old state read after a suspended tab resumes.
+    const resume = () => {
+      current?.abort();
+      current = undefined;
+      void poll();
     };
     void poll();
     const timer = setInterval(poll, 1000);
-    document.addEventListener("visibilitychange", poll);
+    document.addEventListener("visibilitychange", resume);
+    window.addEventListener("focus", resume);
+    window.addEventListener("online", resume);
+    window.addEventListener("pageshow", resume);
     return () => {
       disposed = true;
+      current?.abort();
       clearInterval(timer);
-      document.removeEventListener("visibilitychange", poll);
+      document.removeEventListener("visibilitychange", resume);
+      window.removeEventListener("focus", resume);
+      window.removeEventListener("online", resume);
+      window.removeEventListener("pageshow", resume);
     };
   }, []);
-  async function act(path: string, body = {}) {
+  async function act(path: string, body: Record<string, unknown> = {}) {
     if (writing.current) return false;
     writing.current = true;
     generation.current++;
@@ -134,7 +162,9 @@ export function Session({ children }: { children: React.ReactNode }) {
     }
     warn("");
     try {
-      const data = await request(path, body);
+      const data = path === "brand/join" && s?.duel?.winner && body.brandId === s.brand.id
+        ? await request("replay", { ...body, startedAt: Date.parse(s.duel.startedAt) })
+        : await request(path, body);
       if (path === "reset") cue(data, "off");
       if (path === "reset" && lastRevision.current === 1) advance((id) => id + 1);
       publish(data);

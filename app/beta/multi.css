@@ -409,15 +409,15 @@
     font-size: 22px;
     box-shadow: 0 5px 25px #07021888;
   }
-  & .opponent:first-child {
+  & .opponent[data-rank="1"] {
     border-color: var(--gold);
     box-shadow: 0 0 32px #ffcc5126;
   }
-  & .opponent:first-child .place {
+  & .opponent[data-rank="1"] .place {
     background: var(--gold);
     color: #110e19;
   }
-  & .opponent:first-child .points {
+  & .opponent[data-rank="1"] .points {
     color: var(--gold);
   }
   & .core .versus.big {

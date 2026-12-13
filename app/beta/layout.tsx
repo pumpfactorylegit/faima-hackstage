@@ -6,7 +6,17 @@ import "./r3.css";
 import "./multi.css";
 import "./brief.css";
 import "./finish.css";
+import "./studio.css";
+import "./phones.css";
+import type { Viewport } from "next";
 import type { CSSProperties } from "react";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+};
 
 export const metadata = {
   title: "FAIMA · Live",
