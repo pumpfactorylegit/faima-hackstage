@@ -105,7 +105,8 @@ function galaAwards(s: Beta) {
     const com = perArtist((r) => r.continuations).slice(0, 3);
     awards.push({ id: "comunitate", title: "Comunitatea anului", winner: who(com[0].id), why: `${com[0].v.toLocaleString("ro-RO")} de continuări ale fanilor pe platforme (${com[0].brand})`, label: "simulat",
       nominees: com.map((x) => ({ ...who(x.id), why: `${x.v.toLocaleString("ro-RO")} continuări · ${x.brand}` })) });
-    const ds = best(duels, (d) => d.score).slice(0, 3);
+    // Un artist o singură dată între nominalizați (duelul lui cel mai bun), chiar dacă brandul lui a rulat de două ori în sezon.
+    const ds = best(duels, (d) => d.score).filter((d, i, list) => list.findIndex((x) => x.winnerId === d.winnerId) === i).slice(0, 3);
     awards.push({ id: "duel", title: "Duelul anului", winner: who(ds[0].winnerId), why: `${ds[0].brand} · „${ds[0].title}”: ${ds[0].score.toLocaleString("ro-RO")} de puncte`, label: "simulat",
       nominees: ds.map((d) => ({ ...who(d.winnerId), why: `${d.brand} · ${d.score.toLocaleString("ro-RO")} pct.` })) });
   } else { pending("engagement", "Engagementul anului"); pending("comunitate", "Comunitatea anului"); pending("duel", "Duelul anului"); }

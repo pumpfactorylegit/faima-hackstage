@@ -1,4 +1,5 @@
 "use client";
+import { Honors } from "./gala";
 import { matches } from "./identity";
 import { CampaignGrid } from "./campaigns";
 import { Solutions, Price, budgetSummary } from "./assistant";
@@ -421,18 +422,26 @@ export default function Label() {
       <div className="headline pair">
         <h1>Global Records</h1>
         <nav>
-          {["Radar", "Campanii", "Venituri", "Jurnal"].map((item, i) => (
+          {["Radar", "Campanii", "Venituri", "Jurnal", "Gala FAIMA"].map((item, i) => (
             <button key={item} aria-pressed={i === tab} onClick={() => go(i)}>
               {item}
             </button>
           ))}
         </nav>
       </div>
+      <section className="recordsBand" aria-label="Rezultatele sezonului simulat">
+        <div><small>Artiști</small><strong>{s.roster.length}</strong></div>
+        <div><small>Campanii încheiate</small><strong>{s.history.length}</strong></div>
+        <div key={s.history.length}>
+          <small>{s.history[0] ? "Ultimul câștigător · "+s.history[0].brand : "Rezultate"} · simulat</small>
+          <strong><Mark type="crown"/>{s.history[0]?.winner ?? "Primul duel urmează"}</strong>
+        </div>
+      </section>
       {tab === 1 && <CampaignGrid onSelect={() => go(0)} />}
       <div key={tab} className="dashboard enter">
-        {tab === 0 ? <Radar /> : tab === 1 ? <History /> : tab === 2 ? <Revenue /> : <Journal />}
+        {tab === 0 ? <Radar /> : tab === 1 ? <History /> : tab === 2 ? <Revenue /> : tab === 4 ? <Honors /> : <Journal />}
         <div className="stack">
-          {tab === 2 ? <Money /> : <Campaign />}
+          {tab === 2 ? <Money /> : tab === 4 ? <History /> : <Campaign />}
           {tab === 0 && <Journal />}
           {tab === 3 && s.duel && (
             <section className="panel">

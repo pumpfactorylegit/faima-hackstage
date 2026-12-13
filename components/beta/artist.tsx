@@ -1,4 +1,6 @@
 "use client";
+import { Photo } from "./ui";
+import type { Award } from "./ceremony";
 import { cue } from "./preview";
 import { useState, useRef } from "react";
 import Image from "next/image";
@@ -25,18 +27,17 @@ import {
   appFont,
 } from "./ui";
 
-function Share({ artist: a }: { artist: Talent }) {
+function Share({ artist: a, award, back }: { artist: Talent; award?: Award; back: () => void }) {
   const { s } = useShow();
   const [error, warn] = useState(false);
   const [working, wait] = useState(false);
   const preview = useRef<HTMLDivElement>(null);
-  const result = s.duel!;
-  const won = result.winner?.id === a.id;
-  const title = won ? "Contract nou" : "Gala FAIMA";
-  const line = "Locul " + a.season.rank + " în sezon · " + n(a.season.points) + " pct.";
+  const won = !!award || s.duel?.winner?.id === a.id;
+  const title = award?.title ?? (won ? "Contract nou" : "Gala FAIMA");
+  const line = award ? "Trofeu · Gala FAIMA" : "Locul " + a.season.rank + " în sezon · " + n(a.season.points) + " pct.";
   const { hashtag: tag, title: cardTitle, line: cardLine } = a.app.shareCard;
   const caption =
-    cardLine.includes("Coca-Cola") || cardTitle.startsWith("Locul 1") ? a.app.headline : cardLine;
+    award?.why ?? (cardLine.includes("Coca-Cola") || cardTitle.startsWith("Locul 1") ? a.app.headline : cardLine);
   async function share(save = false) {
     wait(true);
     warn(false);
@@ -47,12 +48,12 @@ function Share({ artist: a }: { artist: Talent }) {
       canvas.width = 1080;
       canvas.height = 1920;
       const ctx = canvas.getContext("2d")!;
-      const { primary, surface } = a.app.theme;
+      const { primary, surface } = award ? { primary: "#ffda8b", surface: "#100d14" } : a.app.theme;
       ctx.fillStyle = surface;
       ctx.fillRect(0, 0, 1080, 1920);
-      const scene = artistScene(a.id);
-      const slice = scene === "mara" ? image.naturalWidth : image.naturalWidth / 3;
-      const center = ({ mara: 0.5, elia: 0.5, vlad: 1.5, lia: 2.5 }[scene] ?? 0.5) * slice;
+      const scene = award ? "gala" : artistScene(a.id);
+      const slice = award || scene === "mara" ? image.naturalWidth : image.naturalWidth / 3;
+      const center = award ? image.naturalWidth * .76 : ({ mara: 0.5, elia: 0.5, vlad: 1.5, lia: 2.5 }[scene] ?? 0.5) * slice;
       const width = Math.min(slice, (image.naturalHeight * 1080) / 1550);
       ctx.drawImage(image, center - width / 2, 0, width, (width * 1550) / 1080, 0, 0, 1080, 1550);
       const grad = ctx.createLinearGradient(0, 0, 0, 1550);
@@ -71,14 +72,25 @@ function Share({ artist: a }: { artist: Talent }) {
       write(title.toUpperCase(), 1070, "136px " + display, primary);
       write(a.name, 1290, "136px " + appFont(a.app.font).fontFamily);
       write(line, 1430, "bold 58px Arial");
-      write(caption, 1530, "42px Arial");
-      write(tag, 1650, "74px " + display, primary);
+      if (award) {
+        ctx.font = "42px Arial";
+        let line = "", y = 1510;
+        for (const word of caption.split(" ")) {
+          if (ctx.measureText(line + word).width > 936) {
+            write(line.trim(), y, ctx.font);
+            line = ""; y += 52;
+          }
+          line += word + " ";
+        }
+        write(line.trim(), y, ctx.font);
+      } else write(caption, 1530, "42px Arial");
+      write(award ? "#GalaFAIMA" : tag, award ? 1700 : 1650, "74px " + display, primary);
       write("Sezon simulat · Vizual AI", 1760, "38px Arial");
       write("Scenariu demonstrativ · fără acord comercial atribuit", 1820, "38px Arial");
       const blob = await new Promise<Blob>((resolve, reject) =>
         canvas.toBlob((b) => (b ? resolve(b) : reject())),
       );
-      const file = new File([blob], "FAIMA-" + a.id + ".png", { type: "image/png" });
+      const file = new File([blob], "FAIMA-" + a.id + (award ? "-" + award.id : "") + ".png", { type: "image/png" });
       if (!save && navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: "FAIMA · " + a.name + " · " + title });
       } else {
@@ -96,9 +108,9 @@ function Share({ artist: a }: { artist: Talent }) {
   }
   return (
     <Reveal>
-      <div className="story" ref={preview}>
-        <Art scene={a.id} />
-        <small>{tag} · Vizual AI</small>
+      <div className="story" data-trophy={!!award} ref={preview}>
+        <Art scene={award ? "gala" : a.id} />
+        <small>{award ? "#GalaFAIMA" : tag} · Vizual AI</small>
         <Mark type={won ? "crown" : "wave"} />
         <h1>{title}</h1>
         <h2>{a.name}</h2>
@@ -113,6 +125,7 @@ function Share({ artist: a }: { artist: Talent }) {
         Salvează PNG · 1080 × 1920
       </button>
       {error && <p role="alert">Cardul nu s-a putut salva. Încearcă din nou.</p>}
+      <button className="quiet" onClick={back}>Înapoi la sezon</button>
       <h3>Clasamentul sezonului</h3>
       <Board season focus={a.id} />
     </Reveal>
@@ -153,7 +166,8 @@ function Cover({ artist: a }: { artist: Talent }) {
   );
 }
 function Profile({ a, scene }: { a: Talent; scene?: string }) {
-  const { s, busy, act } = useShow();
+  const { s, busy, act, ceremony } = useShow();
+  const [selected, select] = useState("");
   const [open, show] = useState(scene === "story-" + a.id);
   const [card, share] = useState(scene === "card-" + a.id);
   const c = s.campaign,
@@ -161,7 +175,27 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
     season = a.season;
   const rank = d?.rows.find((r) => r.id === a.id)?.rank;
   const active = s.artists.some((x) => x.id === a.id) && !!c;
-  if (active && d?.winner && card) return <Share artist={a} />;
+  const medals = s.gala.awards.filter(t => t.id !== "brand" && t.winner?.id === a.id);
+  const picked = medals.find(t => t.id === selected);
+  const live = ceremony.revealed && ceremony.current?.id !== "brand" && ceremony.current?.winner?.id === a.id ? ceremony.current : undefined;
+  if (picked) return <Share artist={a} award={picked} back={() => select("")} />;
+  if (live) return <Reveal>
+    <div className="gReceived" role="status">
+      <Art scene="gala" /><Burst />
+      <small>Gala FAIMA · Sezon simulat</small>
+      <Photo artist={a} />
+      <h1>{live.title}</h1>
+      <h2>{a.name}</h2><p>{live.why}</p>
+    </div>
+    <button className="cta" onClick={() => select(live.id)}>Vezi cardul trofeului <Arrow /></button>
+  </Reveal>;
+  if (active && d?.winner && card) return <Share artist={a} back={() => {share(false); cue(s, "off");}} />;
+  const trophies = !ceremony.active && !!s.duel?.winner && s.orders.length > 0 && medals.length > 0 && (
+    <div className="gCollection">
+      <small>Trofeele tale · Gala FAIMA · Simulat</small>
+      {medals.map(t => <button key={t.id} onClick={() => select(t.id)}><Mark type="crown" />{t.title}<Arrow /></button>)}
+    </div>
+  );
   if (active && d)
     return (
       <Reveal>
@@ -190,6 +224,7 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
             ? "+" + [500, 200, 120, 80, 60, 40][rank! - 1] + " pct. în sezonul simulat"
             : "Duelul " + s.brand.name}
         </p>
+        {d.winner && trophies}
         <small>Continuări pe platforme · simulat</small>
         <Board focus={a.id} />
         {d.winner ? (
@@ -230,7 +265,7 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
           <TermsLine c={c} />
         </div>
         <button className="cta" disabled={busy} onClick={() => act("artist/accept", { artistId: a.id })}>
-          Accept <Mark type="check" />
+          Accept participarea <Mark type="check" />
         </button>
         <button
           className="quiet"
@@ -262,11 +297,13 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
             cue(s, "story-" + a.id);
           }}
         >
-          <Logo />
+          {s.brand.id==="banca-transilvania" ? (
+            <span className="btNotice"><b>{s.brand.name}</b><strong>Provocare nouă</strong></span>
+          ) : <><Logo />
           <span>
             Provocare nouă · {s.brand.name}
             <strong>{c.idea.title}</strong>
-          </span>
+          </span></>}
           <Arrow />
         </button>
       ) : (
@@ -313,6 +350,7 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
           Înapoi la brand <Arrow />
         </Link>
       )}
+      {trophies}
       <details>
         <summary>Schimbă artistul</summary>
         {lineup(s).map((other) => (
@@ -326,7 +364,7 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
   );
 }
 export default function Artist({ id, scene }: { id: string; scene?: string }) {
-  const { s } = useShow();
+  const { s, ceremony } = useShow();
   const a = lookup(s, id);
   return (
     <main
@@ -337,8 +375,8 @@ export default function Artist({ id, scene }: { id: string; scene?: string }) {
       <Top title="Artist" />
       {a ? (
         <>
-          <Profile a={a} scene={scene} />
-          {!lineup(s).some((x) => x.id === id) && (
+          <Profile key={ceremony.active ? ceremony.index : "season"} a={a} scene={scene} />
+          {!ceremony.active && !lineup(s).some((x) => x.id === id) && (
             <Link className="cta" href={"/beta/artist/" + lineup(s)[0].id}>
               Vezi artiștii activi <Arrow />
             </Link>

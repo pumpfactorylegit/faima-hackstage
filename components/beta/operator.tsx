@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { useShow } from "./session";
+import { GalaControls } from "./gala";
 import { Counts, Mark, Start, Time, phases } from "./ui";
 
 const steps = [
@@ -63,6 +64,7 @@ export default function Operator() {
           </b>
           <Time />
         </div>
+        <GalaControls />
         {notice && (
           <p role="alert" className="danger">
             {notice}

@@ -1,0 +1,82 @@
+@page{size:1920px 1080px;margin:0}
+.dfDeck{background:#050608;line-height:1.2;color:white}
+.dfView{position:relative;width:min(1920px,100vw);aspect-ratio:16/9;margin:auto;overflow:hidden}
+.fb .dfSheet{width:1920px;height:1080px;--accent:#ff3a59;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 92% -20%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 59%),#0a0a11;color:#fff;padding:56px 86px 48px;display:grid;grid-template-rows:63px 1fr 54px;font-size:36px;font-variant-numeric:tabular-nums}
+.dfSheet[data-tone=gold]{--accent:#ffda8b}
+.dfSheet[data-tone=mint]{--accent:#6defd4}
+.dfSheet[data-tone=violet]{--accent:#b69cff}
+.dfSheet header,.dfSheet footer{display:flex;align-items:center;font-size:28px;font-weight:600;gap:40px;color:#d9d7e2}
+.dfSheet header>div{display:flex;align-items:center;gap:14px;color:#fff;font:400 56px/1 var(--title)}
+.dfSheet header svg{width:60px;height:60px;color:var(--accent)}
+.dfSheet header>span{letter-spacing:.045em;font-size:28px;text-transform:uppercase}
+.dfSheet header>span:last-child,.dfSheet footer>span{margin-left:auto}
+.dfSheet footer{border-top:1px solid #ffffff36;align-items:end}
+.dfBody{display:flex;flex-direction:column;justify-content:center;position:relative;min-height:0;gap:38px}
+.fb .dfSheet h1,.fb .dfSheet h2{color:#fff;font:400 109px/1.125 var(--title);letter-spacing:-.017em;text-wrap:pretty;margin:0}
+.fb .dfSheet :is(h1,h2) span,.dfSheet strong{font:inherit;color:var(--accent)}
+.fb .dfSheet p{font-size:41px;line-height:1.24;letter-spacing:-.018em;color:#e5e3eb;margin:0;text-wrap:pretty;font-weight:400}
+.dfSheet strong{display:block;font-size:33px;line-height:1.28;font-weight:600}
+.fb .dfSheet h1{font-size:324px;margin:0 0 32px}
+.dfLead{width:1000px}
+.fb .dfLead p{font-size:59px}
+.dfSound{position:absolute;inset:0 -180px 0 auto;z-index:-1;display:flex;gap:10px;align-items:center;mask-image:linear-gradient(90deg,transparent 4%,#000 38%)}
+.dfSound i{width:12px;border-radius:20px;background:linear-gradient(180deg,#ff9267,#ff214a 55%,#7f0b49)}
+.dfSide{display:grid;grid-template-columns:920px 1fr;align-items:center;gap:98px}
+.dfSide>div:first-child,.dfPilot>div:last-child{display:grid;gap:36px}
+.dfStill{position:relative;overflow:hidden;width:100%;border-radius:24px;box-shadow:0 0 0 2px #ffffff25,0 30px 60px #0005;background:#0a0a10}
+.dfStill img{position:absolute;display:block;max-width:none;object-fit:contain}
+.dfChat{display:grid;gap:14px}
+.dfChat>div{display:grid;justify-items:start;gap:7px}
+.dfChat span{font-size:28px;color:#c6c6d1;font-weight:600;padding:0 10px}
+.dfChat b{font-size:40px;line-height:1.2;padding:22px 34px;border-radius:37px 37px 37px 6px;background:#252632;letter-spacing:-.025em}
+.dfChat>div:nth-child(even){justify-items:end}
+.dfChat>div:nth-child(even) b{background:#c91b42;border-radius:37px 37px 6px 37px}
+.dfChat>div:last-child b{background:var(--gold);color:#110e11}
+.dfHeading{display:flex;align-items:center;justify-content:space-between;gap:58px}
+.dfHeading h2{flex:none}
+.fb .dfHeading p{max-width:760px;font-size:39px}
+.dfSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:35px}
+.dfSteps .dfStill{aspect-ratio:1.6!important}
+.dfSteps>div>div:last-child{display:flex;align-items:baseline;gap:18px;font-size:38px;line-height:1.15;letter-spacing:-.02em;font-weight:600;margin-top:36px}
+.dfSteps b{font:400 50px/1 var(--title);color:var(--accent)}
+.dfDouble{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.fb .dfSheet:is([data-p="8"],[data-p="11"]) .dfBody{gap:26px}
+.fb .dfSheet:is([data-p="8"],[data-p="11"]) .dfBody>p{font-size:32px}
+.dfSheet[data-p="11"] .dfDouble{grid-template-columns:736px 1fr}
+.dfSheet[data-p="5"] .dfStill{width:704px}
+.dfSheet[data-p="14"] .dfSide h2{font-size:116px}
+.dfSheet[data-p="14"] .dfSide{gap:74px}
+.dfSheet table{width:100%;font-size:36px;line-height:1.18;border-collapse:collapse;letter-spacing:-.015em}
+.dfSheet :is(td,th){border-top:2px solid #ffffff22;padding:25px 20px 25px 0;text-align:left}
+.dfSheet td:first-child{width:278px;color:var(--accent);font-weight:700}
+.dfSheet th{width:435px}
+.dfSheet td:last-child{color:#e4e3eb}
+.dfSheet :is([data-kind="1"],[data-kind="2"]) td:first-child{color:#bbadff}
+.dfSheet [data-kind="3"] td:first-child{color:#7fd2ff}
+.dfSheet [data-kind="4"] td:first-child{color:#ff8499}
+.dfSheet [data-kind="5"] td:first-child{color:var(--gold)}
+.dfPilot{display:grid;grid-template-columns:750px 1fr;gap:120px;align-items:center}
+.dfPilot>div:first-child{color:var(--accent);font:400 505px/1.05 var(--title);letter-spacing:0}
+.dfPilot>div:first-child span{display:block;font-size:108px;letter-spacing:0;margin-top:25px}
+.dfLinks{display:flex;gap:50px;color:#fff;font-size:35px;font-weight:600}
+.dfLinks:empty{display:none}
+@media screen{
+ .dfView[data-shown=false]{display:none}
+ .dfDeck[data-single=true]{display:grid;place-items:center;position:fixed;inset:0}
+ .dfDeck[data-single=true] .dfView{width:min(100vw,177.7777778dvh)}
+ .dfView{container-type:size}
+ .dfSheet{transform-origin:top left;transform:scale(calc(100cqw / 1920px))}
+ .dfDeck[data-single=false] .dfView+.dfView{margin-top:24px}
+}
+@media print{
+ html:has(.dfDeck),body:has(.dfDeck),body:has(.dfDeck) .fb,.dfDeck{margin:0!important;padding:0!important;min-height:0!important;height:auto!important;display:block!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .dfView{width:1920px;height:1080px;margin:0;break-inside:avoid;break-after:page;display:block}
+ .dfView:last-child{break-after:auto}
+}
+.fb .dfSheet{grid-template-columns:minmax(0,1fr)}
+.dfSteps{grid-template-columns:repeat(4,minmax(0,1fr))}
+.dfSteps>div{min-width:0}
+.dfSteps>div:first-child img,.dfSteps>div:last-child img{top:-3%!important}
+.dfSteps>div:nth-child(3) img{top:-41%!important}
+.dfSheet[data-p="8"] .dfDouble{padding-inline:48px}
+.dfSheet[data-p="8"] .dfBody{gap:37px}

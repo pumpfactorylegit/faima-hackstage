@@ -1,8 +1,95 @@
-# FAIMA · Telefoane · 0158 · Predare C
+# C · MASTER de predare, 90 de secunde, PDF și finalul Galei
+
+Versiunea actuală înlocuiește montajul anterior. Se preiau app/beta, components/beta (cu cele 36 de miniaturi din master) și docs/prezentare/capturi. Motorul, API-ul, scripturile și datele sunt cele primite în 0338. Se pornește cu bash scripts/start-beta.sh 3283 pe un port liber.
+
+## Film
+MP4-ul conține coloana sonoră stereo generată integral din cod. Pagina de randare rulează mut. /beta/trailer?t=0, apoi await window.__trailer.ready și await window.__trailer.seek(i*1000/30) pentru i între 0 și 2699, la 1920 × 1080. Durata este 90000 ms. await window.__trailer.audio() exportă WAV stereo la 48 kHz. Spațiu pentru pauză și săgeți pentru salturi de 5 secunde. Decizia finală este un singur film pentru jurizare, fără tăietură de scenă.
+
+| Secunde | Conținut |
+|---|---|
+| 0–9 | Mesaje între roluri fictive, acordul pentru postare și drepturile de reclamă |
+| 9–28 | Campionatul anual, 36 de artiști, 8 branduri |
+| 28–46,5 | Brief, 24 de idei, 3 soluții, provocare, accept (live-hand 39,5–42), 4 aprobări |
+| 46,5–61,5 | Duel, feed ilustrativ fără oameni, un telefon, zece și cincizeci. Gesturile și scorurile intermediare sunt simulate, pe baza instantaneelor cursei. Fanii plătesc zero. |
+| 61,5–70,5 | Răsturnarea, podiumul, contractul următor, venitul din campanii |
+| 70,5–79,5 | Coroană, trofeu și cele 5 premii simulate |
+| 79,5–90 | Beneficiarii, pilotul, Global Records și întrebarea finală în liniște |
+
+Am folosit coperțile clipurilor oficiale indicate în datele primite. Unele sunt ilustrații. Nu există voci, chipuri sintetizate sau declarații atribuite unor artiști. Filmul arată interfața construită în cod pe date fixe. Nu am inclus filmări de mâini. Cu încă 30 de minute aș proba mixul pe boxele sălii.
+
+## PDF și aplicație
+/beta/deck are 14 pagini, /beta/deck?p=5 și săgețile schimbă pagina. Parametrii repo și video activează linkurile pe ultima pagină după publicare. Finalul Galei ocupă tot proiectorul, panoul Global Records arată artiștii, campaniile și ultimul câștigător. Am ajustat coperta Coca-Cola, notificarea BT și intrările pe faze. Verificări în Chrome cu telefoane emulate, fără probă fizică pe hotspot. Build, tsc, ESLint, 111/111 teste, 26/26 pași și 17/17 verificări de integrare. MP4-ul are 2.700 de cadre, 30 fps. Am verificat repetabilitatea cu 10 momente aleatorii și două momente din secvența fanilor.
+
+---
+
+# C · Prezentarea FAIMA, runda 0338
+
+Preia app/beta, components/beta (inclusiv master, cu cele 36 de miniaturi oficiale la rezoluție mare) și docs/prezentare/capturi. Cele 14 pagini de la /beta/deck se tipăresc din Chrome, format CSS 1920 × 1080, fără margini, cu fundaluri. Pentru scenă, /beta/deck?p=5 și săgețile stânga/dreapta. Verificat prin export și randare a tuturor paginilor, fără acces extern.
+
+Pe ultima pagină, rândul cu linkuri se activează după publicare. Completează obiectul links din app/beta/deck/page.tsx sau adaugă la adresa de tipărire parametrii repo și video cu URL-urile finale codificate. Până atunci rândul rămâne ascuns. Datele despre bani vin din instantaneul money. La capturile din aplicație, explicațiile mari de lângă imagine preiau informația pentru citirea din sală.
+
+# C · Trailer FAIMA, runda 0338
+
+Începutul e un schimb de mesaje între roluri fictive. Confuzia despre drepturi se rezolvă în interfața aceleiași campanii, apoi vedem ce câștigă fiecare. Montajul păstrează o singură idee în prim-plan la fiecare schimbare.
+
+| Secunde | Cadru |
+|---|---|
+| 0–11,5 | Conversație și întrebarea despre reclamă |
+| 11,5–20,5 | 8 branduri, 36 de artiști, identitatea FAIMA |
+| 20,5–33 | Coca-Cola, brief, idei, drepturi și soluția B |
+| 33–42,5 | Notificare, accept, patru aprobări. Intervalul 35–37,5 este shot-ul „live-hand” care poate fi înlocuit cu o filmare. |
+| 42,5–53 | Cursă comprimată, victorie, contract nou |
+| 53–63 | Sezonul și cinci trofee simulate |
+| 63–76 | Beneficii, Global Records, „Cu ce brief începem?” |
+
+Se preiau app/beta și components/beta integral. La /beta/trailer?t=0 așteaptă window.__trailer.ready, apoi await window.__trailer.seek(i*1000/30) pentru i de la 0 la 2279. 1920 × 1080, 30 fps. Durata în ms este window.__trailer.duration. await window.__trailer.audio() dă un Blob WAV original de 76 s, fără mostre externe. Pagina rulează mut. Spațiu controlează pauza, iar săgețile sar câte 5 secunde. /beta/trailer?stage=1 se joacă 27 de secunde și trece la /beta la terminarea redării automate. seek rămâne pe cadrul cerut.
+
+Datele din season.json sunt fixe. La testul Chrome, cele zece momente alese aleatoriu s-au repetat identic. Clipul folosește miniaturi oficiale și un decor local de rezervă. Nu am inclus filmări de mâini sau voci. Cu încă 30 de minute aș face un mix separat adaptat boxelor din sală și o probă cu proiectorul fizic.
+
+# FAIMA · Proiector 0310 · Predare C către Fable
+
+## Integrare
+- Preia directoarele complete `app/beta/` și `components/beta/`, inclusiv `projector.css` și `spotlight.tsx`. Motorul, API-ul beta, scripturile și datele corespund arhivei ASTRA 0310. Rulează o singură instanță. Din proiectul extras poți folosi `bash scripts/start-beta.sh 3273` pe un port liber.
+- Pentru testele de scenă, deschide `/beta/duel` la 1440 × 900. Controlează din `/beta/brand` și `/beta` → Operator. În Gală, „Dezvăluie câștigătorul” deschide prezentarea pe tot ecranul. Primele patru trofee revin în centru după 2,7 secunde. La Artistul anului FAIMA, apasă „Finalul Galei” din proiecție, Operator sau telefonul brandului. La Duelul anului, nominalizările sunt grupate după ID-ul artistului și se păstrează rezultatul lui cel mai bun.
+- Coperțile folosesc miniaturile oficiale ale clipurilor. Unele includ grafică, text sau ilustrații. Fără conexiune la imaginile externe se folosește decorul local. Premiile și campaniile fac parte din sezonul simulat.
+
+## Verificări
+- Build de producție, TypeScript, ESLint, 111/111 teste automate, 26/26 pași de repetiție și 17/17 verificări de integrare.
+- Chrome, telefon emulat 400 × 860 și proiector 1440 × 900. Repetiția NIBIRU a păstrat proiectorul deschis de la început. „ceva cu prietenia la munte” → primele trei idei, cârligul fiecăreia și încă 21 pe telefon → prima idee → condiții → reclamă plătită → înregistrarea B. La pasul cu soluțiile, centrul nu conține citatul, ultima soluție se încheie deasupra barei de faze, iar diferența este +1.600 €. Pentru Coca-Cola este +2.000 €. Bugetul inițial se păstrează alegând înregistrarea B.
+- Din Operator am rulat Coca-Cola, Banca Transilvania și NIBIRU. Apoi am parcurs Coca-Cola cu acceptare pe telefonul artistului, acceptări pentru ceilalți din Brand, toate aprobările, pornirea duelului, încheiere accelerată, buget, comanda următoare și toate cele cinci dezvăluiri. La Duelul anului, cele două apariții ale lui Alex Velea au devenit una. Artistul anului a rămas pe tot ecranul până la comanda explicită de final.
+- Am verificat ecranul de victorie pentru toate cele opt branduri la 1440 × 900, inclusiv numele, imaginea și sigla brandului. Pentru această verificare am folosit avansarea automată la duel.
+- În WebKit, am verificat separat marele trofeu la 1280 × 720, 1440 × 900 și 1920 × 1080 cu datele ceremoniei redate local, animații reduse și acces blocat la miniaturile externe. Numele, trofeul, decorul local și comanda de final rămân vizibile.
+- Am încheiat duelul Essence și am verificat câștigătoarea YUKA, plus coperțile YUKA și ADI. Proba cu un proiector fizic, telefoanele reale și hotspotul rămâne pentru sală.
+
+---
+
+# Istoric · Gala 0248
+
+## Ce se preia
+- Preia integral `app/beta/` și `components/beta/` prin scriptul de integrare C. Motorul, API-ul beta, scripturile și datele corespund arhivei ASTRA 0248. Folosește o singură instanță de producție. Din proiectul extras poți rula `bash scripts/start-beta.sh 3271` pe un port liber. Compilarea poate necesita internet pentru fonturi.
+- `/beta/gala` sincronizează doar poziția în ceremonie în memoria procesului. Verifică sesiunea și poziția înainte de a avansa. La repornirea serverului, redeschide Gala. Toate rezultatele, nominalizările și motivele provin din `s.gala.awards` și se pot modifica după o comandă nouă. Datele de sezon sunt simulate.
+
+## Pe scenă
+1. Înainte de primul duel, deschide „Gala FAIMA” în antetul proiecției. Patru trofee sunt în așteptare. Artistul anului se bazează pe punctele de început ale sezonului.
+2. După duel și comandă, alege „Gala FAIMA” din capitolele proiecției. O poți deschide și din telefonul brandului, Operator sau Global Records. „Dezvăluie câștigătorul” lasă loc pentru anunțul prezentatorului, iar „Următorul trofeu” trece la nominalizările următoare. Săgeata din stânga revine un pas. După Artistul anului apasă „Finalul Galei”, apoi „Venituri” pentru epilog.
+3. Pe telefonul câștigătorului apare trofeul, inclusiv pentru un artist dintr-o campanie anterioară. „Vezi cardul trofeului” permite salvarea PNG la 1080 × 1920. După închiderea ceremoniei, trofeele sezonului rămân accesibile în profil. Fila „Gala FAIMA” din Global Records afișează palmaresul și istoricul.
+4. Fotografiile provin din miniaturile oficiale ale clipurilor. Unele sunt ilustrații. Fără acces la imagine apare coperta locală „Vizual AI”. Cardurile pentru distribuire folosesc trofeul local și fontul artistului.
+
+## Probe efectuate
+- Build de producție, TypeScript, ESLint, 111/111 verificări, 26/26 pași de repetiție și 17/17 verificări de integrare.
+- Chrome la 1440 × 900 și 400 × 860 emulat. Am verificat sezonul inițial și trei dueluri încheiate prin operator pe Coca-Cola, NIBIRU și Essence. Toate cele cinci categorii au avut trei nominalizări. Majii a câștigat Engagementul, Alex Velea a câștigat Comunitatea, Duelul și Artistul anului. Brandul anului a trecut de la Coca-Cola la Essence după ce Essence a comandat o continuare. Au fost verificate patru descărcări PNG, butoanele de pe telefon și din Operator, finalul și intrarea în Venituri.
+- Am verificat nouă branduri cu Dacia la 1440 × 900, anularea și confirmarea schimbării în fereastra FAIMA, bugetul de 50.000 € și editarea la 72.500 €, păstrarea celor patru acceptări de participare și reluarea aprobărilor la versiunea 2. Pentru „ceva bun” apare „lista brandului · brief prea scurt” pe brand și pe proiecție.
+- Am repetat scenariul de două ori pe aceeași instanță. Indiciul de pe proiector se validează și după momentul activității din sesiune, astfel încât o idee selectată într-o rundă veche să nu apară în cea nouă.
+- În WebKit am blocat accesul extern și am reprodus local datele de după cele trei dueluri. Am verificat proiecția, brandul, telefonul artistului și previzualizarea cardului. Aceste patru capturi separate ilustrează vizualurile de rezervă.
+- Rămân de verificat telefoanele fizice, hotspotul și lizibilitatea în sală. Pe HTTP prin IP local verifică blocarea automată înainte de repetiție. Instanța este demonstrativă, fără autentificare, pentru o rețea de încredere.
+
+---
+
+# Istoric · Telefoane 0158
 
 ## Pornire
 
-Din directorul `faima`, rulează `bash scripts/start-beta.sh 3269`. Scriptul instalează dependențele, compilează aplicația și afișează adresa de rețea. Compilarea poate necesita internet pentru fonturi. Folosește o singură instanță pe o rețea privată de încredere. Toate ecranele citesc aceeași sesiune. Rolurile sunt demonstrative, fără autentificare.
+Din directorul `faima`, rulează `bash scripts/start-beta.sh 3271`. Scriptul instalează dependențele, compilează aplicația și afișează adresa de rețea. Compilarea poate necesita internet pentru fonturi. Folosește o singură instanță pe o rețea privată de încredere. Toate ecranele citesc aceeași sesiune. Rolurile sunt demonstrative, fără autentificare.
 
 ## Live Studio și reluarea unei campanii
 

@@ -1,6 +1,8 @@
 "use client";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useDuelScreen, usePhoneViewport } from "./device";
+import { usePathname } from "next/navigation";
+import { useGala } from "./useGala";
 import { cue } from "./preview";
 
 import type { view } from "@/lib/beta";
@@ -9,6 +11,7 @@ export type State = Awaited<ReturnType<typeof view>>;
 export type Talent = State["artists"][number];
 export type Campaign = NonNullable<State["campaign"]>;
 type Channel = {
+  ceremony: ReturnType<typeof useGala>;
   notice: string;
   s: State;
   busy: boolean;
@@ -53,8 +56,25 @@ async function fetchState(path: string, body: Record<string, unknown> | undefine
 class Refusal extends Error {}
 
 export function Session({ children }: { children: React.ReactNode }) {
+  const path = usePathname();
+  if (path === "/beta/trailer" || path === "/beta/deck") return children;
+  return <LiveSession>{children}</LiveSession>;
+}
+
+// Isolated, read-only season. No polling, server writes or wall-clock events.
+export function Screening({s,award=-1,children}:{s:State;award?:number;children:React.ReactNode}){
+  return <ChannelContext.Provider value={{
+    s, busy:false, readingBrief:false, pending:"", notice:"", act:async()=>false,
+    ceremony:{active:award>=0, revealed:award>=0, pending:false, failed:false,
+      step:award*2+1, index:award, current:s.gala.awards[award], move:async()=>{}}
+  }}>{children}</ChannelContext.Provider>;
+}
+
+function LiveSession({children}:{children:React.ReactNode}) {
   const [s, set] = useState<State>();
   usePhoneViewport();
+  const ceremony = useGala(s);
+  const path = usePathname();
   useDuelScreen(s?.duel?.status === "live");
   const [epoch, advance] = useState(0);
   const lastRevision = useRef(0);
@@ -165,7 +185,11 @@ export function Session({ children }: { children: React.ReactNode }) {
       const data = path === "brand/join" && s?.duel?.winner && body.brandId === s.brand.id
         ? await request("replay", { ...body, startedAt: Date.parse(s.duel.startedAt) })
         : await request(path, body);
-      if (path === "reset") cue(data, "off");
+      if (path === "reset") {
+        cue(data, "off");
+        void fetch("/beta/gala", { method:"POST", headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({ reset:true, rev:data.rev, phase:data.phase }) }).catch(() => {});
+      }
       if (path === "reset" && lastRevision.current === 1) advance((id) => id + 1);
       publish(data);
       disconnect(false);
@@ -193,12 +217,13 @@ export function Session({ children }: { children: React.ReactNode }) {
             busy,
             pending,
             previous,
+            ceremony,
             readingBrief,
             act,
             notice: offline ? "Conexiune întreruptă. Încercăm din nou…" : error,
           }}
         >
-          <div key={epoch + "-" + s.brand.id}>{children}</div>
+          <div key={epoch + "-" + (path === "/beta/label" ? "records" : s.brand.id)}>{children}</div>
         </ChannelContext.Provider>
       ) : (
         <div className="loading" role="status">

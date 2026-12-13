@@ -61,7 +61,7 @@ const positions: Record<string, string> = {
   essence: "100% 100%",
 };
 export function Photo({ artist: a, lazy = false }: { artist: Pick<Talent, "name" | "id" | "thumbnail">; lazy?: boolean }) {
-  const [status, finish] = useState(a.thumbnail ? "loading" : "fallback");
+  const [status, finish] = useState(a.thumbnail?.startsWith("/_next/static/") ? "ready" : a.thumbnail ? "loading" : "fallback");
   const ready = status === "ready";
   const scene = artistScene(a.id);
   const position = scene === "elia" ? "0%" : scene === "lia" ? "100%" : "50%";
@@ -482,7 +482,7 @@ export function Board({
 export function TermsLine({ c }: { c: Campaign }) {
   return (
     <p className="note">
-      {c.usage === "paid" ? "Reclamă plătită" : "Postare organică"} · Înregistrarea {c.track} · v{c.version}
+      {c.usage === "paid" ? "Reclamă plătită" : "Postare organică"} · Înregistrarea {c.track}
     </p>
   );
 }
@@ -521,7 +521,7 @@ export function Approvals({ c }: { c: Campaign }) {
               <Mark type="check" /> Aprobat
             </b>
           ) : (
-            <span>Aprobă v{c.version}</span>
+            <span>Aprobă</span>
           )}
         </button>
       ))}

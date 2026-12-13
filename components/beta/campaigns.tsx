@@ -1,27 +1,41 @@
 "use client";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useShow } from "./session";
 import { BrandArt, Logo, Photo, Mark, Arrow, tint } from "./ui";
 
 function useSelection(onSelect: () => void) {
   const { s, busy, act } = useShow();
-  async function choose(id: string) {
-    if (s.brand.id === id && s.brand.joined && !s.duel?.winner) return onSelect();
-    if (
-      s.campaign &&
-      !s.duel?.winner &&
-      !window.confirm("Schimbi brandul? Campania în lucru va fi înlocuită.")
-    )
-      return;
-    if (await act("brand/join", { brandId: id })) onSelect();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [target, set] = useState({ id: "", rev: 0 });
+  const disabled = busy || s.duel?.status === "live";
+  async function apply(id: string) {
+    if (await act("brand/join", { brandId: id })) {
+      dialog.current?.close();
+      onSelect();
+    }
   }
-  return { s, choose, disabled: busy || s.duel?.status === "live" };
+  function choose(id: string) {
+    if (s.brand.id === id && s.brand.joined && !s.duel?.winner) return onSelect();
+    if (s.campaign && !s.duel?.winner) {
+      set({ id, rev: s.rev });
+      dialog.current?.showModal();
+    } else void apply(id);
+  }
+  const changed = target.rev !== s.rev;
+  const question = <dialog ref={dialog} className="changeBrand" aria-label="Schimbi brandul?">
+    <small>FAIMA · Campanii</small>
+    <h2>Schimbi brandul?</h2>
+    <p>{changed ? "Campania s-a schimbat. Alege din nou brandul." :
+      <>Campania în lucru pentru <b>{s.brand.name}</b> va fi înlocuită cu cea pentru <b>{s.brands.find(b => b.id === target.id)?.name}</b>. Istoricul se păstrează.</>}</p>
+    <div><button disabled={busy} onClick={() => dialog.current?.close()}>Renunță</button>
+    <button disabled={disabled || changed} onClick={() => apply(target.id)}>Schimbă brandul</button></div>
+  </dialog>;
+  return { s, choose, disabled, question };
 }
-
 export function BrandPicker() {
   const sheet = useRef<HTMLDialogElement>(null);
   const close = () => sheet.current?.close();
-  const { s, choose, disabled } = useSelection(close);
+  const { s, choose, disabled, question } = useSelection(close);
   const { pending, notice } = useShow();
   return (
     <>
@@ -35,6 +49,7 @@ export function BrandPicker() {
         <Logo />
         <Arrow />
       </button>
+      {question}
       <dialog ref={sheet} className="sheet brandsSheet" aria-label="Alege brandul">
         <div className="pair">
           <h2>Alege brandul</h2>
@@ -75,9 +90,10 @@ export function BrandPicker() {
   );
 }
 export function CampaignGrid({ onSelect }: { onSelect: () => void }) {
-  const { s, choose, disabled } = useSelection(onSelect);
+  const { s, choose, disabled, question } = useSelection(onSelect);
   return (
-    <section className="gallery enter">
+    <section className="gallery enter" data-many={s.campaigns.length > 8}>
+      {question}
       <div className="pair">
         <h2>Campaniile de pe platformă</h2>
         <small>

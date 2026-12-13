@@ -1,16 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
+import { stageKey } from "./ceremony";
 import type { State } from "./session";
 export function cue(s: State, scene: string) {
   if (location.pathname === "/beta/duel") return;
   void fetch("/beta/preview", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ rev: s.rev, brand: s.brand.id, scene }),
+    body: JSON.stringify({ key: stageKey(s), scene }),
   }).catch(() => {});
 }
 export function useCue(s: State) {
-  const [active, set] = useState<{ rev: number; scene: string; brand: string } | null>(null);
+  const [active, set] = useState<{ key: string; scene: string } | null>(null);
   const paused = !!s.duel && !s.duel.winner;
   useEffect(() => {
     if (paused) return;
@@ -27,7 +28,7 @@ export function useCue(s: State) {
         if (!disposed && !value) set(null);
         if (!disposed && value)
           set((old) =>
-            old?.rev === value.rev && old?.scene === value.scene && old?.brand === value.brand ? old : value,
+            old?.key === value.key && old?.scene === value.scene ? old : value,
           );
       } catch {
         /* Core state polling remains independent. */
@@ -42,5 +43,5 @@ export function useCue(s: State) {
       clearInterval(t);
     };
   }, [paused]);
-  return active?.rev === s.rev && active?.brand === s.brand.id ? active.scene : "off";
+  return active?.key === stageKey(s) ? active.scene : "off";
 }

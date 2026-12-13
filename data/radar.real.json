@@ -2,8 +2,8 @@
   "provenance": "observat",
   "source": "Feed-ul RSS public YouTube al canalelor oficiale Global Records, citit la fiecare 10 minute",
   "from": "2026-12-12T09:11:28+00:00",
-  "to": "2026-12-13T00:06:08+00:00",
-  "readings": 99,
+  "to": "2026-12-13T00:26:23+00:00",
+  "readings": 103,
   "channels": 36,
   "selection": "Primii 5 artiști după ritmul observat (cel mai rapid clip al fiecăruia), din 36 canale, plus artiștii din demo (AMI, Alex Velea, Irina Rimes, Zodier). Nu e tot rosterul.",
   "limit": "Ritmul nu arată țara publicului și nu se compară cu primele ore ale clipurilor publicate înainte de prima citire.",
@@ -14,8 +14,8 @@
       "title": "Alex Velea - Norii | Official Video",
       "published": "2026-12-09T16:45:37+00:00",
       "firstViews": 81529,
-      "lastViews": 123014,
-      "viewsPerHour": 2782,
+      "lastViews": 123193,
+      "viewsPerHour": 2732,
       "series": [
         {
           "t": "2026-12-12T09:11:28+00:00",
@@ -368,6 +368,14 @@
         {
           "t": "2026-12-13T00:06:08+00:00",
           "v": 123014
+        },
+        {
+          "t": "2026-12-13T00:16:15+00:00",
+          "v": 123084
+        },
+        {
+          "t": "2026-12-13T00:26:23+00:00",
+          "v": 123193
         }
       ]
     },
@@ -377,8 +385,8 @@
       "title": "VESCAN x Andrei Banuta - Old Friend | Official Video",
       "published": "2025-12-08T19:45:28+00:00",
       "firstViews": 27133016,
-      "lastViews": 27135433,
-      "viewsPerHour": 1433,
+      "lastViews": 27135820,
+      "viewsPerHour": 1386,
       "series": [
         {
           "t": "2026-12-12T22:20:52+00:00",
@@ -423,6 +431,14 @@
         {
           "t": "2026-12-13T00:02:02+00:00",
           "v": 27135433
+        },
+        {
+          "t": "2026-12-13T00:12:09+00:00",
+          "v": 27135433
+        },
+        {
+          "t": "2026-12-13T00:22:16+00:00",
+          "v": 27135820
         }
       ]
     },
@@ -432,8 +448,8 @@
       "title": "AMI - Doar un om pe acest Pământ | Official Music Video",
       "published": "2026-12-04T15:59:30+00:00",
       "firstViews": 331635,
-      "lastViews": 348321,
-      "viewsPerHour": 1119,
+      "lastViews": 348413,
+      "viewsPerHour": 1100,
       "series": [
         {
           "t": "2026-12-12T09:11:28+00:00",
@@ -786,6 +802,14 @@
         {
           "t": "2026-12-13T00:06:08+00:00",
           "v": 348321
+        },
+        {
+          "t": "2026-12-13T00:16:15+00:00",
+          "v": 348363
+        },
+        {
+          "t": "2026-12-13T00:26:23+00:00",
+          "v": 348413
         }
       ]
     },
@@ -795,8 +819,8 @@
       "title": "❤️",
       "published": "2026-12-12T21:36:12+00:00",
       "firstViews": 132,
-      "lastViews": 2510,
-      "viewsPerHour": 1005,
+      "lastViews": 2933,
+      "viewsPerHour": 1036,
       "series": [
         {
           "t": "2026-12-12T21:44:06+00:00",
@@ -857,6 +881,14 @@
         {
           "t": "2026-12-13T00:06:08+00:00",
           "v": 2510
+        },
+        {
+          "t": "2026-12-13T00:16:15+00:00",
+          "v": 2636
+        },
+        {
+          "t": "2026-12-13T00:26:23+00:00",
+          "v": 2933
         }
       ]
     },
@@ -866,8 +898,8 @@
       "title": "Andrei Banuta - Vine Craciunul 🎄 Lyric Video",
       "published": "2026-12-12T10:00:49+00:00",
       "firstViews": 25612,
-      "lastViews": 27299,
-      "viewsPerHour": 1001,
+      "lastViews": 27677,
+      "viewsPerHour": 1021,
       "series": [
         {
           "t": "2026-12-12T22:20:52+00:00",
@@ -912,6 +944,14 @@
         {
           "t": "2026-12-13T00:02:02+00:00",
           "v": 27299
+        },
+        {
+          "t": "2026-12-13T00:12:09+00:00",
+          "v": 27405
+        },
+        {
+          "t": "2026-12-13T00:22:16+00:00",
+          "v": 27677
         }
       ]
     },
@@ -921,8 +961,8 @@
       "title": "asa nu :)))) #conert #zodier #buzau #amuzant #fyromania",
       "published": "2026-12-10T16:00:08+00:00",
       "firstViews": 33533,
-      "lastViews": 46502,
-      "viewsPerHour": 870,
+      "lastViews": 46622,
+      "viewsPerHour": 858,
       "series": [
         {
           "t": "2026-12-12T09:11:28+00:00",
@@ -1275,6 +1315,14 @@
         {
           "t": "2026-12-13T00:06:08+00:00",
           "v": 46502
+        },
+        {
+          "t": "2026-12-13T00:16:15+00:00",
+          "v": 46545
+        },
+        {
+          "t": "2026-12-13T00:26:23+00:00",
+          "v": 46622
         }
       ]
     },
@@ -1284,8 +1332,8 @@
       "title": "Irina Rimes - Picătura chinezească",
       "published": "2026-11-12T16:59:34+00:00",
       "firstViews": 847513,
-      "lastViews": 855777,
-      "viewsPerHour": 554,
+      "lastViews": 855941,
+      "viewsPerHour": 553,
       "series": [
         {
           "t": "2026-12-12T09:11:28+00:00",
@@ -1634,6 +1682,14 @@
         {
           "t": "2026-12-13T00:06:08+00:00",
           "v": 855777
+        },
+        {
+          "t": "2026-12-13T00:16:15+00:00",
+          "v": 855863
+        },
+        {
+          "t": "2026-12-13T00:26:23+00:00",
+          "v": 855941
         }
       ]
     }
@@ -1645,8 +1701,8 @@
       "title": "Alex Velea - Norii | Official Video",
       "published": "2026-12-09T16:45:37+00:00",
       "firstViews": 81529,
-      "lastViews": 123014,
-      "viewsPerHour": 2782
+      "lastViews": 123193,
+      "viewsPerHour": 2732
     },
     {
       "artist": "Vescan",
@@ -1654,8 +1710,8 @@
       "title": "VESCAN x Andrei Banuta - Old Friend | Official Video",
       "published": "2025-12-08T19:45:28+00:00",
       "firstViews": 27133016,
-      "lastViews": 27135433,
-      "viewsPerHour": 1433
+      "lastViews": 27135820,
+      "viewsPerHour": 1386
     },
     {
       "artist": "AMI",
@@ -1663,8 +1719,8 @@
       "title": "AMI - Doar un om pe acest Pământ | Official Music Video",
       "published": "2026-12-04T15:59:30+00:00",
       "firstViews": 331635,
-      "lastViews": 348321,
-      "viewsPerHour": 1119
+      "lastViews": 348413,
+      "viewsPerHour": 1100
     },
     {
       "artist": "INNA",
@@ -1672,8 +1728,8 @@
       "title": "❤️",
       "published": "2026-12-12T21:36:12+00:00",
       "firstViews": 132,
-      "lastViews": 2510,
-      "viewsPerHour": 1005
+      "lastViews": 2933,
+      "viewsPerHour": 1036
     },
     {
       "artist": "Andrei Bănuță",
@@ -1681,8 +1737,8 @@
       "title": "Andrei Banuta - Vine Craciunul 🎄 Lyric Video",
       "published": "2026-12-12T10:00:49+00:00",
       "firstViews": 25612,
-      "lastViews": 27299,
-      "viewsPerHour": 1001
+      "lastViews": 27677,
+      "viewsPerHour": 1021
     },
     {
       "artist": "Zodier",
@@ -1690,8 +1746,8 @@
       "title": "asa nu :)))) #conert #zodier #buzau #amuzant #fyromania",
       "published": "2026-12-10T16:00:08+00:00",
       "firstViews": 33533,
-      "lastViews": 46502,
-      "viewsPerHour": 870
+      "lastViews": 46622,
+      "viewsPerHour": 858
     },
     {
       "artist": "Minelli",
@@ -1699,8 +1755,8 @@
       "title": "Minelli x florianrus - Ceruri Aurii | Official Video",
       "published": "2026-12-11T09:59:25+00:00",
       "firstViews": 15879,
-      "lastViews": 28359,
-      "viewsPerHour": 837
+      "lastViews": 28470,
+      "viewsPerHour": 826
     },
     {
       "artist": "Alina Eremia",
@@ -1708,8 +1764,8 @@
       "title": "Obsession unlocked❤️ #fyp #genulala #orchestral",
       "published": "2026-12-12T15:27:39+00:00",
       "firstViews": 395,
-      "lastViews": 5217,
-      "viewsPerHour": 596
+      "lastViews": 5435,
+      "viewsPerHour": 598
     },
     {
       "artist": "Irina Rimes",
@@ -1717,17 +1773,8 @@
       "title": "Irina Rimes - Picătura chinezească",
       "published": "2026-11-12T16:59:34+00:00",
       "firstViews": 847513,
-      "lastViews": 855777,
-      "viewsPerHour": 554
-    },
-    {
-      "artist": "EMAA",
-      "videoId": "XtSGIjm9CL8",
-      "title": "EMAA - Noaptea | Official Video",
-      "published": "2026-01-29T14:17:28+00:00",
-      "firstViews": 7116442,
-      "lastViews": 7117332,
-      "viewsPerHour": 528
+      "lastViews": 855941,
+      "viewsPerHour": 553
     },
     {
       "artist": "Eva Timush",
@@ -1735,8 +1782,17 @@
       "title": "Eva Timush x OSCAR - Fantasy | Official Music Video",
       "published": "2025-07-03T17:00:13+00:00",
       "firstViews": 11481986,
-      "lastViews": 11482847,
-      "viewsPerHour": 511
+      "lastViews": 11483031,
+      "viewsPerHour": 516
+    },
+    {
+      "artist": "EMAA",
+      "videoId": "XtSGIjm9CL8",
+      "title": "EMAA - Noaptea | Official Video",
+      "published": "2026-01-29T14:17:28+00:00",
+      "firstViews": 7116442,
+      "lastViews": 7117457,
+      "viewsPerHour": 502
     },
     {
       "artist": "Carla's Dreams",
@@ -1744,17 +1800,17 @@
       "title": "Carla's Dreams - Seara asta",
       "published": "2026-11-11T18:22:10+00:00",
       "firstViews": 1089941,
-      "lastViews": 1097459,
-      "viewsPerHour": 504
+      "lastViews": 1097578,
+      "viewsPerHour": 501
     },
     {
       "artist": "HOLY MOLLY",
-      "videoId": "0YVOXMMADQA",
-      "title": "Holy Molly - 5 minute | live -  aproape: lansare",
-      "published": "2026-12-09T15:02:30+00:00",
-      "firstViews": 50155,
-      "lastViews": 50982,
-      "viewsPerHour": 490
+      "videoId": "VLyVaH59f4Q",
+      "title": "12 December 2026",
+      "published": "2026-12-12T15:13:10+00:00",
+      "firstViews": 2003,
+      "lastViews": 2944,
+      "viewsPerHour": 465
     },
     {
       "artist": "STEFANIA",
@@ -1762,8 +1818,8 @@
       "title": "Experimentul de azi: glass skin🧪",
       "published": "2026-11-13T17:09:48+00:00",
       "firstViews": 39747,
-      "lastViews": 40410,
-      "viewsPerHour": 393
+      "lastViews": 40623,
+      "viewsPerHour": 433
     },
     {
       "artist": "Erika Isac",
@@ -1771,8 +1827,8 @@
       "title": "Erika Isac - Îmi iau greșelile | Official Video",
       "published": "2026-12-11T15:03:45+00:00",
       "firstViews": 21540,
-      "lastViews": 22051,
-      "viewsPerHour": 303
+      "lastViews": 22111,
+      "viewsPerHour": 282
     },
     {
       "artist": "DJ Project",
@@ -1781,7 +1837,7 @@
       "published": "2024-11-20T13:33:09+00:00",
       "firstViews": 14865129,
       "lastViews": 14867955,
-      "viewsPerHour": 190
+      "viewsPerHour": 185
     },
     {
       "artist": "ANTONIA",
@@ -1789,17 +1845,8 @@
       "title": "💁🏻‍♀️",
       "published": "2026-12-12T21:41:41+00:00",
       "firstViews": 81,
-      "lastViews": 455,
-      "viewsPerHour": 170
-    },
-    {
-      "artist": "Gran Error",
-      "videoId": "IqaxmXLFlHU",
-      "title": "Gran Error x The Motáns - Unde mi-am dorit",
-      "published": "2026-05-24T08:46:12+00:00",
-      "firstViews": 1657915,
-      "lastViews": 1658170,
-      "viewsPerHour": 151
+      "lastViews": 505,
+      "viewsPerHour": 167
     },
     {
       "artist": "Cezar Guna",
@@ -1807,8 +1854,17 @@
       "title": "Cezar Guna x NOUA UNSPE - XS | Official Video",
       "published": "2024-12-18T15:04:32+00:00",
       "firstViews": 8093929,
-      "lastViews": 8096168,
+      "lastViews": 8096219,
       "viewsPerHour": 150
+    },
+    {
+      "artist": "Gran Error",
+      "videoId": "IqaxmXLFlHU",
+      "title": "Gran Error x The Motáns - Unde mi-am dorit",
+      "published": "2026-05-24T08:46:12+00:00",
+      "firstViews": 1657915,
+      "lastViews": 1658204,
+      "viewsPerHour": 143
     },
     {
       "artist": "Olivia Addams",
@@ -1816,17 +1872,8 @@
       "title": "Olivia Addams x Dajczman - CROCO (Polish Takeover)",
       "published": "2026-10-23T08:00:18+00:00",
       "firstViews": 95603,
-      "lastViews": 97386,
-      "viewsPerHour": 120
-    },
-    {
-      "artist": "Florian Rus",
-      "videoId": "E2GrSLHu4TE",
-      "title": "De Sf Nicolae am fost la Galati! Multumim ❤️",
-      "published": "2026-12-10T21:44:09+00:00",
-      "firstViews": 8,
-      "lastViews": 1028,
-      "viewsPerHour": 81
+      "lastViews": 97397,
+      "viewsPerHour": 118
     },
     {
       "artist": "Majii",
@@ -1834,8 +1881,17 @@
       "title": "E arogantă, dar elegantă 😂",
       "published": "2026-12-12T20:00:10+00:00",
       "firstViews": 399,
-      "lastViews": 528,
-      "viewsPerHour": 77
+      "lastViews": 567,
+      "viewsPerHour": 83
+    },
+    {
+      "artist": "Florian Rus",
+      "videoId": "E2GrSLHu4TE",
+      "title": "De Sf Nicolae am fost la Galati! Multumim ❤️",
+      "published": "2026-12-10T21:44:09+00:00",
+      "firstViews": 8,
+      "lastViews": 928,
+      "viewsPerHour": 71
     },
     {
       "artist": "The Motans",
@@ -1844,7 +1900,7 @@
       "published": "2026-10-27T17:00:06+00:00",
       "firstViews": 555369,
       "lastViews": 556411,
-      "viewsPerHour": 70
+      "viewsPerHour": 68
     },
     {
       "artist": "SICKOTOY",
@@ -1852,7 +1908,7 @@
       "title": "SICKOTOY x Alina Eremia - Nobody | Official Video",
       "published": "2026-10-08T16:00:34+00:00",
       "firstViews": 732097,
-      "lastViews": 732828,
+      "lastViews": 732851,
       "viewsPerHour": 49
     },
     {
@@ -1862,7 +1918,7 @@
       "published": "2026-11-27T14:02:01+00:00",
       "firstViews": 164464,
       "lastViews": 164527,
-      "viewsPerHour": 37
+      "viewsPerHour": 31
     },
     {
       "artist": "ADI",
@@ -1871,7 +1927,7 @@
       "published": "2025-10-30T13:32:16+00:00",
       "firstViews": 1707053,
       "lastViews": 1707113,
-      "viewsPerHour": 36
+      "viewsPerHour": 30
     },
     {
       "artist": "Andrei Ursu",
@@ -1880,7 +1936,16 @@
       "published": "2026-04-23T08:00:07+00:00",
       "firstViews": 388364,
       "lastViews": 388409,
-      "viewsPerHour": 27
+      "viewsPerHour": 22
+    },
+    {
+      "artist": "IRAIDA",
+      "videoId": "ngkXif17By0",
+      "title": "IRAIDA - Ultimul Act De Iubire (Official Video)",
+      "published": "2026-02-24T16:24:00+00:00",
+      "firstViews": 701156,
+      "lastViews": 701200,
+      "viewsPerHour": 22
     },
     {
       "artist": "RANDI",
@@ -1888,8 +1953,8 @@
       "title": "Randi x Olivia Addams - Comete | Official Vizualizer",
       "published": "2023-02-17T10:00:40+00:00",
       "firstViews": 2858271,
-      "lastViews": 2858314,
-      "viewsPerHour": 26
+      "lastViews": 2858310,
+      "viewsPerHour": 19
     },
     {
       "artist": "KILLA FONIC",
@@ -1897,17 +1962,17 @@
       "title": "Gridan x Killa Fonic - KOBRA",
       "published": "2024-09-23T14:13:29+00:00",
       "firstViews": 612290,
-      "lastViews": 612501,
-      "viewsPerHour": 14
+      "lastViews": 612520,
+      "viewsPerHour": 15
     },
     {
-      "artist": "Bianca Dragomir",
-      "videoId": "6kM7ght_Bw0",
-      "title": "Bianca Dragomir x Silvia - Așa-i femeia",
-      "published": "2024-11-21T10:00:03+00:00",
-      "firstViews": 294765,
-      "lastViews": 294782,
-      "viewsPerHour": 10
+      "artist": "DOMINO",
+      "videoId": "WZ1fFSQQqSU",
+      "title": "STEVE ANT x Bvcovia x DOMINO - Ela (From \"Moartea în vacanta\" The Movie)",
+      "published": "2024-10-24T13:32:02+00:00",
+      "firstViews": 358055,
+      "lastViews": 358073,
+      "viewsPerHour": 9
     },
     {
       "artist": "Nicole Cherry",
@@ -1919,40 +1984,31 @@
       "viewsPerHour": 8
     },
     {
+      "artist": "Bianca Dragomir",
+      "videoId": "6kM7ght_Bw0",
+      "title": "Bianca Dragomir x Silvia - Așa-i femeia",
+      "published": "2024-11-21T10:00:03+00:00",
+      "firstViews": 294765,
+      "lastViews": 294782,
+      "viewsPerHour": 8
+    },
+    {
       "artist": "ROXEN",
       "videoId": "2qIPZSljVzo",
       "title": "Roxen- Nu pot să te repar",
       "published": "2026-02-17T09:52:32+00:00",
       "firstViews": 26780,
       "lastViews": 26879,
-      "viewsPerHour": 7
-    },
-    {
-      "artist": "IRAIDA",
-      "videoId": "7SWf7F9GE7E",
-      "title": "IRAIDA – Alchimistul (Live Lansare “6 Simturi” The Album)",
-      "published": "2026-03-16T12:02:14+00:00",
-      "firstViews": 5909,
-      "lastViews": 5917,
-      "viewsPerHour": 5
-    },
-    {
-      "artist": "DOMINO",
-      "videoId": "n75FBS_jPnk",
-      "title": "DOMINO - Blue | Official Video",
-      "published": "2024-02-16T13:03:54+00:00",
-      "firstViews": 356082,
-      "lastViews": 356085,
-      "viewsPerHour": 2
+      "viewsPerHour": 6
     },
     {
       "artist": "Bastien",
-      "videoId": "spLuCYo7W7k",
-      "title": "oare? #fyp #fy #shorts #music",
-      "published": "2026-12-03T00:21:38+00:00",
-      "firstViews": 278,
-      "lastViews": 280,
-      "viewsPerHour": 1
+      "videoId": "qXoGofFa05g",
+      "title": "drama. | HELLO WORLD 🖤 #fyp #fy #shorts",
+      "published": "2026-12-09T23:20:25+00:00",
+      "firstViews": 644,
+      "lastViews": 644,
+      "viewsPerHour": 0
     },
     {
       "artist": "DAYANA",

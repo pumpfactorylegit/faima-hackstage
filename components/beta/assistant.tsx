@@ -59,11 +59,14 @@ export function Solutions({ c }: { c: Campaign }) {
           <small>Buget · exemplu</small>
           <strong>{euros(c.budget)}</strong>
         </div>
-        <div className="extraCost">+{euros(c.total - c.budget)}</div>
         <div>
-          <small>Cost cu A</small>
+          <small>Cost cu reclamă plătită</small>
           <strong className="currentTotal">{euros(c.total)}</strong>
         </div>
+      </div>
+      <div className="rights">
+        <span>Reclama plătită cu înregistrarea A cere drepturi în plus:</span>
+        <strong className="extraCost">+{euros(c.total - c.budget)}</strong>
       </div>
       <h2>
         <Mark type="wave" />

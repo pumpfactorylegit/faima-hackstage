@@ -8,6 +8,8 @@ import "./brief.css";
 import "./finish.css";
 import "./studio.css";
 import "./phones.css";
+import "./gala.css";
+import "./projector.css";
 import type { Viewport } from "next";
 import type { CSSProperties } from "react";
 

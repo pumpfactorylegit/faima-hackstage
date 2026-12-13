@@ -17,28 +17,40 @@ const STOP = new Set(
     "noi voi ei ele lor nostru noastra nostri noastre vostru meu mea tau ta sau sa se il ii le ne va o un unui unei unor una unul " +
     "brand brandul brandului campanie campania campanii campaniei idee ideea ceva " +
     "bani banii buget bugetul ieftin ieftina scump cost costuri euro lei bun buna bune buni frumos frumoasa tare cool nou noua mare super " +
-    "we want wanna need something some for the a an and with our your to of in on at is are be make like really very")
+    "we want wanna need something some for the a an and with our your to of in on at is are be make like really very about")
     .split(/\s+/),
 );
 /** Cuvinte de legătură care pot sta ÎN expresie (între două cuvinte cu sens). */
-const JOIN = new Set("la de cu pentru din in pe si al ale a for of and with nostru noastra nostri noastre".split(" "));
+const JOIN = new Set("la de cu pentru din in pe si al ale a for of and with nostru noastra nostri noastre spre langa".split(" "));
 const VERB = /(am|em|im|ez|ati|eti|iti|esc|eaza)$/;
+// 03:45 (Fable, după raportul de la runda 3): cuvintele care numesc FORMATUL nu pot fi temă („un refren despre…” dădea „Refren: refren”).
+const FORMAT = new Set(("refren refrenul refrene piesa piese cantec cantecul cantece melodie melodia clip clipul clipuri video videoclip " +
+  "challenge provocare provocarea postare postarea postari serie seria duel duelul reclama reclame spot spotul continut tema teme " +
+  "song track chorus").split(/\s+/));
+// După „despre”, „cu tema”, „pe tema”, „about” urmează de obicei tema: expresia de acolo câștigă la egalitate.
+const TOPIC = new Set("despre tema about".split(" "));
+// „mare” e adjectiv („ceva mare”), dar după o prepoziție e substantiv („la mare”, „spre mare”).
+const PREP = new Set("la spre pe langa de din".split(" "));
+// Taste apăsate la întâmplare („asdf”, „qwer”, „aaaa”) sau cuvinte fără vocale: nu sunt temă.
+const MASH = /(asdf|sdfg|dfgh|fghj|ghjk|hjkl|qwer|rtyu|tyui|yuio|uiop|zxcv|xcvb|cvbn|vbnm|(.)\2\2)/;
+const isMash = (f: string) => MASH.test(f) || (f.length >= 3 && !/[aeiouy]/.test(f));
 
 /** Expresia-temă din brief (cu majusculele originale) sau null dacă nu rămâne nimic cu sens. */
 export function themeOf(brief: string, exclude: string[] = []): string | null {
   const ex = new Set(exclude.flatMap((n) => fold(n).split(/\s+/)));
   const parts = brief.split(/[,.;:!?\n]+/);
-  let bestPhrase: string[] = [];
+  let bestPhrase: string[] = [], bestScore = 0;
   for (const part of parts) {
     const words = part.replace(/[„”"'’()[\]{}…–—-]+/g, " ").split(/\s+/).filter(Boolean);
-    let cur: string[] = [], pendingJoin: string[] = [];
-    const flush = () => { if (cur.length > bestPhrase.length) bestPhrase = cur; cur = []; pendingJoin = []; };
+    let cur: string[] = [], pendingJoin: string[] = [], afterTopic = false;
+    const flush = () => { const score = cur.length + (afterTopic && cur.length ? 0.5 : 0); if (score > bestScore) { bestPhrase = cur; bestScore = score; } cur = []; pendingJoin = []; };
     for (let i = 0; i < words.length; i++) {
       const w = words[i], f = fold(w), prev = i ? fold(words[i - 1]) : "";
-      const isContent = !STOP.has(f) && !ex.has(f) && !/^\d+$/.test(f) && !(VERB.test(f) && f.length > 4 && !cur.length) && prev !== "sa" && (f.length > 1 || cur.length > 0);
+      const seaNoun = f === "mare" && PREP.has(prev);
+      const isContent = (seaNoun || !STOP.has(f)) && !FORMAT.has(f) && !isMash(f) && !ex.has(f) && !/^\d+$/.test(f) && !(VERB.test(f) && f.length > 4 && !cur.length) && prev !== "sa" && (f.length > 1 || cur.length > 0);
       if (isContent) { cur.push(...pendingJoin, w); pendingJoin = []; if (cur.length >= 5) flush(); }
       else if (cur.length && JOIN.has(f)) pendingJoin.push(w);
-      else flush();
+      else { flush(); if (TOPIC.has(f)) afterTopic = true; }
     }
     flush();
     if (bestPhrase.length >= 2) break;
@@ -56,7 +68,10 @@ export function ruleIdeas(brief: string, brand: string, opts: { prize?: string; 
   const theme = themeOf(brief, [...(opts.exclude ?? []), brand]);
   if (!theme) return null;
   const words = theme.split(/\s+/);
-  const t = words.length > 4 ? words.slice(0, 4).join(" ") : theme;
+  // Titlul ține cel mult 4 cuvinte și nu se termină într-un cuvânt de legătură („drumul spre mare cu” → „drumul spre mare”).
+  const short = words.slice(0, 4);
+  while (short.length > 1 && JOIN.has(fold(short[short.length - 1]))) short.pop();
+  const t = words.length > 4 ? short.join(" ") : theme;
   const T = t.charAt(0).toUpperCase() + t.slice(1);
   const prize = opts.prize ?? `campania următoare cu ${brand}`;
   return [

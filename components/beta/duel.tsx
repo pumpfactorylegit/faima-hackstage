@@ -1,15 +1,17 @@
 "use client";
 import { Reading, Solutions, Price, budgetSummary } from "./assistant";
 import { CampaignGrid } from "./campaigns";
+import { Spotlight } from "./spotlight";
+import { Ceremony, GalaClosing } from "./gala";
+import { lookup } from "./identity";
 import { Photo } from "./ui";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type MouseEvent } from "react";
 import Link from "next/link";
 import frame from "@/components/app/Handsets.module.css";
-import { useShow } from "./session";
+import { useShow, type State } from "./session";
 import { useCue } from "./preview";
 import { currentOrder, lineup } from "./identity";
 import {
-  Art,
   Time,
   BrandArrival,
   simulatedHour,
@@ -17,10 +19,8 @@ import {
   Wave,
   Mark,
   Arrow,
-  n,
   phases,
   euros,
-  Burst,
   tint,
   events,
   Vinyl,
@@ -93,6 +93,33 @@ function Device({
   );
 }
 
+function JuryIdeas({ ideas }: { ideas: NonNullable<State["ideas"]> }) {
+  const { brief, list, source } = ideas;
+  const more = list.length - 3;
+  return (
+    <section className="jurySlate">
+      <header className="pitch">
+        <small>{source}</small>
+        <blockquote data-size={brief.length > 95 ? "long" : brief.length > 45 ? "medium" : "short"}>
+          „{brief}”
+        </blockquote>
+      </header>
+      <ol>
+        {list.slice(0, 3).map((item, index) => (
+          <li key={index}>
+            <span>0{index + 1}</span>
+            <div>
+              <h2>{item.title}</h2>
+              <p>{item.hook}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      {more > 0 && <footer><Mark type="wave" /> +{more} {more >= 20 ? "de " : ""}idei pe telefon</footer>}
+    </section>
+  );
+}
+
 function Briefing({
   selected,
   select,
@@ -113,11 +140,22 @@ function Briefing({
   const ideas = s.ideas?.list;
   if (c?.overBudget)
     return (
-      <section className="briefing resolving">
+      <section key="solutions" className="briefing resolving">
         <Solutions c={c} />
       </section>
     );
-  const custom = !c && s.ideas?.custom && idea < 0 ? s.ideas : null;
+  if (!c && s.ideas?.custom) {
+    const picked = s.ideas.list[idea];
+    if (!picked) return <JuryIdeas key={s.ideas.brief} ideas={s.ideas} />;
+    return (
+      <section key={"selected-" + idea} className="juryChoice enter">
+        <small>{picked.format}</small>
+        <h1>{picked.title}</h1>
+        <p>{picked.hook}</p>
+        <div><Arrow /> Brandul alege bugetul</div>
+      </section>
+    );
+  }
   const title = ready
     ? "Confirmată"
     : right
@@ -140,7 +178,7 @@ function Briefing({
     : right
       ? count + " din " + group.length + " artiști au acceptat."
       : casting
-        ? votes + " din 4 aprobări · v" + c.version
+        ? votes + " din 4 aprobări"
         : c
           ? budgetSummary(c)
           : ideas
@@ -150,20 +188,7 @@ function Briefing({
               : s.brand.name + " își deschide aplicația.";
   const pointRight = right || (!ideas && s.brand.joined);
   return (
-    <section className={"briefing" + (custom ? " jury" : "")}>
-      {custom ? (
-        <div key={custom.brief} className="pitch enter">
-          <small>{custom.source}</small>
-          <blockquote
-            data-size={custom.brief.length > 160 ? "long" : custom.brief.length > 75 ? "middle" : "short"}
-          >
-            „{custom.brief}”
-          </blockquote>
-          <h1>
-            {custom.list.length} {custom.list.length >= 20 ? "de " : ""}idei din brief-ul vostru
-          </h1>
-        </div>
-      ) : (
+    <section className="briefing" key={c ? s.phase+"-"+c.status+"-"+c.version : s.brand.joined ? "ideas" : "join"}>
         <div key={title + line + c?.version} className="direction">
           <h1 className={ready || (c && !casting) ? "green" : ""}>{c && !casting ? <Price /> : title}</h1>
           <div className={frame.line}>
@@ -172,19 +197,18 @@ function Briefing({
             {pointRight && <i />}
           </div>
         </div>
-      )}
       {!s.brand.joined ? (
         <div className="record">
           <Wave count={90} />
           <Vinyl studio id={selected} />
         </div>
       ) : ideas && !c ? (
-        <div className="wall" key={s.ideas?.brief} data-count={ideas.length}>
+        <div className="wall" key={"wall-" + s.ideas?.brief} data-count={ideas.length}>
           {ideas.map((a, i) => (
             <div
               key={i}
               data-chosen={i === idea}
-              style={{ animationDelay: i * (custom?.custom ? 0.062 : 0.025) + "s" }}
+              style={{ animationDelay: i * 0.025 + "s" }}
             >
               {a.title}
             </div>
@@ -192,7 +216,7 @@ function Briefing({
         </div>
       ) : c && !casting ? (
         <div className="costs enter">
-          <small>Exemplu · v{c.version}</small>
+          <small>Exemplu</small>
           <div className="pair">
             <span>Buget</span>
             <b>
@@ -254,7 +278,7 @@ function Race() {
     d = s.duel!;
   const f = events(d)[0];
   return (
-    <section className="race">
+    <section className="race" key={d.winner ? "won" : "live"}>
       <div className="pair racehead">
         <div>
           <h1>{d.winner ? "Final" : "Duel"}</h1>
@@ -304,9 +328,7 @@ function Finale({ page }: { page: number }) {
     m = s.money,
     p = s.projection,
     order = currentOrder(s),
-    gala = s.gala,
-    ep = s.epilogue,
-    leader = gala.leader;
+    ep = s.epilogue;
   return (
     <section className="encore enter">
       {page === 1 ? (
@@ -336,28 +358,6 @@ function Finale({ page }: { page: number }) {
           <p>{order ? order.title : s.brand.prize}</p>
           <div className="signature">{order?.artist ?? s.duel?.winner?.name}</div>
         </>
-      ) : page === 3 ? (
-        <div className="awards">
-          <Art scene="gala" />
-          <Burst />
-          <small>Sezon {gala.label}</small>
-          <h1>{gala.title}</h1>
-          <b>{leader?.name}</b>
-          <p>{n(leader?.points ?? 0)} puncte</p>
-          <div className="prizes">
-            {gala.trophies.map((t) => (
-              <span key={t}>{t}</span>
-            ))}
-          </div>
-          <p className="galaWhat">{gala.what}</p>
-          <div className="wins">
-            {gala.everyoneWins.map((item, i) => (
-              <span key={item.who} style={{ animationDelay: i * 4 + "s" }}>
-                <b>{item.who}</b> {item.get}
-              </span>
-            ))}
-          </div>
-        </div>
       ) : page === 4 ? (
         <>
           <small>
@@ -424,6 +424,7 @@ function Broadcast({
   const { s } = useShow(),
     d = s.duel,
     order = currentOrder(s);
+  const { ceremony } = useShow();
   const [manual, go] = useState<{ page: number; ordered: boolean }>();
   const waiting = !!d?.winner && !order && !manual;
   useEffect(() => {
@@ -431,8 +432,10 @@ function Broadcast({
     const t = setTimeout(() => go({ page: 1, ordered: false }), 7500);
     return () => clearTimeout(t);
   }, [waiting]);
-  const page = !d?.winner ? 0 : manual?.ordered === !!order ? manual.page : order ? 2 : 0;
+  const page = ceremony.active ? 3 : !d?.winner ? 0 : manual?.ordered === !!order ? manual.page : order ? 2 : 0;
   function change(next: number) {
+    if (next === 3) { if (!ceremony.active) void ceremony.move(0); return; }
+    if (ceremony.active) void ceremony.move(-1);
     go({ page: next, ordered: !!order });
   }
   return (
@@ -447,7 +450,7 @@ function Broadcast({
         <i />
         <span>Artist</span>
       </div>
-      {reading ? (
+      {ceremony.active ? <Ceremony /> : reading ? (
         <Reading />
       ) : !d ? (
         <Briefing selected={selected} select={select} idea={idea} />
@@ -478,22 +481,26 @@ function Broadcast({
 }
 
 export default function Duel() {
-  const { s, readingBrief } = useShow(),
+  const { s, readingBrief, ceremony } = useShow(),
     group = lineup(s),
     d = s.duel,
     winner = d?.winner,
     order = currentOrder(s);
   const cue = useCue(s);
-  const reading = readingBrief || cue === "reading";
+  const reading = !s.campaign && (readingBrief || cue === "reading");
   const [open, show] = useState(false);
   const gallery = open && d?.status !== "live";
   const [manual, pick] = useState<{ id: string; cue: string; rev: number }>();
   const select = (id: string) => pick({ id, cue, rev: s.rev });
   const requested = cue.replace(/^(story|card)-/, "");
+  const grand = ceremony.revealed && ceremony.current?.id === "artist" && !!ceremony.current.winner;
+  const laureate = ceremony.revealed && ceremony.current?.id !== "brand" && ceremony.current?.winner;
   const active =
+    (laureate ? lookup(s, laureate.id) : undefined) ??
     group.find((a) => a.id === (manual?.cue === cue && manual.rev === s.rev ? manual.id : requested)) ??
     group.find((a) => a.id === winner?.id) ??
     group[0];
+  if(ceremony.active && !ceremony.current) return <GalaClosing/>;
   const idea = cue.startsWith("idea-") ? Number(cue.slice(5)) : -1;
   return (
     <div
@@ -504,18 +511,21 @@ export default function Duel() {
         ...tint("--tone", d ? "#ffd37b" : s.phase === "aprobari" ? "#78eac2" : "#ff5962"),
       }}
     >
-      {s.brand.joined && !s.ideas && !s.campaign && <BrandArrival />}
+      {!ceremony.active && s.brand.joined && !s.ideas && !s.campaign && <BrandArrival />}
       <div className="rig" aria-hidden>
         <i />
         <i />
       </div>
-      <header className="onair pair">
+      <header inert={grand} className="onair pair">
         <Link className="word" href="/beta">
           <Mark type="wave" /> FAIMA
         </Link>
         <span className="episode">
           {s.brand.name} <i /> {s.campaign?.idea.title ?? "Campionatul artiștilor"}
         </span>
+        {!d && !gallery && <button className="galleryToggle gPre" disabled={ceremony.pending} onClick={() => ceremony.move(ceremony.active ? -1 : 0)}>
+          {ceremony.active ? "Închide Gala" : "Gala FAIMA"}
+        </button>}
         <button
           className="galleryToggle"
           disabled={d?.status === "live"}
@@ -529,7 +539,7 @@ export default function Duel() {
         </Link>
       </header>
       {gallery && <CampaignGrid onSelect={() => show(false)} />}
-      <div className="trio" style={gallery ? { display: "none" } : undefined}>
+      <div className="trio" inert={grand} style={gallery ? { display: "none" } : undefined}>
         <Device side="brand" color={s.brand.color} select={select}>
           <Brand key={idea + "-" + s.phase} initial={idea} receiving={cue === "reading"} />
         </Device>
@@ -546,7 +556,7 @@ export default function Duel() {
       </div>
       <footer className="pair credits">
         <span>Scenariu demonstrativ · fără acord comercial atribuit · Vizual AI</span>
-        {winner ? (
+        {winner && !ceremony.active ? (
           <div className="platform">
             <b>
               {s.orders.length} {s.orders.length === 1 ? "comandă" : "comenzi"}
@@ -555,19 +565,12 @@ export default function Duel() {
             {euros(s.money.platform.faimaGross)} brut FAIMA · exemplu
           </div>
         ) : (
-          <span>{d ? "Continuări pe platforme · simulat" : "Global Records · Sezon simulat"}</span>
+          <span>{ceremony.active ? "Gala FAIMA · Sezon simulat" : d ? "Continuări pe platforme · simulat" : "Global Records · Sezon simulat"}</span>
         )}
       </footer>
-      {winner && !order && (
-        <div className="anthem" key={d.startedAt} aria-hidden>
-          <Art scene={winner.id} />
-          <Burst />
-          <Mark type="crown" />
-          <small>Duel câștigat · {s.brand.name} · simulat</small>
-          <strong data-long={winner.name.length > 13}>{winner.name}</strong>
-          <span>{s.brand.prize}</span>
-          <small>FAIMA · Scenariu demonstrativ · fără acord comercial atribuit · Vizual AI</small>
-        </div>
+      {winner && !order && <Spotlight key={d.startedAt} />}
+      {ceremony.revealed && ceremony.current?.winner && (
+        <Spotlight key={"award-" + ceremony.current.id} gala />
       )}
     </div>
   );

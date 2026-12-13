@@ -1,0 +1,15 @@
+export {default as s01} from "@/docs/prezentare/capturi/01-alege-brandul.jpg";
+export {default as s02} from "@/docs/prezentare/capturi/02-intrarea-brandului.jpg";
+export {default as s07} from "@/docs/prezentare/capturi/07-scena-solutii-peste-buget.jpg";
+export {default as s11} from "@/docs/prezentare/capturi/11-telefon-artist-acceptat.jpg";
+export {default as s12} from "@/docs/prezentare/capturi/12-scena-confirmata.jpg";
+export {default as s13} from "@/docs/prezentare/capturi/13-scena-duel.jpg";
+export {default as s14} from "@/docs/prezentare/capturi/14-scena-castigator.jpg";
+export {default as s15} from "@/docs/prezentare/capturi/15-scena-banii.jpg";
+export {default as s19} from "@/docs/prezentare/capturi/19-gala-brandul-anului.jpg";
+export {default as s20} from "@/docs/prezentare/capturi/20-gala-artistul-anului.jpg";
+export {default as s21} from "@/docs/prezentare/capturi/21-global-records-radar.jpg";
+export {default as s22} from "@/docs/prezentare/capturi/22-global-records-campanii.jpg";
+export {default as s23} from "@/docs/prezentare/capturi/23-scena-idei-din-brief-scris.jpg";
+export {default as s25} from "@/docs/prezentare/capturi/25-scena-duel-essence.jpg";
+export {default as s26} from "@/docs/prezentare/capturi/26-gala-toata-lumea-castiga.jpg";

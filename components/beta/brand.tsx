@@ -1,4 +1,5 @@
 "use client";
+import { GalaControls } from "./gala";
 import { BrandPicker } from "./campaigns";
 import { cue } from "./preview";
 import { Reading, Solutions, Price, budgetSummary } from "./assistant";
@@ -124,7 +125,7 @@ function Ideas({ choose }: { choose: (i: Campaign["idea"]) => void }) {
       {s.ideas.custom && <blockquote className="quoteBrief">„{s.ideas.brief}”</blockquote>}
       <h1>
         {s.ideas.list.length}
-        {s.ideas.list.length >= 20 ? " de" : ""} idei {s.ideas.custom ? "din brief-ul vostru" : "de campanie"}
+        {s.ideas.list.length >= 20 ? " de" : ""} idei {s.ideas.custom && !s.ideas.source.includes("prea scurt") ? "din brief-ul vostru" : "de campanie"}
       </h1>
       <input
         type="search"
@@ -168,6 +169,7 @@ function Conditions({ c, edit, close }: { c: Campaign; edit: () => void; close: 
         <small>
           Condiții · Versiunea {c.version} · {c.idea.title}
         </small>
+        {!draft && <p>Acceptul artiștilor rămâne (participarea). Condițiile noi se aprobă din nou.</p>}
         <Solutions c={c} />
         {draft && (
           <button className="quiet" onClick={edit}>
@@ -199,7 +201,7 @@ function Conditions({ c, edit, close }: { c: Campaign; edit: () => void; close: 
           {budgetSummary(c)}
         </p>
       </div>
-      {!draft && <p>Fiecare modificare șterge aprobările versiunii anterioare.</p>}
+      {!draft && <p>Acceptul artiștilor rămâne (participarea). Condițiile noi se aprobă din nou de cele patru roluri.</p>}
       <fieldset>
         <legend>Utilizare</legend>
         <div className="segments">
@@ -283,6 +285,7 @@ function CampaignView({ c }: { c: Campaign }) {
               Comandă campania următoare <Arrow />
             </button>
           ))}
+        {s.duel.winner && <GalaControls />}
         <small>{simulatedHour(s.duel.hour)} · Vizualizări estimate</small>
         <Platforms rows={s.duel.rows} />
         <small>Continuări pe platforme · simulat</small>
@@ -333,6 +336,7 @@ function CampaignView({ c }: { c: Campaign }) {
         </p>
       )}
 
+      {accepted > 0 && !confirmed && <p className="participation">Acceptul artiștilor rămâne (participarea). Condițiile noi se aprobă din nou.</p>}
       <Approvals c={c} />
     </Reveal>
   );
@@ -342,6 +346,7 @@ function Compose({ initial }: { initial?: number }) {
   const { s, busy, act } = useShow();
   const c = s.campaign;
   const [choice, choose] = useState<Campaign["idea"] | null>(s.ideas?.list[initial ?? -1] ?? null);
+  const [entering, focusBudget] = useState(false);
   const [budget, amount] = useState(String(c?.budget ?? s.money.total));
   const [editing, edit] = useState(false);
   if (!s.brand.joined)
@@ -388,8 +393,10 @@ function Compose({ initial }: { initial?: number }) {
           enterKeyHint="done"
           className="amount"
           inputMode="numeric"
-          value={budget}
-          maxLength={9}
+          value={entering || !budget ? budget : euros(Number(budget))}
+          onFocus={() => focusBudget(true)}
+          onBlur={() => focusBudget(false)}
+          maxLength={entering ? 9 : 15}
           onChange={(e) => amount(e.target.value.replace(/\D/g, ""))}
         />
         {Number(budget) >= 10000 && Number(budget) <= 1000000 ? (
@@ -454,14 +461,15 @@ function Compose({ initial }: { initial?: number }) {
   );
 }
 export default function Brand({ initial, receiving = false }: { initial?: number; receiving?: boolean }) {
-  const { s } = useShow();
+  const { s, ceremony } = useShow();
   return (
     <main
       className="phone sponsor"
       data-brand={s.brand.id}
+      data-gala={ceremony.active}
       style={theme(s.brand.app.theme, s.brand.app.font)}
     >
-      {initial === undefined && s.brand.joined && !s.ideas && !s.campaign && <BrandArrival />}
+      {!ceremony.active && initial === undefined && s.brand.joined && !s.ideas && !s.campaign && <BrandArrival />}
       <Top
         title="Brand"
         extra={
@@ -485,6 +493,19 @@ export default function Brand({ initial, receiving = false }: { initial?: number
           ))}
         </div>
       )}
+      {ceremony.active && <Reveal>
+        <div className="portrait result victory"><BrandArt /><small>Gala FAIMA · Sezon simulat</small><h1>{s.brand.name}</h1></div>
+        <GalaControls />
+        <ol className="gRunning">
+          {s.gala.awards.map((a,i) => {
+            const done = i < ceremony.index || (i === ceremony.index && ceremony.revealed);
+            return <li key={a.id} aria-current={i === ceremony.index ? "step" : undefined}>
+              <Mark type={done && a.winner ? "crown" : "wave"} />
+              <div>{a.title}{done && a.winner && <b>{a.winner.name}</b>}</div>
+            </li>;
+          })}
+        </ol>
+      </Reveal>}
       {receiving ? (
         <Reveal>
           <div className="cover intro">
