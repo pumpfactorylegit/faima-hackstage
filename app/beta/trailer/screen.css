@@ -1,0 +1,3 @@
+body:has(.film45){overflow:hidden;background:#000}
+.film45{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;cursor:none;background:#000;z-index:99}
+.film45 canvas{width:min(100vw,177.7777778dvh);height:auto;aspect-ratio:16/9}

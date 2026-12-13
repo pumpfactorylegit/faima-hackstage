@@ -1,0 +1,27 @@
+FAIMA  /  MRPLENTY
+Ordinea face diferența
+REGIE  ·  DOUĂ EXEMPLE DISTINCTE  ·  DATE DE TEST
+
+ÎNAINTE  |  Pregătirea repetiției  |  /operator
+Doar într-o sesiune de probă. „Pregătește demo-ul” resetează starea. Așteaptă să termine. Verifică Nova organic, A, v1, Vlad în echipă, buget de 50.000 €, fără invitații și fără aprobări. Deschide dinainte cele patru pagini de mai jos. Începe pe Brief.
+
+00:24  |  Citește intervalul de pe proiector  |  /stage/radar
+Arată curba și intervalul. Dacă fișierul e vechi, spune „ultima captură disponibilă”. Folosește cifrele afișate. Artiștii reali apar numai în această secțiune.
+
+00:52  |  Propunerea pentru băuturi  |  /stage/bursa
+Pe cardul de 40.000 €, apasă o singură dată „Fă propunerea”. Din starea inițială așteptăm Sonia și Tudor. Lasă cardul în propunere. Dacă perechea diferă, citește motivul afișat și omite procentul memorat. Evită tasta F.
+
+01:25  |  Drepturi și preț  |  /stage/brief
+Pe Nova, aprobă doar brandul în v1. Alege „Reclamă plătită, 14 zile”. Așteaptă 52.000 € și 0/4 aprobări. Alege B. Așteaptă 50.000 € și 0/4. Dacă actualizarea întârzie, folosește exemplul verbal și treci mai departe.
+
+02:05  |  Lasă animațiile să termine  |  /stage/offer
+O trimite ofertele. Așteaptă patru invitații. X simulează acceptul celorlalți și refuzul lui Vlad. Așteaptă până apare Tudor. Y simulează acceptul lui. Verifică 4 din 4 răspunsuri pozitive și 50.000 €. Butonul cu Elia din telecomandă execută alt scenariu.
+
+02:38  |  Arată versiunea finală  |  /stage/brief
+Verifică întâi că Tudor apare în echipă și că totalul e corect. Folosește „Aprobă toate părțile” din /operator sau cele patru roluri pe rând. Așteaptă confirmarea pentru versiunea afișată. Lasă ecranul aici pentru pilot. Nu mai schimba utilizarea.
+
+REZERVĂ  |  Ce faci dacă se oprește ceva  |  FĂRĂ RESET
+Fără AI, prezintă modul „reguli”. Dacă ecranul nu răspunde, treci la filmarea aceleiași repetiții, anunțată ca înregistrare. Dacă nu o ai, încheie verbal pe ultimul rezultat vizibil. Păstrează filmul internațional separat de această rezervă.
+
+ATENȚIE
+Cu tastele O, X, Y, Tudor îl înlocuiește pe Vlad. Dacă Marco intră în locul lui Elia, totalul ajunge la 51.000 € pe organic sau pe B cu reclamă plătită. Nu combina traseele.

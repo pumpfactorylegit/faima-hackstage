@@ -1,11 +1,24 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Top, Art, Photo, QR, Arrow, Wave, phases, Logo, Mark, Time, BrandArt, tint } from "@/components/beta/ui";
 import { useShow } from "@/components/beta/session";
 import { lineup } from "@/components/beta/identity";
 import { NewBrand } from "@/components/beta/roster";
 import Operator from "@/components/beta/operator";
+
+// Sesiunea remontează pagina când se schimbă brandul. Căutăm rândul după actualizare.
+function showDecision(selector: ".brandEntry" | ".replace.inline") {
+  requestAnimationFrame(() => {
+    const row = document.querySelector(".home " + selector);
+    if (!row) return;
+    row.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
+    row.scrollIntoView({
+      block: "nearest",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  });
+}
 
 export default function Home() {
   const { s, act, busy } = useShow();
@@ -16,6 +29,20 @@ export default function Home() {
   const b = s.brand;
   const target = s.brands.find((x) => x.id === pending);
   const live = !!s.duel && !s.duel.winner;
+  // Brandurile create în dialog apar la capătul grilei, uneori sub ecran.
+  useEffect(() => {
+    if (b.joined && b.id.startsWith("b-") && s.phase === "idei") {
+      const row = document.querySelector(".home .brandEntry");
+      if (row && row.getBoundingClientRect().bottom > window.innerHeight) showDecision(".brandEntry");
+    }
+  }, [b.id, b.joined, s.phase]);
+
+  async function joinBrand(brandId: string) {
+    if (await act("brand/join", { brandId })) {
+      choose("");
+      showDecision(".brandEntry");
+    }
+  }
   return (
     <main className="console home" style={tint("--signal", b.color)}>
       <Top
@@ -47,11 +74,18 @@ export default function Home() {
                 aria-pressed={active}
                 style={{ ...tint("--brand", x.color), animationDelay: index * 42 + "ms" }}
                 disabled={busy || live}
-                onClick={async () => {
-                  if (active && !s.duel?.winner) return choose("");
-                  if (!x.active && s.campaign && !s.duel?.winner) return choose(x.id);
-                  choose("");
-                  await act("brand/join", { brandId: x.id });
+                onClick={() => {
+                  if (active && !s.duel?.winner) {
+                    choose("");
+                    showDecision(".brandEntry");
+                    return;
+                  }
+                  if (!x.active && s.campaign && !s.duel?.winner) {
+                    choose(x.id);
+                    showDecision(".replace.inline");
+                    return;
+                  }
+                  void joinBrand(x.id);
                 }}
               >
                 <BrandArt brand={x} />
@@ -64,19 +98,32 @@ export default function Home() {
             );
           })}
         </div>
-        {target && !live && (
+        {target && !live ? (
           <div className="replace inline">
-            <b>Înlocuiești campania în lucru cu {target.name}?</b>
-            <button className="quiet" onClick={() => choose("")}>
+            <b id="replace-question">Înlocuiești campania în lucru cu {target.name}?</b>
+            <button className="quiet" aria-describedby="replace-question" disabled={busy} onClick={() => {
+              choose("");
+              document.querySelector<HTMLButtonElement>(".home .juryBrand[aria-pressed=true]")?.focus();
+            }}>
               Anulează
             </button>
             <button
               className="quiet accent"
               disabled={busy}
-              onClick={() => act("brand/join", { brandId: target.id })}
+              onClick={() => void joinBrand(target.id)}
             >
               Schimbă brandul
             </button>
+          </div>
+        ) : b.joined && (
+          <div className="brandEntry">
+            <Wave count={15} />
+            <p id="entry-confirmed" role="status">
+              <strong>{b.name}</strong> a intrat în FAIMA
+            </p>
+            <Link href="/beta/duel" aria-describedby="entry-confirmed">
+              Deschide proiectorul <Arrow />
+            </Link>
           </div>
         )}
         <div className="passes">

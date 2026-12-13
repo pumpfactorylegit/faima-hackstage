@@ -283,6 +283,14 @@ export function setWishlist(artistIds: string[]) {
   bump(s);
 }
 
+/** Câți artiști cere brief-ul (2–6), dacă spune un număr: „4 artiști”, „trei voci”, „cu doi artiști”. */
+function askedArtists(brief: string): number | null {
+  const f = brief.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const m = f.match(/(?:^|[^a-z0-9])([2-6]|doi|doua|trei|patru|cinci|sase)\s+(?:de\s+)?(?:artist|voci|nume|cantaret)/);
+  if (!m) return null;
+  return ({ doi: 2, doua: 2, trei: 3, patru: 4, cinci: 5, sase: 6 } as Record<string, number>)[m[1]] ?? Number(m[1]);
+}
+
 export async function ideas(brief: string) {
   const s = b();
   if (!s.joined) fail("Brandul trebuie întâi să intre în FAIMA.");
@@ -293,6 +301,18 @@ export async function ideas(brief: string) {
   const custom = text.toLowerCase() !== app.brief.trim().toLowerCase();
   const r = custom ? await ideasFromBrief(text, brandOf(s).name, Object.values(cast()).map((a) => a.name), { prize: brandOf(s).defaults.prize, exclude: Object.values(roster()).map((a) => a.name), fallback: app.ideas }) : { list: app.ideas, source: app.ideasSource };
   s.ideas = { brief: text, list: r.list, source: r.source, custom };
+  // Fable 08:10: brief-ul poate cere un număr de artiști („vreau 4 artiști care…”). Îl respectăm în wish-list:
+  // păstrăm alegerile brandului și completăm, la nevoie, cu artiștii cu cel mai mare ritm observat în Radar.
+  const asked = custom && !s.campaign ? askedArtists(text) : null;
+  if (asked) {
+    const all = roster(), d = brandOf(s);
+    const cur = (s.wishlist[s.brandId]?.length ? s.wishlist[s.brandId] : d.defaults.artistIds === "rising" ? rising() : d.defaults.artistIds).filter((x) => all[x]);
+    if (cur.length !== asked) {
+      const more = Object.entries(all).filter(([id]) => !cur.includes(id)).sort((x, y) => (y[1].viewsPerHour ?? 0) - (x[1].viewsPerHour ?? 0)).map(([id]) => id);
+      s.wishlist[s.brandId] = [...cur, ...more].slice(0, asked);
+      note(s, "FAIMA", `a propus ${asked} artiști, cum cere brief-ul`);
+    }
+  }
   note(s, brandOf(s).name, custom ? `a scris un brief nou („${text.slice(0, 60)}${text.length > 60 ? "…" : ""}”) și a primit ${r.list.length} idei · ${r.source}` : `a primit ${r.list.length} idei de campanie · ${r.source}`);
   bump(s);
 }

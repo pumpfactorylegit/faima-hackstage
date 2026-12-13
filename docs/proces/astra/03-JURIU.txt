@@ -1,0 +1,27 @@
+FAIMA  /  MRPLENTY
+Întrebări de juriu
+RĂSPUNSURI DE REPETIȚIE  ·  15–20 S FIECARE
+
+01  |  Cine plătește și de ce ar reveni?  |  BUSINESS
+Brandul ar plăti per lansare. Managerul de campanie e primul utilizator. În exemplul Nova, din 50.000 € am alocat 10.000 € serviciului FAIMA. Costurile serviciului rămân de măsurat. Dovada că merită ar fi o nouă comandă plătită de același client.
+
+02  |  De ce nu ajung un tabel și un grup de chat?  |  PRODUS
+Un tabel poate păstra lista. Aici, când brandul cere altă utilizare, se schimbă simultan costul și versiunea pe care trebuie date aprobările. Când creatorul refuză, vedem cine a primit invitația în locul lui. Vrem să măsurăm câte reluări de negociere evităm.
+
+03  |  Unde intervine AI-ul?  |  TEHNOLOGIE
+Regulile aleg oamenii eligibili și calculează bugetul. Modelul poate formula explicația și scrie briefuri pentru fiecare rol. În pilot am compara câte corecturi cere un brief generat față de un șablon. Putem arăta și modul fără AI.
+
+04  |  Ce învață FAIMA după o lansare?  |  MEMORIE
+Reține cine a participat, ce răspunsuri au venit și câte contribuții au fost acceptate. Pentru o cerere nouă, caută perechi libere cu istoric comun. Este o regulă explicabilă. Două exemple simulate ne ajută să ilustrăm mecanismul. Performanța comercială cere un pilot.
+
+05  |  Ce spune de fapt cifra de 88%?  |  MĂSURARE
+În două campanii fictive, 34 din 40 și 28 din 31 de contribuții au fost acceptate. Media celor două procente, cu ponderi egale, se rotunjește la 88%. Cifra descrie campaniile în care a lucrat perechea. Din ea nu putem deduce vânzări sau efectul cauzal al celor doi.
+
+06  |  Radarul trimite automat oferte?  |  DISTRIBUȚIE
+Managerul vede care clipuri au acumulat mai multe vizualizări pe oră în fereastra observată. Decide dacă merită o conversație. Cererea din Bursă vine de la brand. Pentru țara publicului sau conversii am avea nevoie de date suplimentare de la partener.
+
+07  |  Ce lipsește până la prima campanie reală?  |  PILOT
+Verificarea persoanelor și a drepturilor, blocarea unei echipe incomplete și reconfirmarea explicită când se schimbă componența. Apoi am compara aceleași trei briefuri cu procesul actual, cu managerul în control. Până atunci, toate acordurile sunt simulări.
+
+ÎNTREBARE DE ÎNCHEIERE
+În ultima campanie în care ați schimbat un artist după prima aprobare, cât a durat până a știut toată echipa ce versiune poate folosi?

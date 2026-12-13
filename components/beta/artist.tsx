@@ -2,7 +2,7 @@
 import { Photo } from "./ui";
 import type { Award } from "./ceremony";
 import { cue } from "./preview";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useShow, type Talent } from "./session";
@@ -131,6 +131,46 @@ function Share({ artist: a, award, back }: { artist: Talent; award?: Award; back
     </Reveal>
   );
 }
+/** Ce are de făcut artistul, pas cu pas (Fable, alfa): apare în ofertă, după acceptare și în duel.
+ *  Totul vine din campania brandului: ideea, formatul, folosirea, înregistrarea, premiul. */
+function Todo({ a, compact }: { a: Talent; compact?: boolean }) {
+  const { s } = useShow();
+  const c = s.campaign;
+  if (!c) return null;
+  const d = s.duel;
+  const accepted = a.invite === "acceptata";
+  const signed = Object.values(c.approvals).filter(Boolean).length;
+  const live = !!d && !d.winner;
+  const over = !!d?.winner;
+  const status = !accepted
+    ? "Oferta e la tine. Vezi ce ai de făcut și acceptă."
+    : live
+      ? "Duelul e live. Postează și cheamă-ți fanii."
+      : c.status === "confirmata"
+        ? "Campanie confirmată. Filmează acum: duelul pornește când dă brandul startul."
+        : "Ai acceptat. Aprobări: " + signed + " din 4. Între timp, pregătește clipul.";
+  const steps = [
+    { done: accepted, now: !accepted, title: "Accepți provocarea", text: s.brand.name + " · „" + c.idea.title + "”" },
+    { done: live || over, now: accepted && !d, title: "Filmezi clipul", text: c.idea.hook + " Propunere pentru tine: " + a.app.challengeSpin + "." },
+    { done: over, now: live, title: "Postezi pe TikTok, Instagram și YouTube", text: c.idea.format + ". " + (c.usage === "paid" ? "Brandul folosește clipul și în reclamă plătită" : "Postare organică, fără reclamă plătită") + " · înregistrarea " + c.track + "." },
+    { done: over, now: live, title: "Îți chemi fanii să continue", text: "Duelul ține 48 de ore. Contează vizualizările, continuările fanilor și engagement-ul." },
+    { done: false, now: over, title: "Dacă ieși primul", text: s.brand.prize.charAt(0).toUpperCase() + s.brand.prize.slice(1) + " și puncte în sezon, spre Gala FAIMA." },
+  ];
+  return (
+    <div className="todo enter" data-compact={!!compact}>
+      <small>Ce ai de făcut</small>
+      <p className="todoNow">{status}</p>
+      <ol>
+        {steps.map((x, i) => (compact && !x.now ? null : (
+          <li key={x.title} data-done={x.done} data-now={x.now}>
+            <b>{x.done ? "✓" : i + 1}</b>
+            <div><strong>{x.title}</strong><span>{x.text}</span></div>
+          </li>
+        )))}
+      </ol>
+    </div>
+  );
+}
 function Cover({ artist: a }: { artist: Talent }) {
   const [state, set] = useState<"loading" | "ready" | "fallback">(a.thumbnail ? "loading" : "fallback");
   return (
@@ -178,6 +218,15 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
   const medals = s.gala.awards.filter(t => t.id !== "brand" && t.winner?.id === a.id);
   const picked = medals.find(t => t.id === selected);
   const live = ceremony.revealed && ceremony.current?.id !== "brand" && ceremony.current?.winner?.id === a.id ? ceremony.current : undefined;
+  // Fable, alfa: când brandul trimite oferta, telefonul artistului vibrează și o deschide singur, fără nicio atingere.
+  const invite = useRef(a.invite);
+  useEffect(() => {
+    const arrived = invite.current !== "trimisa" && a.invite === "trimisa" && !!c;
+    invite.current = a.invite;
+    if (!arrived) return;
+    try { navigator.vibrate?.([140, 70, 140]); } catch { /* fără vibrație pe acest telefon */ }
+    requestAnimationFrame(() => { show(true); cue(s, "story-" + a.id); });
+  }, [a.invite, a.id, c, s]);
   if (picked) return <Share artist={a} award={picked} back={() => select("")} />;
   if (live) return <Reveal>
     <div className="gReceived" role="status">
@@ -225,6 +274,7 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
             : "Duelul " + s.brand.name}
         </p>
         {d.winner && trophies}
+        {!d.winner && <Todo a={a} compact />}
         <small>Continuări pe platforme · simulat</small>
         <Board focus={a.id} />
         {d.winner ? (
@@ -267,6 +317,7 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
         <button className="cta" disabled={busy} onClick={() => act("artist/accept", { artistId: a.id })}>
           Accept participarea <Mark type="check" />
         </button>
+        <Todo a={a} />
         <button
           className="quiet"
           onClick={() => {
@@ -327,8 +378,10 @@ function Profile({ a, scene }: { a: Talent; scene?: string }) {
               </p>
             </>
           )}
+          {a.invite !== "acceptata" && !(c && !active) && <p>Când un brand îți trimite o provocare, apare aici pe loc.</p>}
         </div>
       )}
+      {c && a.invite === "acceptata" && <Todo a={a} />}
       <div className="pair">
         <small>Sezon simulat</small>
         <small>{a.viewsPerHour == null ? "În monitorizare" : n(a.viewsPerHour) + " viz./h · observat"}</small>

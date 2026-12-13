@@ -16,14 +16,10 @@
 .fb .dfSheet :is(h1,h2) span,.dfSheet strong{font:inherit;color:var(--accent)}
 .fb .dfSheet p{font-size:41px;line-height:1.24;letter-spacing:-.018em;color:#e5e3eb;margin:0;text-wrap:pretty;font-weight:400}
 .dfSheet strong{display:block;font-size:33px;line-height:1.28;font-weight:600}
-.fb .dfSheet h1{font-size:324px;margin:0 0 32px}
-.dfLead{width:1000px}
-.fb .dfLead p{font-size:59px}
-.dfSound{position:absolute;inset:0 -180px 0 auto;z-index:-1;display:flex;gap:10px;align-items:center;mask-image:linear-gradient(90deg,transparent 4%,#000 38%)}
-.dfSound i{width:12px;border-radius:20px;background:linear-gradient(180deg,#ff9267,#ff214a 55%,#7f0b49)}
+.fb .dfSheet h1{font-size:244px;margin:0}
 .dfSide{display:grid;grid-template-columns:920px 1fr;align-items:center;gap:98px}
 .dfSide>div:first-child,.dfPilot>div:last-child{display:grid;gap:36px}
-.dfStill{position:relative;overflow:hidden;width:100%;border-radius:24px;box-shadow:0 0 0 2px #ffffff25,0 30px 60px #0005;background:#0a0a10}
+.dfStill{position:relative;overflow:hidden;width:100%;border-radius:24px;box-shadow:0 0 0 2px #ffffff25;background:#0a0a10}
 .dfStill img{position:absolute;display:block;max-width:none;object-fit:contain}
 .dfChat{display:grid;gap:14px}
 .dfChat>div{display:grid;justify-items:start;gap:7px}
@@ -35,17 +31,13 @@
 .dfHeading{display:flex;align-items:center;justify-content:space-between;gap:58px}
 .dfHeading h2{flex:none}
 .fb .dfHeading p{max-width:760px;font-size:39px}
-.dfSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:35px}
-.dfSteps .dfStill{aspect-ratio:1.6!important}
-.dfSteps>div>div:last-child{display:flex;align-items:baseline;gap:18px;font-size:38px;line-height:1.15;letter-spacing:-.02em;font-weight:600;margin-top:36px}
-.dfSteps b{font:400 50px/1 var(--title);color:var(--accent)}
 .dfDouble{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
-.fb .dfSheet:is([data-p="8"],[data-p="13"]) .dfBody{gap:26px}
-.fb .dfSheet:is([data-p="8"],[data-p="13"]) .dfBody>p{font-size:32px}
-.dfSheet[data-p="13"] .dfDouble{grid-template-columns:736px 1fr}
-.dfSheet[data-p="5"] .dfStill{width:704px}
-.dfSheet[data-p="16"] .dfSide h2{font-size:116px}
-.dfSheet[data-p="16"] .dfSide{gap:74px}
+.fb .dfSheet:is([data-p="10"],[data-p="15"]) .dfBody{gap:26px}
+.fb .dfSheet:is([data-p="10"],[data-p="15"]) .dfBody>p{font-size:32px}
+.dfSheet[data-p="15"] .dfDouble{grid-template-columns:750px 1fr;gap:46px;align-items:start}
+.dfPanel{display:grid;min-width:0;gap:12px}
+.dfPanel strong{font:400 44px/1.1 var(--title);color:var(--accent);margin-bottom:6px}
+.fb .dfPanel .dfStill{border-radius:16px}
 .dfSheet table{width:100%;font-size:36px;line-height:1.18;border-collapse:collapse;letter-spacing:-.015em}
 .dfSheet :is(td,th){border-top:2px solid #ffffff22;padding:25px 20px 25px 0;text-align:left}
 .dfSheet td:first-child{width:278px;color:var(--accent);font-weight:700}
@@ -60,6 +52,154 @@
 .dfPilot>div:first-child span{display:block;font-size:108px;letter-spacing:0;margin-top:25px}
 .dfLinks{display:flex;gap:50px;color:#fff;font-size:35px;font-weight:600}
 .dfLinks:empty{display:none}
+
+.fb .dfSheet{grid-template-columns:minmax(0,1fr);grid-template-rows:63px minmax(0,1fr) 54px}
+.dfSheet header,.dfSheet footer{position:relative;z-index:1}
+.dfSheet header>span:last-child{font:500 25px/1 var(--font-geist-mono),monospace;color:var(--accent)}
+.dfSheet header>span{font-size:25px;letter-spacing:.085em}
+.dfSheet footer{font-size:24px;color:#c7c6d0}
+.dfSheet .dfBody>*{min-width:0}
+.dfSheet .dfStill{outline:2px solid #ffffff26;outline-offset:-1px;box-shadow:none}
+.dfSheet :is(ol,ul,dl,dd){margin:0;padding:0;list-style:none}
+.dfSheet .dfHeading p{font-size:34px}
+.dfSheet .dfBody>.dfCaption{font-size:29px;color:#c9c7d4}
+.dfSheet .dfSide>div:first-child{min-width:0}
+.dfDeck .dfSheet .dfLinks a{color:var(--accent);border-bottom:2px solid currentColor;padding-bottom:7px}
+
+/* Coperta. Patru cadre mari în aceeași grilă cu celelalte 32. */
+.dfSheet[data-p="1"] .dfBody{display:grid;grid-template-columns:895px minmax(0,1fr);align-items:center;gap:46px}
+.dfLead{display:grid;gap:21px}
+.fb .dfSheet .dfLead h1{font-size:211px;line-height:1.04}
+.fb .dfSheet .dfHook{font:400 96px/1.1 var(--title);color:white;letter-spacing:-.02em}
+.fb .dfHook span{color:var(--accent)}
+.fb .dfLead .dfValue{margin:4px 0 0}
+.fb .dfLead .dfValue>div{grid-template-columns:252px auto;gap:13px;padding:12px 0;align-items:center}
+.fb .dfLead .dfValue dt{font-size:40px;color:#fff}
+.fb .dfLead .dfValue dd{font-size:33px;letter-spacing:-.018em}
+.fb .dfSheet .dfIdea{font-size:38px;line-height:1.21;color:#ff6078;letter-spacing:-.022em;border-top:2px solid #ffffff32;padding-top:22px}
+.dfStars{order:2;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(8,89px) 40px;gap:7px;grid-auto-flow:dense;break-inside:avoid}
+.dfStars img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
+.dfStars img[data-headliner=true]{grid-area:span 2 / span 2}
+.dfStars img:nth-child(2){grid-area:1 / 1 / 3 / 3}
+.dfStars img:nth-child(6){grid-area:2 / 5 / 4 / 7}
+.dfStars img:nth-child(17){grid-area:4 / 3 / 6 / 5}
+.dfStars img:nth-child(28){grid-area:7 / 1 / 9 / 3}
+.dfStars span{grid-row:9;grid-column:1/-1;font-size:26px;font-weight:600;letter-spacing:.065em;text-transform:uppercase;text-align:right;align-self:end;color:#e6e4ed}
+
+/* Circuitul sezonului. Săgețile, numerele și textul sunt elemente vectoriale. */
+.dfSheet[data-p="2"] .dfBody{gap:14px}
+.fb .dfSheet[data-p="2"] h2{font-size:102px}
+.dfCycle{display:grid;grid-template-columns:700px minmax(0,1fr);align-items:center;gap:82px}
+.dfWheel{position:relative;width:700px;height:700px;color:var(--accent)}
+.fb .dfWheel svg{width:700px;height:700px}
+.dfWheel b{position:absolute;left:300px;top:300px;width:100px;height:100px;display:grid;place-items:center;font:400 40px/1 var(--title)}
+.dfWheel b:last-of-type{color:#19150d}
+.dfWheel>div{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;font-size:28px;line-height:1.05;font-weight:600;color:white}
+.dfWheel>div span{font:400 158px/1.1 var(--title);letter-spacing:-.025em;color:var(--accent)}
+.dfCycle li{display:flex;align-items:center;gap:32px;padding:19px 0}
+.dfCycle li+li{border-top:2px solid #ffffff2b}
+.dfCycle li b{font:400 48px/1 var(--title);color:var(--accent);width:60px}
+.dfCycle li strong{font:400 48px/1.12 var(--title);color:white}
+.fb .dfCycle li p{font-size:31px;margin-top:8px;line-height:1.18}
+.dfCycle li:last-child strong{color:var(--accent)}
+
+/* Aceeași idee, înainte și după. */
+.fb .dfSheet[data-p="3"] .dfBody{gap:13px}
+.fb .dfProgressHeading h2{font-size:85px}
+.fb .dfProgressHeading p{font-size:34px;margin-top:8px}
+.dfThenNow, .dfProgress>div{display:grid;grid-template-columns:727px 1fr;gap:46px;align-items:center}
+.dfThenNow>div:first-child{width:420px;justify-self:center;opacity:.76}
+.dfThenNow .dfStill{border-radius:11px}
+.dfThenNow>div:last-child{width:900px;justify-self:start}
+.dfProgress>div{border-bottom:1px solid #ffffff33;font-size:29px;line-height:1.16;letter-spacing:-.02em;padding:7px 0}
+.dfProgress>div:first-child{font:400 40px/1.1 var(--title);border-color:#ffffff60;letter-spacing:0;padding:0 0 11px}
+.dfProgress span:first-child{color:#babac7}
+.dfProgress span:last-child{color:white;font-weight:600}
+.dfProgress>div:first-child span:last-child{color:var(--accent);font-weight:400}
+.dfProgress b{display:inline-block;width:216px;color:#ebebef;font-weight:700}
+.fb .dfSheet[data-p="3"] .dfCaption{font-size:26px}
+/* Cadre din aplicație */
+.fb .dfSheet[data-p="4"] h2{font-size:100px}
+.dfSheet[data-p="5"] .dfBody{gap:20px}
+.fb .dfSheet[data-p="5"] h2{font-size:82px}
+.dfSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px}
+.dfSteps>div{min-width:0}
+.dfPhoneFrame{width:344px;max-width:100%;margin-inline:auto;height:550px;display:grid;align-content:center;justify-items:center;gap:12px;background:#0d0e16;overflow:hidden;border:2px solid #ffffff30;border-radius:26px}
+.dfSteps .dfStill{outline:0;max-height:100%;border-radius:0;flex:none}
+.dfSteps .dfPhoneFrame .dfStill{width:338px}
+.dfSteps>div:nth-child(1) .dfStill+.dfStill{border-top:2px solid #ffffff36}
+.dfSteps .dfStepLabel{padding-left:12px;display:flex;align-items:baseline;gap:16px;font-size:33px;line-height:1.13;letter-spacing:-.02em;font-weight:600;margin-top:18px}
+.dfSteps b{font:400 43px/1 var(--title);color:var(--accent)}
+.dfSheet[data-p="6"] .dfBody{gap:45px}
+.fb .dfSheet[data-p="6"] .dfHeading h2{font-size:92px}
+.fb .dfSheet[data-p="6"] .dfHeading p{font-size:33px;max-width:760px}
+.fb .dfSheet[data-p="6"] .dfStill{outline:none;border-radius:0}
+.fb .dfSheet[data-p="7"] .dfSide{grid-template-columns:800px 850px}
+.fb .dfSheet[data-p="7"] h2{font-size:97px}
+.fb .dfSheet[data-p="7"] .dfStill{width:850px}
+.fb .dfSheet[data-p="10"] .dfBody{gap:24px}
+.fb .dfSheet[data-p="10"] h2{font-size:94px}
+.dfRace{display:grid;align-items:center;grid-template-columns:360px minmax(0,1fr) 655px;gap:55px}
+.fb .dfRace p{font-size:34px;line-height:1.25;color:#eeedf3}
+.dfRace strong{font:400 49px/1.15 var(--title);margin-bottom:13px;color:#ffda8b}
+.dfRace p+strong{margin-top:42px}
+.dfProjection b{display:block;color:#ffda8b;font-size:30px;text-align:center;margin-top:19px}
+.fb .dfSheet[data-p="11"] .dfSide{grid-template-columns:792px 1fr;gap:65px}
+.fb .dfSheet[data-p="11"] .dfBudget{gap:26px}
+.fb .dfBudget h2{font-size:72px;line-height:1.15}
+.fb .dfBudget h2 span{font-size:230px;line-height:1.12}
+.fb .dfBudget p{font-size:37px}
+.dfBudget strong{font-size:31px}
+.fb .dfSheet[data-p="12"] .dfBody{gap:30px}
+.fb .dfSheet[data-p="12"] .dfBody>p{font-size:35px}
+.fb .dfSheet[data-p="12"] .dfHeading h2{font-size:96px}
+
+/* Publicul, participanții și fluxul banilor. */
+.dfReturns{display:grid;grid-template-columns:1fr 607px;gap:78px;align-items:center}
+.fb .dfReturns h2{font-size:110px}
+.dfSheet dl{margin-top:42px}
+.dfSheet dl>div{display:grid;grid-template-columns:305px 1fr;gap:24px;padding:26px 0;border-top:2px solid #ffffff35;align-items:baseline}
+.dfSheet dt{color:var(--accent);font:400 49px/1.14 var(--title)}
+.dfSheet dd{font-size:35px;line-height:1.23;letter-spacing:-.016em;color:#e7e5ed}
+.dfAudience{position:relative;isolation:isolate;display:flex;align-items:end;overflow:hidden;height:786px;border-radius:24px}
+.dfAudience img,.dfAudience:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.dfAudience:after{content:"";z-index:-1;background:linear-gradient(180deg,transparent 15%,#07070b35 33%,#070710e8 74%,#0a0a11 100%)}
+.dfAudience>div{padding:42px}
+.dfAudience b{display:block;font:400 189px/1.14 var(--title);color:var(--accent)}
+.dfAudience strong{font:400 60px/1.22 var(--title);color:white}
+.fb .dfAudience p{font-size:33px;line-height:1.2;color:white;margin-top:14px}
+.dfSheet[data-p="14"] .dfBody{gap:72px}
+.dfAnnual{display:grid;grid-template-columns:895px 1fr;gap:70px;align-items:center}
+.dfAnnual strong,.dfAnnual li span{font:600 26px/1.2 var(--font-geist-mono),monospace;letter-spacing:.035em;text-transform:uppercase;color:var(--accent)}
+.dfAnnual b{display:block;font:400 93px/1.12 var(--title);color:var(--accent);margin:18px 0 26px}
+.dfTotal>div{font:400 67px/1.18 var(--title);margin-top:40px}
+.dfTotal b{font-size:164px;letter-spacing:-.022em;margin:19px 0 27px;white-space:nowrap}
+.fb .dfAnnual p{font-size:34px;line-height:1.27}
+.dfRevenue{border-left:2px solid #ffffff32;padding-left:52px}
+.dfRevenue ul{margin-top:35px}
+.dfRevenue li{display:flex;align-items:center;gap:28px;justify-content:space-between;font-size:31px;padding:19px 0;border-top:2px solid #ffffff26}
+.dfRevenue li span{font-size:22px}
+.dfSheet[data-p="15"] .dfHeading{display:block}
+.fb .dfSheet[data-p="15"] .dfHeading h2{font-size:90px}
+.fb .dfSheet[data-p="15"] .dfHeading p{max-width:none;font-size:33px;margin-top:12px}
+
+/* Finala */
+.fb .dfSheet[data-p="17"]{background:#090806}
+.dfSheet[data-p="17"] .dfBody{isolation:isolate}
+.dfTrophy{position:absolute;z-index:-2;bottom:-102px;right:-110px;width:1480px;height:1050px;object-fit:cover;object-position:center}
+.dfSheet[data-p="17"] .dfBody:before{content:"";position:absolute;z-index:-1;inset:-120px -86px -102px;background:linear-gradient(90deg,#090806 34%,#090806d9 52%,transparent 73%),linear-gradient(180deg,#090806 0%,transparent 19%,transparent 72%,#090806 98%)}
+.dfWhy{max-width:1080px}
+.fb .dfSheet .dfWhy h2{font-size:107px}
+.dfWhy dl{margin:38px 0 16px}
+.dfWhy dl>div{padding:21px 0;grid-template-columns:296px 1fr}
+.dfWhy dt{font-size:42px}
+.dfWhy dd{font-size:33px;color:#fff}
+.fb .dfWhy p{color:var(--accent);font-size:32px;font-weight:600}
+.fb .dfSheet[data-p="19"] .dfSide{grid-template-columns:935px 1fr;gap:64px}
+.fb .dfSheet[data-p="19"] .dfSide h2{font-size:90px}
+.fb .dfSheet[data-p="19"] .dfSide h2+h2{font-size:110px}
+.fb .dfSheet[data-p="19"] .dfSide p{font-size:34px}
+
 @media screen{
  .dfView[data-shown=false]{display:none}
  .dfDeck[data-single=true]{display:grid;place-items:center;position:fixed;inset:0}
@@ -73,31 +213,11 @@
  .dfView{width:1920px;height:1080px;margin:0;break-inside:avoid;break-after:page;display:block}
  .dfView:last-child{break-after:auto}
 }
-.fb .dfSheet{grid-template-columns:minmax(0,1fr)}
-.dfSteps{grid-template-columns:repeat(4,minmax(0,1fr))}
-.dfSteps>div{min-width:0}
-.dfSteps>div:first-child img,.dfSteps>div:last-child img{top:-3%!important}
-.dfSteps>div:nth-child(3) img{top:-30%!important}
-.dfSteps>div:nth-child(2) img{top:-48%!important}
-.dfSheet[data-p="8"] .dfDouble{padding-inline:48px}
-.dfSheet[data-p="8"] .dfBody{gap:37px}
-/* A 05:15: fraza ideii, fanii, „Toată lumea câștigă”, sezonul */
-.fb .dfSheet .dfIdea{font-size:50px;line-height:1.18;margin-top:42px;max-width:1180px}
-.fb .dfSheet .dfFans{font-size:34px;line-height:1.25;color:var(--gold,#ffda8b)}
-.fb .dfSheet[data-p="4"] .dfHeading p{font-size:33px;max-width:820px}
-.fb .dfSheet[data-p="13"] .dfHeading h2{font-size:92px}
-.fb .dfSheet[data-p="16"] .dfSide p{font-size:34px}
-.dfWin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:20px}
-.dfWin>div{border-radius:28px;padding:44px 38px;background:#ffffff0d;box-shadow:inset 0 0 0 2px #ffffff1f;display:grid;gap:22px;align-content:start;min-height:330px}
-.dfWin b{font:400 66px/1 var(--title);color:var(--accent)}
-.fb .dfSheet .dfWin p{font-size:40px;line-height:1.2;color:#fff}
-.fb .dfSheet .dfNote{font-size:44px;color:var(--accent);font-weight:600}
-.dfMoney{display:grid;gap:18px}
-.dfMoney>b{font:400 58px/1.1 var(--title);color:#fff;margin-bottom:8px}
-.dfMoney>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:30px;border-top:2px solid #ffffff22;padding-top:20px;font-size:34px;line-height:1.2}
-.dfMoney .dfTag{font-size:27px;color:var(--accent);font-weight:700;white-space:nowrap}
-.dfSheet[data-p="8"] .dfDouble{padding-inline:236px}
-.fb .dfSheet[data-p="8"] .dfFans{font-size:31px}
-.dfSheet[data-p="13"] .dfHeading{display:block}
-.fb .dfSheet[data-p="13"] .dfHeading h2{font-size:84px}
-.fb .dfSheet[data-p="13"] .dfHeading p{max-width:none;font-size:31px;margin-top:14px}
+/* ?p=0: trailerul pe tot ecranul, înaintea slide-urilor */
+.dfTrailer{position:fixed;inset:0;background:#000;display:grid;place-items:center;z-index:10}
+.dfTrailer :is(video,iframe){width:100vw;height:100vh;border:0;object-fit:contain;background:#000}
+
+@media print{
+ .dfDeck .dfSheet *{box-shadow:none!important;text-shadow:none!important;filter:none!important;backdrop-filter:none!important;mask:none!important}
+ .dfStill{outline:2px solid #ffffff25;outline-offset:-2px}
+}

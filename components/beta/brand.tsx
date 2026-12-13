@@ -5,7 +5,7 @@ import { cue } from "./preview";
 import { Reading, Solutions, Price, budgetSummary } from "./assistant";
 import { useState, useRef } from "react";
 import { shares } from "./economics";
-import { currentOrder } from "./identity";
+import { currentOrder, lookup } from "./identity";
 import { NewBrand, Wishlist } from "./roster";
 import Link from "next/link";
 import { type Campaign, useShow } from "./session";
@@ -31,6 +31,33 @@ import {
   Time,
   Board,
 } from "./ui";
+
+/** Fable, alfa: brandul vede live ce aduce fiecare artist, pe platforme (vizualizări estimate, engagement simulat). */
+function Bring() {
+  const { s } = useShow();
+  const d = s.duel;
+  if (!d) return null;
+  const rows = d.rows.map((r) => ({ r, views: r.platforms.tiktok + r.platforms.instagram + r.platforms.youtube })).sort((x, y) => y.views - x.views);
+  const top = Math.max(1, ...rows.map((x) => x.views));
+  const fmt = (v: number) => new Intl.NumberFormat("ro-RO").format(v);
+  return (
+    <div className="bring">
+      <small>Ce aduce fiecare artist · {d.winner ? "final" : "live"}</small>
+      {rows.map(({ r, views }) => (
+        <div key={r.id}>
+          <div className="bringHead">
+            <strong>{lookup(s, r.id)?.name ?? r.id}</strong>
+            <b>{fmt(views)} <small>viz.</small></b>
+          </div>
+          <i style={{ width: Math.max(4, Math.round((views / top) * 100)) + "%" }} />
+          <span>TikTok {fmt(r.platforms.tiktok)} · Instagram {fmt(r.platforms.instagram)} · YouTube {fmt(r.platforms.youtube)}</span>
+          <span>{r.continuations === 1 ? "o continuare a fanilor" : fmt(r.continuations) + " continuări ale fanilor"} · {fmt(r.engagement)}% engagement</span>
+        </div>
+      ))}
+      <small>Vizualizări estimate · engagement simulat</small>
+    </div>
+  );
+}
 
 function Brief({ back }: { back?: () => void }) {
   const { s, act, busy, readingBrief } = useShow();
@@ -290,6 +317,7 @@ function CampaignView({ c }: { c: Campaign }) {
         <Platforms rows={s.duel.rows} />
         <small>Continuări pe platforme · simulat</small>
         <Board />
+        <Bring />
         {s.duel.winner && <details className="scoreRule">
           <summary>Cum se calculează scorul?</summary>
           <p>{s.duel.formula}</p>

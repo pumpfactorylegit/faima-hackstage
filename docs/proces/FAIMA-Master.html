@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAIMA Master</title>
+<meta name="claude:search" content="Documentul complet al conceptului FAIMA pentru HACKSTAGE 2026: un ecosistem în trei straturi prin care brandurile, talentele și scenele unui grup de entertainment se întâlnesc în lansări comune, coordonate din România. Pagină lungă de citit, cu tabele, pași, cifre de exemplu, demo-ul de patru minute și întrebări grele. Seamănă cu un plan de afaceri sau un pitch deck scris.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F2F1F6; --paper:#FFFFFF; --ink:#17141F; --muted:#5E5A6B; --line:#DCD9E4;
+  --accent:#D7263D; --accent-soft:#FBE4E7; --gold:#A97B12; --gold-soft:#F5ECD6;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121019; --paper:#1B1824; --ink:#EEEBF4; --muted:#A49FB3; --line:#2E2A3A;
+    --accent:#FF4D61; --accent-soft:#3A1820; --gold:#E2B54A; --gold-soft:#33290F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121019; --paper:#1B1824; --ink:#EEEBF4; --muted:#A49FB3; --line:#2E2A3A;
+  --accent:#FF4D61; --accent-soft:#3A1820; --gold:#E2B54A; --gold-soft:#33290F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);padding-inline:16px;padding-block:0 64px;overflow-x:clip}
+.wrap{max-width:920px;margin:0 auto}
+.text{max-width:68ch}
+header{padding-block:52px 28px;border-bottom:1px solid var(--line)}
+.kicker{font-size:14px;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,12vw,116px);line-height:.92;margin:10px 0 0;letter-spacing:.01em}
+h1 span{color:var(--accent)}
+.lede{font-size:clamp(19px,2.6vw,23px);line-height:1.45;margin:18px 0 0;text-wrap:balance;max-width:40ch;font-weight:500}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:22px;font-size:14px}
+nav.toc a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--accent);border-color:var(--accent)}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 16px;letter-spacing:.01em;text-wrap:balance}
+h3{font-size:18px;margin:22px 0 8px;font-weight:700}
+section{padding-block:40px;border-bottom:1px solid var(--line)}
+p{margin:0 0 12px} ul,ol{margin:0 0 12px;padding-left:20px} li{margin-bottom:6px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.quote{font-family:var(--display);font-weight:400;font-size:clamp(23px,3.8vw,32px);line-height:1.15;color:var(--accent);margin:10px 0 16px;text-wrap:balance}
+.quote.gold{color:var(--gold)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+.fact b{display:block;font-family:var(--display);font-weight:400;font-size:32px;line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.fact span{font-size:14px;color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0}
+.flow div{flex:1 1 150px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.flow div b{display:block;font-family:var(--display);font-weight:400;font-size:22px;color:var(--accent);line-height:1.1}
+.flow div span{font-size:14px;color:var(--muted)}
+.flow i{align-self:center;font-style:normal;color:var(--muted);font-size:20px}
+.steps{display:grid;gap:10px;margin:14px 0;counter-reset:s;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:0}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--display);font-size:25px;line-height:1;color:var(--accent)}
+.formula{background:var(--ink);color:var(--bg);border-radius:10px;padding:16px 20px;font-size:15px;line-height:1.7;margin:14px 0;overflow-x:auto}
+.formula em{font-style:normal;color:var(--accent);font-weight:700}
+.scroll{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.lbl{font-size:12px;font-weight:600;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.obs{background:#E3F3E6;color:#1E6B34}.est{background:var(--gold-soft);color:var(--gold)}.sim{background:var(--accent-soft);color:var(--accent)}
+:root[data-theme="dark"] .obs{background:#16301D;color:#7FD497}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .obs{background:#16301D;color:#7FD497}}
+.gala{background:var(--paper);border:1px solid var(--gold);border-radius:12px;padding:22px}
+.gala h2{color:var(--gold)}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0}
+.award{border-top:2px solid var(--gold);padding-top:8px}
+.award b{display:block}.award span{font-size:14px;color:var(--muted)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.g{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.g b{font-family:var(--display);font-weight:400;font-size:30px;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.g span{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){header{padding-block:34px 22px}section{padding-block:30px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:12px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">HACKSTAGE 2026 · Echipa MrPLENTY · Master v5, varianta finală</div>
+  <h1>FAIMA<span>.</span></h1>
+  <p class="lede">Ecosistemul prin care brandurile, talentele și comunitățile din țări diferite creează împreună, coordonate din România. Brandul finanțează, un talent începe, un partener din altă țară continuă, iar fanii din ambele lumi construiesc finalul.</p>
+  <nav class="toc" aria-label="Secțiuni">
+    <a href="#pe-scurt">Pe scurt</a><a href="#ecosistem">Ecosistemul</a><a href="#releu">Releul</a><a href="#masuram">Ce măsurăm</a><a href="#creier">Radar, Bursă, AI</a><a href="#club">Clubul</a><a href="#scene">Scenele</a><a href="#jurati">Jurații</a><a href="#bani">Banii</a><a href="#pilot">Pilotul</a><a href="#demo">Demo</a><a href="#intrebari">Întrebări</a><a href="#corecturi">Corecturi</a><a href="#nota">Nota</a>
+  </nav>
+</header>
+
+<section id="pe-scurt">
+  <h2>Pe scurt</h2>
+  <p class="quote">„Un brief. Mai multe lumi. Un final construit împreună.”</p>
+  <ul class="text">
+    <li><strong>Ușa (Clubul):</strong> brandurile și talentele intră ca să ajungă unele la altele. Grupul e la mijloc.</li>
+    <li><strong>Motorul (Releul):</strong> un talent român începe o provocare, un partener din altă țară o continuă și o întoarce, iar fanii pot continua materialul celeilalte comunități. Finalul comun se deblochează doar când ambele direcții își ating pragul.</li>
+    <li><strong>Creierul (Radarul, Bursa, AI-ul):</strong> Radarul explică ce s-a întâmplat. Bursa transformă recomandarea într-o ofertă concretă pentru lansarea următoare. AI-ul reface propunerea când se schimbă o condiție.</li>
+    <li><strong>Scenele:</strong> sezonul, Gala și oportunitățile grupului (scene, emisiuni, filme), ca propuneri pe care le decid responsabilii lor.</li>
+    <li><strong>România</strong> e nodul unei rețele în ambele sensuri: talentele românești intră în alte țări, talentele străine intră în România.</li>
+  </ul>
+  <p class="quote gold">„Beach, Please! aduce lumea în România 5 zile pe an. NIBIRU, 74 de zile. FAIMA, în fiecare zi.”</p>
+</section>
+
+<section id="ecosistem">
+  <span class="tag gold">Ecosistemul</span>
+  <h2 style="margin-top:10px">O singură lansare alimentează tot sistemul</h2>
+  <div class="flow" aria-label="Cum circulă valoarea">
+    <div><b>Ușa</b><span>Clubul: branduri și talente</span></div><i aria-hidden="true">→</i>
+    <div><b>Motorul</b><span>Releul între comunități</span></div><i aria-hidden="true">→</i>
+    <div><b>Creierul</b><span>Radar, Bursă, AI</span></div><i aria-hidden="true">→</i>
+    <div><b>Scenele</b><span>Sezon, Gală, oportunități</span></div><i aria-hidden="true">↺</i>
+  </div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Stratul</th><th>Ce face</th><th>Ce lasă în urmă</th></tr></thead>
+    <tr><td><strong>Ușa</strong><br>Clubul</td><td>Profiluri verificate: rol, reprezentant, țări, formate, disponibilitate, materiale autorizate. Brief-uri finanțate.</td><td>Ambele părți ale pieței, în același loc</td></tr>
+    <tr><td><strong>Motorul</strong><br>Releul</td><td>Lansarea în care talentele concurează prin interpretări și cooperează pentru un final comun, între două comunități</td><td>Conținut, legături între comunități, engagement</td></tr>
+    <tr><td><strong>Creierul</strong><br>Radar, Bursă, AI</td><td>Explică rezultatele cu surse și transformă recomandarea într-o ofertă cu stare</td><td>Următoarea lansare, propusă și urmărită</td></tr>
+    <tr><td><strong>Scenele</strong></td><td>Sezonul, revanșele, Gala și oportunitățile grupului, prin acordul responsabililor lor</td><td>Motive să rămâi în ecosistem</td></tr>
+  </table></div>
+  <h3>Trei roți, fiecare cu dovada ei</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Roata</th><th>Ce trebuie să se întâmple</th><th>Cum o dovedim</th></tr></thead>
+    <tr><td><strong>Banii</strong></td><td>O lansare justifică următoarea investiție</td><td>O ofertă acceptată și un buget aprobat</td></tr>
+    <tr><td><strong>Talentele</strong></td><td>Colaborarea aduce oportunități ambelor părți</td><td>Participanții acceptă o nouă colaborare</td></tr>
+    <tr><td><strong>Datele</strong></td><td>Istoricul ajută o decizie mai bună sau mai rapidă</td><td>Recomandarea e verificată la lansarea următoare</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <span class="tag gold">De ce România. De ce noi.</span>
+  <h2 style="margin-top:10px">Piesele există deja. Le lipsea motorul comun.</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Ce există în ecosistemul organizatorilor</th><th>Ce poate aduce în FAIMA</th></tr></thead>
+    <tr><td><strong>Global Records</strong>: 40 de miliarde de streamuri, artiști ascultați în multe țări</td><td>Talentele care încep releul</td></tr>
+    <tr><td><strong>Selly Media Network</strong></td><td>Creatori, streameri, youtuberi</td></tr>
+    <tr><td><strong>WBT</strong> (We Believe in Talents)</td><td>Brandurile și vânzarea lansărilor</td></tr>
+    <tr><td><strong>Vidra Productions</strong></td><td>Producția și finalul comun</td></tr>
+    <tr><td><strong>Beach, Please!</strong>, <strong>NIBIRU</strong>, <strong>Buzz House</strong>, „Fugiți de acasă”</td><td>Oportunități de sezon, dacă responsabilii lor acceptă</td></tr>
+  </table></div>
+  <p class="note">Nu presupunem că aceste companii sau talentele lor folosesc deja FAIMA. Totul de mai sus e o propunere.</p>
+</section>
+
+<section>
+  <h2>Problema</h2>
+  <div class="facts">
+    <div class="fact"><b>32,6 mld $</b><span>cât plătesc brandurile creatorilor în lume, în 2026</span></div>
+    <div class="fact"><b>121 M €</b><span>piața din România, cu o creștere de doar 8%</span></div>
+    <div class="fact"><b>0</b><span>formate în care două comunități din țări diferite construiesc ceva împreună, ca parte dintr-o campanie plătită</span></div>
+  </div>
+  <p class="text" style="margin-top:14px">Un talent român poate avea conținut bun pentru o altă țară, dar n-are partenerul local care să-l introducă. Un creator străin are comunitatea, dar nu proiectul. Un brand vrea ambele publicuri, cu o campanie coerentă. Azi, fiecare postează separat, iar comunitățile nu se întâlnesc niciodată. <span class="note">(„0” e o ipoteză: n-am găsit un astfel de format, dar n-am verificat exhaustiv.)</span></p>
+</section>
+
+<section id="releu">
+  <span class="tag">Motorul</span>
+  <h2 style="margin-top:10px">Releul FAIMA: trei acte</h2>
+  <p class="text"><strong>Nova: Dă mai departe energia. România ↔ Italia.</strong> Nova, creatorul italian și fanii sunt fictivi. Participă exact patru talente: un artist Global, un streamer român, un youtuber român și un creator din Italia. O singură platformă și un singur format de clip.</p>
+  <ol class="steps">
+    <li><div><strong>Actul 1, începutul.</strong> Artistul deschide un moment de 15 secunde pe un material autorizat și lasă finalul deschis: un gest, o situație, o tranziție pe care altcineva o poate continua. Streamerul și youtuberul dau două interpretări în stilul lor. Creatorul din Italia preia începutul, îi dă o continuare locală și întoarce o provocare nouă spre România.</div></li>
+    <li><div><strong>Actul 2, schimbul.</strong> Fanii continuă varianta echipei lor sau trec în lumea celuilalt și continuă materialul partenerului din cealaltă țară. Fiecare talent promovează explicit contribuția partenerului. Fanul trimite linkul și arată ce material a continuat.</div></li>
+    <li><div><strong>Actul 3, finalul comun.</strong> Contribuțiile acceptate umplu două bare: <strong>RO → IT</strong> și <strong>IT → RO</strong>. Când ambele își ating pragul, talentele publică reacția comună și montajul final cu cele mai bune contribuții ale fanilor.</div></li>
+  </ol>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Mecanica</th><th>Ce face</th></tr></thead>
+    <tr><td><strong>Competiția</strong></td><td>Interpretările se întrec pentru premiul creativ, decis de juriul campaniei pe trei criterii publice: relevanța pentru brief, originalitatea, execuția</td></tr>
+    <tr><td><strong>Cooperarea</strong></td><td>Două bare cu pragul lor: o comunitate mare nu poate debloca singură finalul. Ambele lumi trebuie să treacă una spre alta.</td></tr>
+    <tr><td><strong>Fereastra de lansare</strong></td><td>Postările sunt coordonate cu partenerul local, la orele convenite în fiecare țară. Harta arată cum trece lansarea dintr-o țară în alta. Nu promitem cum distribuie algoritmii.</td></tr>
+    <tr><td><strong>Revanșa</strong></td><td>Echipa care pierde premiul creativ poate propune revanșa la lansarea următoare a brandului</td></tr>
+    <tr><td><strong>Regula de oprire</strong></td><td>Campania are termen fix. Dacă o bară nu atinge pragul, rezultatele sunt publicate cinstit și se livrează finalul de bază promis. Pragurile nu se schimbă pe ascuns.</td></tr>
+  </table></div>
+  <p class="quote">„Competiția dă energie. Finalul comun dă un motiv să treci în lumea celuilalt.”</p>
+  <h3>De ce participă fiecare</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Cine</th><th>De ce</th></tr></thead>
+    <tr><td><strong>Fanul</strong></td><td>Răspunde talentului lui, poate fi ales în montajul final, deblochează reacția comună. Nu plătește nimic și nu are nevoie de cont FAIMA.</td></tr>
+    <tr><td><strong>Talentul român</strong></td><td>Onorariu, premiul creativ, o comunitate nouă dintr-o altă țară</td></tr>
+    <tr><td><strong>Partenerul străin</strong></td><td>Onorariu, distribuție reciprocă și drumul spre proiecte în România</td></tr>
+    <tr><td><strong>Brandul</strong></td><td>Un format participativ în două țări, cu livrabile clare și oferta pentru următoarea lansare</td></tr>
+  </table></div>
+</section>
+
+<section id="masuram">
+  <h2>Ce măsurăm și ce nu pretindem</h2>
+  <div class="text">
+    <p><strong>Contribuția încrucișată</strong> e o contribuție înscrisă care continuă explicit materialul partenerului din cealaltă comunitate, respectă tema și e acceptată de evaluator. Comunitatea se definește prin talentul gazdă și materialul sursă, nu prin etnia, cetățenia sau țara fanului.</p>
+    <ul>
+      <li>Cel mult o contribuție acceptată pe cont, pe campanie, într-o singură direcție. Dublurile se scad, contestațiile au un om care răspunde.</li>
+      <li>Premiul creativ, mobilizarea comunității și rezultatul pentru brand se raportează separat. Nu le adunăm într-un singur scor.</li>
+      <li>Fiecare cifră are sursă, definiție, moment, interval și etichetă: <span class="lbl obs">observat</span> <span class="lbl est">estimat</span> <span class="lbl sim">simulat</span>.</li>
+    </ul>
+  </div>
+  <h3>Radarul pe date reale, azi <span class="lbl obs">observat</span></h3>
+  <p class="note">Ritmul observat: vizualizările câștigate între prima citire de azi (11:11) și cea de la 13:13, împărțite la ore. 13 citiri, 22 de canale Global. <strong>Selecție:</strong> primele cinci clipuri după ritm, nu tot rosterul.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Artistul</th><th>Clipul</th><th>Publicat</th><th>Ritm observat</th></tr></thead>
+    <tr><td><strong>Alex Velea</strong></td><td>Norii (Official Video)</td><td>9 dec</td><td class="num">≈1.770 / oră</td></tr>
+    <tr><td><strong>Zodier</strong></td><td>Short de concert, Buzău</td><td>11 dec</td><td class="num">≈1.570 / oră</td></tr>
+    <tr><td><strong>Minelli</strong></td><td>Ceruri Aurii, cu Florian Rus</td><td>11 dec</td><td class="num">≈780 / oră</td></tr>
+    <tr><td><strong>Irina Rimes</strong></td><td>Short</td><td>11 dec</td><td class="num">≈660 / oră</td></tr>
+    <tr><td><strong>AMI</strong></td><td>Doar un om pe acest Pământ</td><td>4 dec</td><td class="num">≈570 / oră</td></tr>
+  </table></div>
+  <p class="note">Ce se vede: un clip de concert al lui Zodier, cu o medie de aproximativ 1.000 de vizualizări pe clip, crește acum aproape la fel de repede ca videoclipul nou al lui Alex Velea. Exact genul de semnal pe care Radarul îl aduce în fața unui brand. Limita: ritmul de două ore nu arată țara publicului și nu se compară cu primele ore ale clipurilor publicate înainte de 11:11.</p>
+</section>
+
+<section id="creier">
+  <span class="tag gold">Creierul</span>
+  <h2 style="margin-top:10px">Radarul explică. Bursa vinde următoarea lansare. AI-ul decide alături de om.</h2>
+  <h3>Radarul: memoria relațiilor și a formatelor</h3>
+  <p class="text">Înregistrează brief-ul, rolul fiecărui talent, materialul continuat, adaptările, costurile și rezultatele. Ține minte și livrarea: cine a fost disponibil, cine a respectat termenele. Recomandarea arată și dovezile, și datele lipsă. De exemplu: „Continuările pornite de la varianta italiană au adus cele mai multe contribuții încrucișate raportate la cost. Propunem aceeași structură cu o temă nouă.” E o ipoteză de testat, nu o promisiune.</p>
+  <h3>Bursa: unde rezultatul devine proiectul următor</h3>
+  <div class="flow" aria-label="Stările unei oferte în Bursă">
+    <div><b>Cerere finanțată</b><span>Brief cu responsabil și buget</span></div><i aria-hidden="true">→</i>
+    <div><b>Propunere</b><span>Echipă, idee, cost, în confirmare</span></div><i aria-hidden="true">→</i>
+    <div><b>Lansare confirmată</b><span>Condiții acceptate de toți</span></div>
+  </div>
+  <p class="text">Bursa atenției promisă la înscriere devine o piață a colaborărilor. Onorariile sunt oferte aprobate de reprezentanții talentelor, nu prețuri automate pe oameni. Indicatorii susțin discuția, nu decid contractul.</p>
+  <h3>AI-ul: o decizie care se schimbă când se schimbă lumea</h3>
+  <ul class="text">
+    <li><strong>Face:</strong> propune echipa în limitele brief-ului, adaptează mecanica pentru fiecare talent și fiecare limbă, explică potrivirile, semnalează contribuțiile de verificat, scrie raportul.</li>
+    <li><strong>Testul de pe scenă:</strong> operatorul schimbă o condiție reală (un talent nu mai e disponibil, formatul se schimbă). FAIMA reface propunerea și arată ce a păstrat, ce a schimbat și de ce. Dacă nu există o alternativă bună, o spune.</li>
+    <li><strong>Nu face:</strong> nu creează voci, chipuri sau conținut în numele oamenilor reali și nu aprobă contracte.</li>
+  </ul>
+</section>
+
+<section id="club">
+  <span class="tag gold">Ușa</span>
+  <h2 style="margin-top:10px">Clubul: brandurile și talentele semnează ca să ajungă unele la altele</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Cine</th><th>De ce intră</th></tr></thead>
+    <tr><td><strong>Talentele</strong> (artiști, influenceri, streameri, youtuberi, creatori străini)</td><td>Brief-uri finanțate, colaborări în alte țări, un istoric care le arată valoarea, oportunitățile sezonului</td></tr>
+    <tr><td><strong>Brandurile</strong></td><td>Talente din mai multe lumi și mai multe țări printr-o singură ușă, cu un proces de la brief la raport și oferta următoare</td></tr>
+    <tr><td><strong>Managerul de campanie</strong> (agenție, label, echipă de marketing)</td><td>Primul utilizator: un proces repetabil și dovezi ca să-și argumenteze deciziile</td></tr>
+  </table></div>
+  <p class="quote">„Talentele intră ca să ajungă la branduri. Brandurile intră ca să ajungă la talente. Grupul e la mijloc.”</p>
+  <ul class="text">
+    <li><strong>Prima ofertă: per lansare.</strong> Abonamentul la Club vine când un brand revine și are nevoie de lansări repetate.</li>
+    <li><strong>Exclusivitatea</strong> e opțională, pe categorie, teritoriu, perioadă și doar pe ce pot decide participanții.</li>
+    <li><strong>Nimeni nu își schimbă</strong> casa de discuri, managerul sau agenția ca să intre.</li>
+  </ul>
+</section>
+
+<section id="scene">
+  <span class="tag gold">Scenele</span>
+  <h2 style="margin-top:10px">Sezonul, Gala și podul spre lume</h2>
+  <div class="text">
+    <p><strong>Sezonul</strong> leagă lansările și revanșele. Fiecare talent are un istoric vizibil: colaborări, premii, contribuțiile comunității lui. Un clasament agregat apare doar după ce regulile sunt validate.</p>
+    <p><strong>Oportunitățile grupului</strong> (un slot la Beach, Please!, castingul Buzz House, o apariție în „Fugiți de acasă”, un rol Vidra, un feat Global) pot intra în sezon doar dacă responsabilii lor acceptă și aleg ei.</p>
+    <p><strong>România ↔ lume.</strong> Talentul român colaborează cu un partener dintr-o altă țară. Talentul străin intră în România printr-un partener român. Echipele românești pot produce conceptul, tehnologia, adaptările, coordonarea și evenimentele. Partenerii străini câștigă și ei, așa că revin. Întâi parteneriate de campanie, apoi francize, doar unde cererea o justifică.</p>
+  </div>
+  <div class="gala" style="margin-top:16px">
+    <span class="tag gold">Slide-ul de final</span>
+    <h2 style="margin-top:10px">Gala FAIMA, în fiecare decembrie, în România</h2>
+    <div class="awards">
+      <div class="award"><b>Colaborarea anului</b><span>Releul care a dus cel mai departe</span></div>
+      <div class="award"><b>Podul anului</b><span>Cea mai bună legătură între două țări</span></div>
+      <div class="award"><b>Ideea anului</b><span>Premiul creativ al sezonului</span></div>
+      <div class="award"><b>Comunitatea anului</b><span>Fanii care au construit cele mai multe finaluri</span></div>
+    </div>
+    <p class="quote gold">„Toate drumurile duc în România.”</p>
+  </div>
+</section>
+
+<section id="jurati">
+  <h2>Ce poate evalua fiecare jurat</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Jurat</th><th>Ce vede în FAIMA</th><th>Fraza pentru el</th></tr></thead>
+    <tr><td><strong>Global Records</strong><br>Ștefan Lucian, Alex Coțofană, Alexandra Crăciunescu</td><td>O colaborare internațională concretă pentru artiștii lor, partea din fiecare lansare, Radarul ca semnal pentru A&amp;R</td><td>„Fiecare artist al vostru primește un pod spre o țară nouă.”</td></tr>
+    <tr><td><strong>Selly</strong>, Mihai Ionică</td><td>Un format pe care publicul ar vrea să-l urmărească, creatorii din rețea în colaborări plătite</td><td>„Beach, Please! e scena. FAIMA e drumul zilnic până la ea.”</td></tr>
+    <tr><td><strong>Claudiu Ilioiu</strong> (WBT)</td><td>Un produs de vândut, cu buget, responsabil și oferta următoare deja propusă</td><td>„Raportul îți vinde lansarea următoare.”</td></tr>
+    <tr><td><strong>Bible Chat</strong></td><td>Mecanismul lor (onorariu, bonus, provocări) dus între comunități și țări, cu memoria lansărilor</td><td>„Ce ați făcut pentru o aplicație, noi facem între țări.”</td></tr>
+    <tr><td><strong>Dan Oros</strong> (Google și YouTube)</td><td>Un produs construit în România, pentru regiune, pe date YouTube reale</td><td>„Construit local, gândit global.”</td></tr>
+    <tr><td><strong>Andrei Pitiș</strong> (Genezio)</td><td>Un AI care schimbă o decizie, nu un text frumos, și cifre cu sursă</td><td>„Schimbați o condiție și uitați-vă cum se schimbă propunerea.”</td></tr>
+    <tr><td><strong>Alexandra Hash</strong> (Vidra)</td><td>Finalul comun ca producție, castinguri testate pe public</td><td>„Fiecare final comun are nevoie de un studio.”</td></tr>
+    <tr><td><strong>The Motans</strong>, Alex Cotoi</td><td>Libertate creativă, colaborări cu artiști din alte țări</td><td>„Câștigă ideea, nu cine are mai mulți urmăritori.”</td></tr>
+  </table></div>
+  <p class="note">Nu atribuim juraților campanii, conturi sau angajamente pe care nu le-au acceptat.</p>
+</section>
+
+<section id="bani">
+  <h2>Banii</h2>
+  <h3>Lansarea Nova, 50.000 € <span class="lbl sim">exemplu</span></h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Unde merg banii</th><th>Suma</th></tr></thead>
+    <tr><td>Cele trei talente din România, împreună (prin contractele lor)</td><td class="num">18.000 €</td></tr>
+    <tr><td>Partenerul din Italia</td><td class="num">6.000 €</td></tr>
+    <tr><td>Premiul creativ</td><td class="num">5.000 €</td></tr>
+    <tr><td>Recompensele comunităților și finalul comun</td><td class="num">6.000 €</td></tr>
+    <tr><td>Producția și adaptarea</td><td class="num">5.000 €</td></tr>
+    <tr><td>Taxa FAIMA pentru serviciu</td><td class="num">10.000 €</td></tr>
+    <tr><td><strong>Total</strong></td><td class="num">50.000 €</td></tr>
+  </table></div>
+  <p class="text">Taxa FAIMA e venit brut, nu profit: din ea se plătesc coordonarea, verificarea, suportul și infrastructura. Raportăm separat bugetele administrate, venitul FAIMA și marja. Onorariile trec prin contractele talentelor, fără nicio cotă în plus din ce au deja. Nu promitem o relansare gratuită dacă rezultatul organic e slab.</p>
+  <h3>Cum crește</h3>
+  <p class="text">Venitul crește cu numărul de lansări repetate și cu abonamentele la Club, după ce brandurile revin. Ținta e simplă: fiecare lansare să justifice următoarea. Piața în care jucăm e mare (32,6 miliarde $ plătiți creatorilor în lume), dar nu facem calcule de evaluare înainte de primele lansări reale.</p>
+</section>
+
+<section>
+  <h2>Regulile ecosistemului</h2>
+  <ol class="steps">
+    <li><div><strong>Contractele existente rămân.</strong> Banii trec prin casa de discuri, manager sau agenție.</div></li>
+    <li><div><strong>Talentul alege</strong> ce acceptă și își controlează interpretarea.</div></li>
+    <li><div><strong>Onorariul e al talentului.</strong> FAIMA nu publică prețuri pe oameni.</div></li>
+    <li><div><strong>Datele sunt ale talentului,</strong> cu acordul lui, conform GDPR. Datele comerciale le văd doar cei autorizați.</div></li>
+    <li><div><strong>Fanii nu plătesc niciodată</strong> și nu sunt presați să cumpere, să trimită spam sau să recruteze.</div></li>
+    <li><div><strong>Fiecare cifră spune de unde vine,</strong> iar o selecție e numită selecție.</div></li>
+  </ol>
+  <p class="text"><strong>Ce e greu de copiat</strong> (de construit, nu presupus): relațiile cu partenerii din fiecare țară, memoria colaborărilor și procesele care funcționează lansare de lansare, plus faptul că talentele și brandurile sunt deja în același grup.</p>
+</section>
+
+<section id="pilot">
+  <span class="tag">Pilotul</span>
+  <h2 style="margin-top:10px">30 de zile, o ipoteză, o decizie</h2>
+  <p class="text"><strong>Ipoteza:</strong> o provocare care cere continuarea materialului partenerului produce contribuții între comunități și justifică o nouă campanie.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Săptămâna</th><th>Ce se întâmplă</th></tr></thead>
+    <tr><td class="num">1</td><td>Un brand WBT, un artist Global, doi creatori Selly Media, un partener dintr-o altă țară. Se fixează dinainte obiectivul, pragurile și regulile.</td></tr>
+    <tr><td class="num">2–3</td><td>Lansarea. Dacă se poate, două variante: postări independente și releul, ca să vedem dacă releul aduce mai mult.</td></tr>
+    <tr><td class="num">4</td><td>Raportul, cu rezultate, timp de coordonare și costuri directe, plus oferta pentru lansarea următoare în Bursă.</td></tr>
+  </table></div>
+  <p class="text"><strong>Continuăm dacă:</strong> livrabilele s-au făcut, rezultatele se pot explica, participanții acceptă o nouă colaborare și brandul aprobă un nou buget.</p>
+</section>
+
+<section id="demo">
+  <span class="tag">Pe scenă</span>
+  <h2 style="margin-top:10px">Demo-ul: o poveste, patru minute, trei momente reale</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Timp</th><th>Pe ecran</th><th>Ce e</th></tr></thead>
+    <tr><td class="num">0:00</td><td>Începutul românesc și continuarea italiană, unul lângă altul. „Un brief. Mai multe lumi. Un final construit împreună.”</td><td><span class="lbl sim">simulat</span></td></tr>
+    <tr><td class="num">0:25</td><td>Brief-ul Nova. AI-ul propune echipa. Operatorul scoate un talent: propunerea se reface, cu motivele.</td><td><span class="lbl obs">AI live</span></td></tr>
+    <tr><td class="num">1:05</td><td>Pitch-ul trimis de pe telefon apare pe ecran, iar managerul îl acceptă.</td><td><span class="lbl obs">live</span></td></tr>
+    <tr><td class="num">1:40</td><td>Harta lansării, apoi o contribuție încrucișată acceptată. Barele RO → IT și IT → RO se umplu, finalul comun se deblochează.</td><td><span class="lbl sim">simulat</span></td></tr>
+    <tr><td class="num">2:25</td><td>Rezultatele, cu surse și bugetul pe rânduri</td><td><span class="lbl sim">simulat</span></td></tr>
+    <tr><td class="num">2:50</td><td>Radarul pe rosterul real: ritmul observat azi, selecția numită selecție</td><td><span class="lbl obs">date reale</span></td></tr>
+    <tr><td class="num">3:15</td><td>Radarul propune continuarea, iar Bursa o arată ca propunere de confirmat</td><td><span class="lbl obs">AI live</span></td></tr>
+    <tr><td class="num">3:40</td><td>Ecosistemul, Gala, cererea de pilot: „Vrem să construim asta cu voi.”</td><td></td></tr>
+  </table></div>
+  <p class="note">Colegii joacă rolurile. Jurații pot apăsa ei, doar dacă vor. Campania încheiată e arătată ca scenariu demonstrativ, marcat. Brandul, creatorii externi și fanii sunt fictivi.</p>
+</section>
+
+<section id="intrebari">
+  <h2>Întrebările grele</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Întrebarea</th><th>Răspunsul</th></tr></thead>
+    <tr><td>„Nu e doar o platformă de influencer marketing?”</td><td>Acelea organizează campanii cu creatori. Diferența propusă de FAIMA e releul: două comunități care continuă una materialul celeilalte, cu un final comun, plus oferta următoare legată direct de rezultat. E o ipoteză pe care pilotul o testează.</td></tr>
+    <tr><td>„De ce ar face un fan efortul să continue materialul altei țări?”</td><td>Ca să deblocheze finalul comun și să intre în montaj. Varianta simplă (continui talentul tău) rămâne mereu deschisă.</td></tr>
+    <tr><td>„Puneți prețuri pe artiști?”</td><td>Nu. Onorariile sunt oferte aprobate de reprezentanți. Bursa arată cereri, propuneri și lansări confirmate.</td></tr>
+    <tr><td>„Ce cumpără primul client?”</td><td>O lansare cu patru participanți confirmați, o idee comună, adaptări locale, livrabile, recompensă și raport, plus oferta pentru a doua.</td></tr>
+    <tr><td>„Ce face AI-ul concret?”</td><td>Schimbați o condiție și vedeți cum se schimbă propunerea, cu motivele. Dacă nu există o variantă bună, o spune.</td></tr>
+    <tr><td>„Cifrele sunt reale?”</td><td>Cele marcate „observat” sunt din datele publice YouTube de azi, cu interval și limită. Restul e marcat „simulat”.</td></tr>
+    <tr><td>„Bible Chat face deja provocări.”</td><td>Da, și asta arată că mecanismul funcționează. FAIMA îl duce între comunități și țări.</td></tr>
+  </table></div>
+</section>
+
+<section id="corecturi">
+  <h2>Ce am corectat față de v3</h2>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Greșeala din v3</th><th>Corectura din v5</th></tr></thead>
+    <tr><td>Bugetul avea patru talente românești plus partenerul italian, deși echipa avea trei talente românești</td><td>Trei talente românești (18.000 €) și un partener italian (6.000 €), coerent cu echipa</td></tr>
+    <tr><td>Scria că aplicația compară clipurile vechi „pe aceeași durată”, deși scriptul a pornit abia la 11:11</td><td>Arătăm ritmul observat între citiri, cu limita lui scrisă</td></tr>
+    <tr><td>„Arătăm doar cine urcă”, fără să numim selecția</td><td>Selecția e numită selecție, cu criteriul ei</td></tr>
+    <tr><td>Scorul 60% Formă + 40% Val avea un numitor necunoscut (cât strânge de obicei un talent)</td><td>Premiu creativ cu criterii publice, mobilizarea și rezultatul brandului raportate separat</td></tr>
+    <tr><td>„Toate talentele la aceeași tabelă” nu dovedea un schimb între comunități</td><td>Releul: fiecare comunitate continuă materialul celeilalte</td></tr>
+    <tr><td>Recompensa comună pe total putea fi deblocată de o singură comunitate mare</td><td>Două bare, fiecare cu pragul ei</td></tr>
+    <tr><td>Recomandarea rămânea un text în raport</td><td>Bursa o transformă în ofertă cu stare: cerere, propunere, lansare confirmată</td></tr>
+    <tr><td>Calculul „venit × 10 = un miliard”</td><td>Scos. Raportăm bugete, venit și marjă separat.</td></tr>
+    <tr><td>„Acelea doar găsesc influenceri”, despre platformele existente</td><td>Diferența e formulată ca ipoteză de testat, nu ca adevăr</td></tr>
+  </table></div>
+  <p class="note">Ce am păstrat din v3 față de v4: ecosistemul în patru straturi, Clubul cu ambele părți, scenele grupului ca propuneri, fereastra de lansare pe hartă, Radarul pe date reale ca moment de scenă, frazele pentru fiecare jurat și Gala.</p>
+</section>
+
+<section>
+  <h2>Ce construim în 24 de ore</h2>
+  <ol class="steps">
+    <li><div><strong>Datele reale:</strong> ritmul observat din scriptul YouTube (rulează din 11:11).</div></li>
+    <li><div><strong>Brief-ul și echipa cu AI,</strong> inclusiv refacerea propunerii când se schimbă o condiție.</div></li>
+    <li><div><strong>Telefonul talentului:</strong> pitch-ul și acceptarea.</div></li>
+    <li><div><strong>Releul:</strong> începutul, continuarea, contribuția încrucișată, cele două bare, finalul comun.</div></li>
+    <li><div><strong>Rezultatul, Radarul și Bursa,</strong> cu cifre etichetate.</div></li>
+    <li><div><strong>Repetițiile:</strong> 10 parcurgeri fără nicio eroare.</div></li>
+  </ol>
+  <p class="note">Nu construim încă: plăți, publicare automată, conturi pentru fani, un clasament general, francize.</p>
+</section>
+
+<section id="nota">
+  <h2>Nota cinstită</h2>
+  <div class="grade">
+    <div class="g"><b>3,8</b><span>Impact (30%)</span></div>
+    <div class="g"><b>3,8</b><span>Funcționalitate (25%), dacă demo-ul merge perfect</span></div>
+    <div class="g"><b>3,7</b><span>Originalitate (20%)</span></div>
+    <div class="g"><b>3,8</b><span>Aplicabilitate (15%)</span></div>
+    <div class="g"><b>3,8</b><span>Prezentare (10%)</span></div>
+  </div>
+  <div class="text">
+    <p><strong>Media: aproximativ 3,8 pe concept.</strong> Releul urcă Originalitatea, iar corecturile fac conceptul greu de atacat la întrebări. Funcționalitatea nu se poate nota până nu există prototipul. Nu ne dăm singuri 4/4.</p>
+    <p class="note">De validat în pilot: dacă fanii aleg releul în locul unei provocări simple, dacă pragurile pe două direcții nu reduc prea mult participarea, dacă un brand plătește pentru format, dacă serviciul poate fi operat profitabil.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Surse</h2>
+  <ul class="note">
+    <li><a href="https://hackstage.ai/rules">Regulamentul HACKSTAGE</a></li>
+    <li><a href="https://www.theinfluencerpost.com/p/state-of-influencer-marketing">State of Influencer Marketing 2026: 32,6 mld $</a></li>
+    <li><a href="https://www.iqads.ro/articol/76892/studiu-influencer-marketing-romania-2026">iqads: piața din România, 121 M €</a></li>
+    <li><a href="https://www.musicbusinessworldwide.com/with-40bn-streams-75m-revenues-last-year-and-double-digit-growth-forecast-for-2026-romanias-global-records-is-redefining-indie-success-in-central-and-eastern-europe-inna-minelli/">MBW: Global Records, 40 de miliarde de streamuri</a></li>
+    <li><a href="https://creators.thebiblechat.com/">Programul de creatori Bible Chat</a></li>
+    <li><a href="https://www.paginademedia.ro/stiri-media/buzz-house-tiktok-global-20776462">Pagina de Media: Buzz House</a></li>
+    <li><a href="https://stirileprotv.ro/stiri/actualitate/selly-despre-noul-show-fugiti-de-acasa-disponibil-pe-voyo-si-planurile-pentru-nibiru-vrem-150-000-de-turisti-straini.html">Știrile ProTV: Selly, „Fugiți de acasă”, NIBIRU</a></li>
+    <li><a href="https://www.forbes.ro/dan-oros-head-of-marketing-google-youtube-romania-sa-creezi-tehnologie-la-nivel-local-si-sa-o-vinzi-la-nivel-global-este-cea-mai-mare-oportunitate-pentru-romania-298944">Forbes: Dan Oros</a></li>
+  </ul>
+</section>
+
+</div>
+</body>
+</html>

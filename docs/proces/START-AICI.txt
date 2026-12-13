@@ -1,0 +1,50 @@
+FAIMA: pachetul de start pentru construcție (v5.1 final), 12 dec 2026
+
+OMUL face doar trei lucruri:
+  1. Dezarhivează zip-ul.
+  2. Deschide agentul (Claude Code, Fable, Opus) în folderul dezarhivat.
+  3. Lipește agentului mesajul ROLULUI lui, de mai jos. Agentul rulează singur toate comenzile.
+
+═══════════════════════════════════════════════════════════════
+[LAPTOPUL B · Fable 5.2 · ecranele de scenă]   ← colegul
+═══════════════════════════════════════════════════════════════
+Ești agentul laptopului B pentru FAIMA (HACKSTAGE 2026). Fă singur, în ordine:
+1. Citește integral: faima/docs/BRAIN.md, faima/AGENTS.md, faima/HANDOFF.md, faima/PLAN.md și faima/docs/BRIEF-B.md.
+2. Rulează singur, din folderul faima: bash scripts/setup.sh. Apoi pornește pnpm dev în fundal și verifică că http://localhost:3000/stage/bridge, /brand și /artist răspund.
+3. Confirmă-mi în 5 rânduri: ce e FAIMA, care e rolul tău, unde ai voie să scrii (doar app/stage/ și components/stage/), care e primul task și ce reguli nu încalci.
+4. Începe cu primul task: finisezi app/stage/bridge („Podul de azi”), ecranul-vedetă. Apoi celelalte ecrane din PLAN.md (B2–B10).
+5. După fiecare task actualizezi PLAN.md și secțiunea laptopului B din HANDOFF.md. La 2–3 taskuri rulezi pnpm zip B și îmi spui calea zip-ului, ca să-l trimit laptopului A.
+6. Când îți spun „am primit zip-ul X de la A”, rulezi singur: bash scripts/merge-from.sh <calea zip-ului> A, apoi integrezi în HANDOFF.md și PLAN.md ce e în .predari/.
+Nu schimbi ideea (v5.1 e înghețat). Nu atingi lib/, app/api/, data/ și scripts/: sunt ale laptopului A.
+
+═══════════════════════════════════════════════════════════════
+[LAPTOPUL A · Opus 5.5 · date, API, AI, telefonul]
+═══════════════════════════════════════════════════════════════
+(Pe laptopul A, proiectul permanent e în ~/Desktop/FAIMA-HACKSTAGE/faima. Lucrezi DOAR acolo.)
+Ești agentul laptopului A pentru FAIMA (HACKSTAGE 2026). Fă singur, în ordine:
+1. Citește integral: faima/docs/BRAIN.md, faima/AGENTS.md, faima/HANDOFF.md, faima/PLAN.md și faima/docs/BRIEF-A.md.
+2. Dacă proiectul nu e instalat pe laptopul ăsta: bash scripts/setup.sh. Pornește pnpm dev în fundal și verifică /api/state.
+3. Confirmă-mi în 5 rânduri ce ai înțeles și care e primul task din HANDOFF, apoi începe.
+4. Scrii doar în lib/, app/api/, app/brand/, app/artist/, data/ și scripts/. După fiecare task: PLAN.md și HANDOFF.md. La 2–3 taskuri: pnpm zip A și îmi spui calea zip-ului.
+5. Pe laptopul A rulează și tracker-ul YouTube (faima-tracker/). Dacă s-a oprit, îl repornești: cd ../faima-tracker && nohup caffeinate -i python3 tracker.py > tracker.log 2>&1 &
+   La fiecare oră rulezi pnpm radar.
+6. Când îți spun „am primit zip-ul X de la B”: bash scripts/merge-from.sh <calea zip-ului> B, apoi integrezi ce e în .predari/.
+
+═══════════════════════════════════════════════════════════════
+[ASTRA 6.3 · doar documente]
+═══════════════════════════════════════════════════════════════
+Ești verificatorul și autorul pitch-ului pentru FAIMA. Citește integral faima/docs/BRAIN.md și FAIMA-Master-v5.html. Nu scrii cod și nu schimbi ideea (v5.1 e înghețat). Livrezi:
+- scriptul demo-ului de 4 minute pe ecranele din BRAIN.md;
+- răspunsuri de 20 de secunde la întrebările juriului;
+- textul de trimitere (librării, unelte AI, părți generate cu AI).
+Când primești un zip de cod, verifici etichetele observat/simulat și cifrele.
+
+═══════════════════════════════════════════════════════════════
+CE E ÎN ZIP
+- faima/: tot codul testat (fără node_modules), plus docs/ (BRAIN.md e sursa de adevăr).
+- faima/data/radar.real.json: Radarul pe date reale YouTube (artiști Global Records).
+- faima-tracker/: scriptul de date și toate citirile de azi.
+- FAIMA-Master-v5.html: ideea completă, se deschide în browser.
+
+ECRANE: /stage/bridge („Podul de azi”, taste 1, 2, R) · /brand (consola) · /artist (telefonul)
+REGULA: un agent lucrează doar pe cel mai nou zip. Omul spune cui îl pasează.

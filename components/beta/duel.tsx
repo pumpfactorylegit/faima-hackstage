@@ -1,6 +1,7 @@
 "use client";
 import { Reading, Solutions, Price, budgetSummary } from "./assistant";
 import { CampaignGrid } from "./campaigns";
+import { Guide } from "./guide";
 import { Spotlight } from "./spotlight";
 import { Ceremony, GalaClosing } from "./gala";
 import { lookup } from "./identity";
@@ -554,6 +555,7 @@ export default function Duel() {
           <Artist key={active.id + cue + s.phase} id={active.id} scene={cue} />
         </Device>
       </div>
+      {!grand && <Guide gallery={gallery} openGallery={() => show(true)} />}
       <footer className="pair credits">
         <span>Scenariu demonstrativ · fără acord comercial atribuit · Vizual AI</span>
         {winner && !ceremony.active ? (

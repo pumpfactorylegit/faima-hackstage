@@ -1,0 +1,159 @@
+<title>Cine este FAIMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F2F1F6; --paper:#FFFFFF; --ink:#17141F; --muted:#5E5A6B; --line:#DCD9E4;
+  --accent:#D7263D; --accent-soft:#FBE4E7; --gold:#A97B12; --gold-soft:#F5ECD6;
+  --display:"Anton","Impact","Arial Narrow",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121019; --paper:#1B1824; --ink:#EEEBF4; --muted:#A49FB3; --line:#2E2A3A;
+    --accent:#FF4D61; --accent-soft:#3A1820; --gold:#E2B54A; --gold-soft:#33290F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121019; --paper:#1B1824; --ink:#EEEBF4; --muted:#A49FB3; --line:#2E2A3A;
+  --accent:#FF4D61; --accent-soft:#3A1820; --gold:#E2B54A; --gold-soft:#33290F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:900px;margin:0 auto}
+.text{max-width:68ch}
+header{padding-block:56px 32px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(56px,12vw,120px);line-height:.9;margin:12px 0 0;letter-spacing:.01em}
+h1 span{color:var(--accent)}
+.lede{font-size:clamp(19px,2.6vw,23px);line-height:1.45;margin:20px 0 0;text-wrap:balance;max-width:34ch;font-weight:500}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 16px;letter-spacing:.01em;text-wrap:balance}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
+section{padding-block:44px;border-bottom:1px solid var(--line)}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:20px}
+li{margin-bottom:6px}
+strong{font-weight:700}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.pill.gold{background:var(--gold-soft);color:var(--gold)}
+.quote{font-family:var(--display);font-weight:400;font-size:clamp(24px,4vw,34px);line-height:1.15;color:var(--accent);margin:8px 0 18px;text-wrap:balance}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:20px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px}
+.fact b{display:block;font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin-bottom:6px;font-variant-numeric:tabular-nums}
+.fact span{font-size:14px;color:var(--muted)}
+.steps{display:grid;gap:10px;margin:16px 0;counter-reset:s;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0}
+.steps li::before{counter-increment:s;content:counter(s);font-family:var(--display);font-size:26px;line-height:1;color:var(--accent)}
+.formula{background:var(--ink);color:var(--bg);border-radius:10px;padding:18px 20px;font-family:var(--mono);font-size:14px;line-height:1.7;margin:16px 0;overflow-x:auto}
+.formula em{font-style:normal;color:var(--accent)}
+.tbl{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:560px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px}
+.cat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.cat .who{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cat h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1;margin:0;color:var(--accent)}
+.cat dl{margin:0;display:grid;gap:6px;font-size:14.5px}
+.cat dt{font-weight:700}
+.cat dd{margin:0 0 4px;color:var(--ink)}
+.gala{background:var(--paper);border:1px solid var(--gold);border-radius:12px;padding:24px;margin-top:8px}
+.gala h2{color:var(--gold)}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0}
+.award{border-top:2px solid var(--gold);padding-top:8px}
+.award b{display:block}
+.award span{font-size:14px;color:var(--muted)}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.g{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px}
+.g b{font-family:var(--display);font-weight:400;font-size:30px;display:block;line-height:1;font-variant-numeric:tabular-nums}
+.g span{font-size:13px;color:var(--muted)}
+.note{font-size:14px;color:var(--muted)}
+.sources a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:520px){header{padding-block:36px 24px} section{padding-block:32px}}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">HACKSTAGE 2026 · Echipa MrPLENTY</div>
+  <h1>Cine este FAIMA<span>.</span></h1>
+  <p class="lede">Sistemul de operare al industriei de entertainment din România. Locul unde brandurile, talentele și scenele grupului se întâlnesc, se bat și câștigă împreună.</p>
+</header>
+
+<section>
+  <h2>Cine este FAIMA</h2>
+  <div class="text">
+    <p>FAIMA e o aplicație internă, făcută pentru oamenii care fac industria: branduri, artiști, influenceri, streameri, youtuberi, managerii lor, casa de discuri, agenția, festivalul și studioul de film.</p>
+    <p>E <strong>singura ușă</strong> prin care un brand ajunge la toate talentele și la toate scenele grupului: Beach, Please!, NIBIRU, Buzz House, „Fugiți de acasă”, filmele Vidra, piesele Global și Gala FAIMA. Și e singura ușă prin care un talent ajunge la cele mai bune deal-uri din țară.</p>
+  </div>
+  <p class="quote">„Când un brand global vrea să lanseze ceva pe internet, apasă un singur buton: «Lansează pe FAIMA». Talentele din România fac restul, în toată lumea, fiecare țară la ora ei de vârf.”</p>
+</section>
+
+<section>
+  <h2>Ce face FAIMA</h2>
+  <div class="tbl"><table>
+    <tr><th>Stratul</th><th>Ce face</th></tr>
+    <tr><td><strong>1 · Ușa</strong><br>Clubul FAIMA</td><td>Brandurile semnează ca să ajungă la talente. Talentele semnează ca să ajungă la branduri și la scenele grupului. La nivelul cel mai înalt, un singur brand pe categorie pe sezon.</td></tr>
+    <tr><td><strong>2 · Motorul</strong><br>Provocările</td><td>Brandurile lansează produse. Grupul lansează castinguri: următorii concurenți Buzz House, invitații din „Fugiți de acasă”, roluri Vidra, scene, feat-uri. Talentele din toate nișele trimit idei în 24 de ore, se bat pe aceeași tabelă, postează fiecare la ora lui de vârf, iar fanii joacă în echipele lor.</td></tr>
+    <tr><td><strong>3 · Creierul</strong><br>Radarul și Bursa</td><td>Din fiecare provocare, FAIMA află pe cine place publicul, unde, cine aduce engagement și cine aduce bani. Fiecare talent are un <strong>Preț FAIMA</strong> (cât valorează azi) și un <strong>Coeficient FAIMA</strong> (unde are voie să intre).</td></tr>
+  </table></div>
+  <h3>O provocare, de la cap la coadă</h3>
+  <ol class="steps">
+    <li><div>Un brand din Club lansează o provocare în 30 de secunde: produsul, țările, bugetul.</div></li>
+    <li><div>Talentele (un cântăreț, un streamer, un youtuber, un influencer) trimit fiecare ideea lui.</div></li>
+    <li><div>Brandul alege pe date reale.</div></li>
+    <li><div>În fereastra de lansare, fiecare talent postează la ora lui de vârf, iar harta se aprinde țară cu țară.</div></li>
+    <li><div>72 de ore de bătălie. Câștigă cine își depășește cel mai mult propria medie. Fanii joacă în echipe și deblochează lucruri de la talentul lor.</div></li>
+    <li><div>Toți sunt plătiți, câștigătorul ia premiul: bani, un deal pe un an, o scenă sau o emisiune. Prețul și Coeficientul se mișcă.</div></li>
+  </ol>
+  <h3>Sezonul</h3>
+  <div class="text"><p>Lansări tot anul, Lansarea pe scenă vara la Beach, Please!, finala francizelor din alte țări la NIBIRU, castingul Buzz House toamna și <strong>Gala FAIMA în decembrie, în România</strong>. Apoi cercul o ia de la capăt.</p></div>
+</section>
+
+<section>
+  <h2>De ce e cel mai important tool pentru toată lumea</h2>
+  <div class="tbl"><table>
+    <tr><th>Cine</th><th>Ce avea până acum</th><th>Ce are cu FAIMA</th></tr>
+    <tr><td><strong>Brandurile</strong></td><td>Contracte separate cu fiecare companie, fără date, fără garanție, câte o postare care trece în două zile</td><td>Un singur contract pentru tot grupul, cel mai larg public din toate nișele, cifre reale, garanție, exclusivitate pe categorie</td></tr>
+    <tr><td><strong>Talentele</strong></td><td>Brief-uri venite unul câte unul, prețuri negociate pe impresii</td><td>Cele mai bune deal-uri din țară, castinguri pentru emisiuni, filme și scene, un preț care urcă cu fiecare victorie</td></tr>
+    <tr><td><strong>Global Records</strong></td><td>Brand deal-uri negociate campanie cu campanie</td><td>Partea din fiecare lansare, venit lunar din Club, talente care vin singure să semneze, A&amp;R pe date</td></tr>
+    <tr><td><strong>Selly Media, Beach, Please!, NIBIRU</strong></td><td>Scene și emisiuni vândute separat</td><td>Lansarea pe scenă ca produs premium, castingul pe date pentru „Fugiți de acasă”, turiști aduși de francize</td></tr>
+    <tr><td><strong>WBT</strong></td><td>Campanii vândute una câte una</td><td>Abonamente lunare pentru tot grupul, prețuri dovedite</td></tr>
+    <tr><td><strong>Vidra</strong></td><td>Casting pe intuiție, producții ocazionale</td><td>Casting testat pe public, comenzi constante de producție</td></tr>
+    <tr><td><strong>Fanii</strong></td><td>Reclame și donații în live-uri</td><td>Cea mai mare competiție din țară, echipe, deblocări. Nu plătesc niciodată.</td></tr>
+    <tr><td><strong>Platformele</strong></td><td>Engagement fragmentat</td><td>Engagement din toate lumile deodată</td></tr>
+    <tr><td><strong>România</strong></td><td>Cel mai mare festival hip-hop din lume, cinci zile pe an</td><td>Banii brandurilor globale intră în țară în fiecare zi. Gala din decembrie aduce lumea aici.</td></tr>
+  </table></div>
+</section>
+
+<section>
+  <h2>De ce nu o poate copia nimeni</h2>
+  <ul class="text">
+    <li><strong>Scenele grupului</strong> ca premii: Beach, Please!, Buzz House, „Fugiți de acasă”, filmele Vidra.</li>
+    <li><strong>Ambele părți semnate</strong>: talentele și brandurile sunt deja în grup.</li>
+    <li><strong>Trei roți care se învârt una pe alta</strong>: banii aduc talente, talentele aduc date, datele aduc rezultate, rezultatele aduc bani.</li>
+    <li><strong>Coeficientul FAIMA</strong>: punctele strânse aici nu se mută în altă parte.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Frazele de ținut minte</h2>
+  <ul class="text">
+    <li>„Lansează pe FAIMA.”</li>
+    <li>„Talentele semnează ca să aibă acces la branduri. Brandurile semnează ca să aibă acces la talente. Grupul e la mijloc.”</li>
+    <li>„Un brief. Patru lumi. O singură tabelă.”</li>
+    <li>„Azi, deciziile din industrie se iau pe intuiție. În FAIMA, le ia publicul, în fiecare zi.”</li>
+    <li>„Fiecare lansare face FAIMA mai bogată, mai puternică și mai deșteaptă. În același timp.”</li>
+    <li>„Beach, Please! aduce lumea în România cinci zile pe an. FAIMA aduce banii internetului în România în fiecare zi.”</li>
+  </ul>
+  <p class="note">Documentul complet, cu cifre, surse, demo și întrebări grele: FAIMA Master.</p>
+</section>
+
+</div>

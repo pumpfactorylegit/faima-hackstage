@@ -1,0 +1,27 @@
+ECOU
+Muzică originală pentru FAIMA · 90 s · stereo 48 kHz · float 32
+
+Fișierul music.wav începe pe primul cadru. Include orchestra, corul fără cuvinte și reacția sonoră a tribunelor. Toate sunt sintetizate din cod. Fragmentele artiștilor, vocea, sunetele aplicației și doza se adaugă separat la mixaj.
+
+Două note, la și mi, deschid întrebarea. Același interval revine la răsturnarea din duel și deschide imnul Galei. Pe siglă, orchestra lasă din nou loc celor două note.
+
+Repere în secunde
+  0,000    Puls și mecanismul cronometrului
+  3,837    Impact la apariția siglei
+  5,200    Intrarea brandului
+ 14,790    Pauză pentru cele patru fragmente muzicale
+ 20,050    Răspunsul publicului
+ 23,775    Oprire scurtă la mesajul despre drepturi
+ 26,890    Cele trei soluții și oferta
+ 38,770    Accelerare pe gesturile fanilor
+ 44,370    Liniște pentru diferența de șase puncte
+ 45,865    Acord major și explozia tribunelor
+ 48,780    Rezultatele campaniei
+ 61,946    Pauză de respirație la veniturile FAIMA
+ 68,126    Global Records
+ 74,040    Sezonul și urcarea spre premiile anului
+ 78,888    Intrarea corului și a orchestrei la Gală
+ 84,888    Rezoluția pe siglă
+ 88,150    Liniște pentru întrebarea finală
+
+Pentru o nouă randare, rulați python3 music.py cu NumPy, SciPy și FFmpeg disponibil în PATH. Codul folosește instrumentele procedurale ale proiectului FAIMA, cu partitură, orchestrație și percuție noi.

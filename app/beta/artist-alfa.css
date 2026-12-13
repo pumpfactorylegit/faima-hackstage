@@ -1,0 +1,138 @@
+/* Fable, alfa: „Ce ai de făcut” pe telefonul artistului. */
+.phone.talent .todo{display:grid;gap:12px;border:1px solid var(--line);border-radius:18px;background:#ffffff0b;padding:18px;text-align:left}
+.phone.talent .todo>small{letter-spacing:.08em;text-transform:uppercase;color:var(--second);font-weight:700;font-size:12px}
+.phone.talent .todo .todoNow{font-size:17px;line-height:1.3;color:#fff;font-weight:600;margin:0}
+.phone.talent .todo ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.phone.talent .todo li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;opacity:.6}
+.phone.talent .todo li[data-now=true]{opacity:1}
+.phone.talent .todo li[data-done=true]{opacity:.82}
+.phone.talent .todo li>b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:700;border:1px solid var(--line);color:#fff}
+.phone.talent .todo li[data-now=true]>b{background:var(--main);border-color:var(--main);color:#0a0a11}
+.phone.talent .todo li[data-done=true]>b{background:#ffffff26}
+.phone.talent .todo strong{display:block;font-size:16px;line-height:1.25;color:#fff;font-weight:700}
+.phone.talent .todo span{display:block;font-size:14px;line-height:1.38;color:var(--muted);margin-top:3px}
+.phone.talent .todo[data-compact=true]{padding:14px}
+
+/* Fable, alfa: „Ce aduce fiecare artist” pe telefonul brandului, în duel. */
+.phone .bring{display:grid;gap:14px;border:1px solid var(--line);border-radius:18px;background:#ffffff0b;padding:18px;text-align:left}
+.phone .bring>small{letter-spacing:.08em;text-transform:uppercase;font-size:12px;color:var(--muted)}
+.phone .bring>small:first-child{color:#fff;font-weight:700}
+.phone .bring>div{display:grid;gap:6px}
+.phone .bring .bringHead{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.phone .bring strong{font-size:16px;color:#fff;font-weight:700}
+.phone .bring b{font-size:18px;color:#fff;font-weight:700;white-space:nowrap}
+.phone .bring b small{font-size:12px;font-weight:500;color:var(--muted)}
+.phone .bring i{display:block;height:6px;border-radius:6px;background:var(--signal,var(--main,#ff3a59));transition:width .6s ease}
+.phone .bring span{font-size:13px;line-height:1.35;color:var(--muted)}
+
+/* Fable, alfa: ghidul prezentării, pe proiector. */
+.guide{position:fixed;left:0;right:0;bottom:0;z-index:900;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding:12px 28px 13px;background:linear-gradient(180deg,#07070ce6,#07070c);border-top:1px solid #ffffff2e;color:#fff}
+.guide>b{font:400 34px/1 var(--title);color:var(--signal,#ff3a59);min-width:52px}
+.guide h2{font:400 36px/1.04 var(--title);margin:0;color:#fff;text-transform:none}
+.guide p{margin:4px 0 0;font-size:16px;line-height:1.25;color:#d6d4de}
+.guide small{display:block;font-size:10.5px;color:#9c9aa8;margin-top:4px}
+.guide .guideGo{display:flex;gap:10px;align-items:center}
+.guide input{width:340px;max-width:34vw;height:46px;border-radius:13px;border:1px solid #ffffff3a;background:#ffffff12;color:#fff;padding:0 14px;font-size:15px}
+.guide input::placeholder{color:#a9a7b5}
+.guide button{height:48px;padding:0 22px;border-radius:14px;border:0;background:#fff;color:#0a0a11;font-weight:700;font-size:16px;display:inline-flex;gap:8px;align-items:center;cursor:pointer;white-space:nowrap}
+.guide button svg{width:18px;height:18px}
+.guide button.alt{background:#ffffff1a;color:#fff;border:1px solid #ffffff38;font-weight:600}
+.guide button:disabled{opacity:.5}
+.guide button.guideHide{background:transparent;color:#8d8b99;height:auto;padding:4px 4px;font-weight:500;font-size:12px}
+.guidePill{position:fixed;right:16px;bottom:12px;z-index:900;height:30px;padding:0 14px;border-radius:15px;border:1px solid #ffffff38;background:#07070ce0;color:#fff;font-size:12px;cursor:pointer}
+.theatre:has(.guide) .credits{visibility:hidden}
+@media (max-width:900px){.guide,.guidePill{display:none}}
+
+/* Fable, alfa: chenarul cu săgeată al ghidului, lipit de locul în care se întâmplă pasul. */
+.guideRing{position:fixed;z-index:880;border:3px solid var(--signal,#ff3a59);border-radius:38px;pointer-events:none;box-shadow:0 0 0 6px color-mix(in srgb,var(--signal,#ff3a59) 24%,transparent),0 0 70px color-mix(in srgb,var(--signal,#ff3a59) 42%,transparent);animation:guidePulse 1.5s ease-in-out infinite,guideIn .5s cubic-bezier(.2,.9,.2,1) both;transition:left .4s,top .4s,width .4s,height .4s}
+.guideRing span{position:absolute;left:50%;top:-19px;transform:translateX(-50%);background:var(--signal,#ff3a59);color:#fff;font-weight:700;font-size:15px;line-height:1;padding:9px 16px;border-radius:16px;white-space:nowrap;box-shadow:0 6px 20px #0008}
+@keyframes guidePulse{50%{box-shadow:0 0 0 13px color-mix(in srgb,var(--signal,#ff3a59) 12%,transparent),0 0 90px color-mix(in srgb,var(--signal,#ff3a59) 55%,transparent)}}
+@keyframes guideIn{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+@media (max-width:900px){.guideRing{display:none}}
+
+/* Fable, alfa: tutorialul de pe proiector. Mesajul mare de început, titlul care „lovește” la fiecare pas, reflectorul. */
+.guideHero{position:fixed;inset:0;z-index:890;display:grid;place-items:center;background:#05060ad9}
+.guideHero>div{border:3px solid var(--signal,#ff3a59);border-radius:40px;padding:56px 76px 52px;text-align:center;background:#0a0a11;max-width:min(1180px,88vw);box-shadow:0 0 0 8px color-mix(in srgb,var(--signal,#ff3a59) 22%,transparent),0 0 140px color-mix(in srgb,var(--signal,#ff3a59) 45%,transparent);animation:guidePulse 1.6s ease-in-out infinite,guideIn .55s cubic-bezier(.2,.9,.2,1) both}
+.guideHero small{display:block;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal,#ff3a59);font-weight:700;margin-bottom:18px}
+.guideHero h1{font:400 clamp(60px,7.4vw,118px)/1 var(--title);color:#fff;margin:0;text-wrap:balance}
+.guideHero p{font-size:24px;line-height:1.3;color:#d6d4de;margin:20px 0 34px}
+.guideHero button{height:68px;padding:0 34px;border-radius:20px;border:0;background:#fff;color:#0a0a11;font-weight:800;font-size:23px;cursor:pointer;display:inline-flex;align-items:center;gap:14px}
+.guideHero kbd,.guide kbd{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:8px;background:#0a0a11;color:#fff;font:700 16px/1 system-ui,sans-serif}
+.guide kbd{min-width:24px;height:24px;font-size:13px;border-radius:7px}
+.guideBam{position:fixed;left:50%;top:44%;z-index:895;pointer-events:none;text-align:center;width:max-content;max-width:86vw;animation:guideBam 1.7s cubic-bezier(.2,.9,.2,1) both}
+.guideBam h1{font:400 clamp(46px,5.6vw,92px)/1.02 var(--title);color:#fff;margin:0;padding:26px 46px 24px;border:3px solid var(--signal,#ff3a59);border-radius:30px;background:#0a0a11f5;text-wrap:balance;box-shadow:0 0 0 7px color-mix(in srgb,var(--signal,#ff3a59) 22%,transparent),0 0 110px color-mix(in srgb,var(--signal,#ff3a59) 50%,transparent)}
+@keyframes guideBam{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}11%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}19%{transform:translate(-50%,-50%) scale(1)}70%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,150%) scale(.45)}}
+.guideRing{box-shadow:0 0 0 6px color-mix(in srgb,var(--signal,#ff3a59) 26%,transparent),0 0 0 200vmax #04050a80,0 0 70px color-mix(in srgb,var(--signal,#ff3a59) 45%,transparent);transition:left .5s cubic-bezier(.2,.9,.2,1),top .5s cubic-bezier(.2,.9,.2,1),width .5s cubic-bezier(.2,.9,.2,1),height .5s cubic-bezier(.2,.9,.2,1)}
+.guideRing[data-tight=true]{border-radius:20px}
+@keyframes guidePulse{50%{box-shadow:0 0 0 13px color-mix(in srgb,var(--signal,#ff3a59) 13%,transparent),0 0 0 200vmax #04050a80,0 0 95px color-mix(in srgb,var(--signal,#ff3a59) 58%,transparent)}}
+.guideHero>div{animation-name:guideHeroPulse,guideIn}
+@keyframes guideHeroPulse{50%{box-shadow:0 0 0 16px color-mix(in srgb,var(--signal,#ff3a59) 12%,transparent),0 0 170px color-mix(in srgb,var(--signal,#ff3a59) 60%,transparent)}}
+.guideRing span{font-size:17px;padding:10px 18px;top:-22px}
+@media (max-width:900px){.guideHero,.guideBam{display:none}}
+
+/* Fable, alfa: scena se mută pe telefonul activ. În repaus: brandul în stânga, artistul în dreapta.
+   Când se folosește un telefon, DOAR el rămâne: urcă în mijlocul ecranului, mare; restul dispare. Apoi se întoarce. */
+@media (min-width:901px){
+.theatre .trio .handset{transition:transform .6s cubic-bezier(.2,1.25,.3,1),opacity .35s ease}
+.theatre .trio .core{transition:opacity .35s ease,transform .5s ease}
+.theatre[data-stage=brand] .trio .handset[data-side=brand],.theatre[data-stage=artist] .trio .handset[data-side=artist]{transform-origin:50% 50%;z-index:6;filter:drop-shadow(0 30px 80px #000c)}
+.theatre[data-stage=brand] .trio .handset[data-side=brand]{transform:translate(35.5vw,-3.2vh) scale(1.03)}
+.theatre[data-stage=artist] .trio .handset[data-side=artist]{transform:translate(-35.5vw,-3.2vh) scale(1.03)}
+.theatre[data-stage=brand] .trio .handset[data-side=artist]{transform:translateX(14vw) scale(.8);opacity:0;pointer-events:none}
+.theatre[data-stage=artist] .trio .handset[data-side=brand]{transform:translateX(-14vw) scale(.8);opacity:0;pointer-events:none}
+.theatre[data-stage=brand] .trio .core,.theatre[data-stage=artist] .trio .core{opacity:0;transform:scale(.9);pointer-events:none}
+.theatre[data-stage=brand] header.onair,.theatre[data-stage=artist] header.onair{opacity:.25;transition:opacity .35s ease}
+}
+
+/* Fable, alfa: deschiderea. Întâi logo-ul FAIMA, mare; apoi urcă și lasă loc mesajului. */
+.guideHero{grid-template-rows:auto}
+.guideHero>div.guideLogo{position:absolute;z-index:2;left:50%;top:50%;display:flex;align-items:center;gap:22px;border:0;padding:0;background:none;box-shadow:none;max-width:none;color:#fff;animation:guideLogo 2.1s cubic-bezier(.2,.9,.2,1) both}
+.guideLogo svg{width:118px;height:118px;color:var(--signal,#ff3a59)}
+.guideLogo b{font:400 150px/1 var(--title);letter-spacing:.01em}
+@keyframes guideLogo{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}28%{transform:translate(-50%,-50%) scale(1)}66%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:1;transform:translate(-50%,-44vh) scale(.34)}}
+.guideHero>div.guideCard{animation:guideHeroPulse 1.6s ease-in-out 2s infinite,guideCardIn .6s cubic-bezier(.2,.9,.2,1) 1.45s both}
+@keyframes guideCardIn{from{opacity:0;transform:translateY(40px) scale(.92)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.guideLogo,.guideCard,.guideBam,.guideRing{animation-duration:.01s!important;animation-delay:0s!important}}
+
+/* Fable, alfa: o singură regulă pe scenă. Chenarul luminos E butonul: se apasă pe el sau pe săgeata dreapta. */
+button.guideRing{background:none;padding:0;margin:0;font:inherit;color:inherit;appearance:none;display:block}
+.guideRing[data-press=true]{pointer-events:auto;cursor:pointer}
+.guideRing[data-press=true]:hover{background:#ffffff14}
+.guideRing span{font-size:19px;font-weight:600;padding:12px 22px;top:-26px;border-radius:18px;animation:guideBounce .65s ease-in-out infinite alternate}
+.guideRing span b{font-weight:800;letter-spacing:.01em;text-transform:uppercase}
+@keyframes guideBounce{from{transform:translate(-50%,0)}to{transform:translate(-50%,-9px)}}
+.guide p .guideHint{display:inline;font:inherit;font-weight:700;color:#fff}
+.guide{max-height:150px;overflow:hidden}
+.guide button.main{height:58px;padding:0 26px;font-size:19px;border-radius:16px;animation:guideMain 1.2s ease-in-out infinite}
+@keyframes guideMain{50%{box-shadow:0 0 0 9px #ffffff2e}}
+
+/* Săgeata chenarului: un vârf sub etichetă, care arată exact spre lucrul de apăsat. */
+.guideRing span::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:12px solid transparent;border-top-color:var(--signal,#ff3a59);border-bottom:0}
+.guideRing span{top:-58px;z-index:2}
+.guideRing[data-tight=true]{border-width:4px}
+
+/* Alegerile se fac pe telefoane; mijlocul rămâne liber pentru duel. La idei, mijlocul păstrează doar titlul și săgeata spre telefon. */
+.theatre[data-step="3"] .briefing .wall{display:none}
+/* Când telefonul rămâne la locul lui, chenarul nu mai întunecă restul: mijlocul și săgeata lui rămân luminoase. */
+.guideRing[data-soft=true]{box-shadow:0 0 0 6px color-mix(in srgb,var(--signal,#ff3a59) 30%,transparent),0 0 60px color-mix(in srgb,var(--signal,#ff3a59) 55%,transparent);animation-name:guideSoft,guideIn}
+@keyframes guideSoft{50%{box-shadow:0 0 0 14px color-mix(in srgb,var(--signal,#ff3a59) 14%,transparent),0 0 90px color-mix(in srgb,var(--signal,#ff3a59) 70%,transparent)}}
+
+/* Trecerea de la brand la artist: oferta zboară prin mijlocul scenei, de la telefonul din stânga la cel din dreapta. */
+.guideFly{position:fixed;top:44%;left:30vw;z-index:885;display:flex;align-items:center;gap:14px;pointer-events:none;animation:guideFly 1.5s cubic-bezier(.4,0,.2,1) infinite}
+.guideFly b{font:400 44px/1 var(--title);color:#fff;text-transform:uppercase;letter-spacing:.02em}
+.guideFly i{display:block;width:150px;height:8px;border-radius:8px;background:linear-gradient(90deg,transparent,var(--signal,#ff3a59));position:relative}
+.guideFly i::after{content:"";position:absolute;right:-18px;top:50%;transform:translateY(-50%);border:17px solid transparent;border-left-color:var(--signal,#ff3a59);border-right:0}
+@keyframes guideFly{0%{transform:translateX(-6vw);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateX(30vw);opacity:0}}
+@media (max-width:900px){.guideFly{display:none}}
+
+/* Plasa de siguranță: dacă la un pas nu există chenar pe ecran, „Apasă aici” arată spre butonul din bandă. Nu rămâi niciodată fără țintă. */
+.guideHere{position:fixed;right:118px;bottom:92px;z-index:905;pointer-events:none;background:var(--signal,#ff3a59);color:#fff;font-size:19px;padding:12px 22px;border-radius:18px;box-shadow:0 6px 20px #0008;animation:guideHereBounce .65s ease-in-out infinite alternate}
+.guideHere b{font-weight:800;text-transform:uppercase;letter-spacing:.01em}
+.guideHere::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:12px solid transparent;border-top-color:var(--signal,#ff3a59);border-bottom:0}
+@keyframes guideHereBounce{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@media (max-width:900px){.guideHere{display:none}}
+
+/* La idei: chenarul cuprinde tot telefonul, nu acoperă nimic și nu oprește atingerile; o bandă de lumină trece de sus în jos peste idei. */
+.guideRing[data-sweep=true]{pointer-events:none;overflow:visible}
+.guideRing[data-sweep=true]::before{content:"";position:absolute;left:6px;right:6px;top:12%;height:16%;border-radius:22px;border:3px solid var(--signal,#ff3a59);background:color-mix(in srgb,var(--signal,#ff3a59) 18%,transparent);animation:guideSweep 2.4s cubic-bezier(.5,0,.3,1) 2 both}
+@keyframes guideSweep{0%{top:30%;opacity:0}10%{opacity:1}30%{top:30%}45%{top:48%}60%{top:66%}85%{top:78%;opacity:1}100%{top:78%;opacity:0}}

@@ -87,11 +87,90 @@
     font-weight: 700;
   }
   & .juryBrand .chosen svg { width: 19px; height: 19px; }
-  & .juryBrand[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--gold); }
   & .juryBrand:focus-visible { outline: 3px solid white; outline-offset: 3px; }
   @media (hover: hover) {
     & .juryBrand:enabled:hover .backdrop { scale: 1.09; }
-    & .juryBrand:enabled:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px white; }
+    & .juryBrand:enabled:hover:not([aria-pressed="true"]) { transform: translateY(-3px); box-shadow: 0 0 0 2px white; }
+  }
+  & .home:has(.juryBrand[aria-pressed=true]) :is(.hub, .juryBrand) { animation: none; }
+  & .juryGrid:has([aria-pressed=true]) .juryBrand[aria-pressed=false]:not(:hover, :focus-visible) {
+    filter: saturate(.62) brightness(.77);
+  }
+  & .juryBrand[aria-pressed=true] {
+    z-index: 1;
+    box-shadow: 0 0 0 4px var(--gold), 0 0 22px #ffda8766, 0 8px 36px #0007;
+  }
+  & .juryBrand[aria-pressed=true] .backdrop { scale: 1.075; }
+  & .juryBrand[aria-pressed=true] .chosen {
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 12px #0007;
+  }
+  & .home .replace.inline, & .brandEntry {
+    scroll-margin-block: 18px;
+    border-radius: 16px;
+    margin-bottom: clamp(12px, 1.6dvh, 22px);
+    padding: 9px 10px 9px clamp(14px, 1.6vw, 25px);
+    background: linear-gradient(105deg, color-mix(in srgb, var(--signal) 24%, var(--surface)), var(--surface) 66%);
+    border: 1px solid color-mix(in srgb, var(--signal) 22%, var(--line));
+  }
+  & .home .replace.inline { gap: 8px; }
+  & .home .replace.inline b { min-width: 0; overflow-wrap: anywhere; margin-right: auto; }
+  & .home .replace.inline button { padding: 0 14px; border-radius: 10px; }
+  & .home .replace.inline .accent { background: var(--gold); color: var(--night); }
+  & .brandEntry {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 1.45vw, 24px);
+    animation: juryReveal .42s var(--ease);
+  }
+  & .brandEntry .wave { flex: 0 0 clamp(58px, 5vw, 84px); gap: 2px; height: 36px; }
+  & .brandEntry p {
+    min-width: 0;
+    font: 400 clamp(23px, 2.15vw, 36px)/1.21 var(--title);
+    color: white;
+    text-wrap: balance;
+  }
+  & .brandEntry strong { color: var(--gold); font-weight: inherit; }
+  & .brandEntry a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(14px, 1.8vw, 32px);
+    margin-left: auto;
+    flex-shrink: 0;
+    min-height: clamp(48px, 5.65dvh, 62px);
+    padding: 0 clamp(18px, 1.5vw, 26px);
+    border-radius: 11px;
+    color: var(--night);
+    background: var(--gold);
+    font-size: clamp(17px, 1.25vw, 22px);
+    font-weight: 800;
+  }
+  & .brandEntry a:hover { background-color: white; }
+  & .home:has(.brandEntry) .mainstage {
+    color: var(--gold);
+    background: var(--surface);
+  }
+  & .home:has(.brandEntry) .mainstage :is(.wave, small) { color: inherit; }
+  @media (max-width: 680px) {
+    & .brandEntry {
+      display: grid;
+      grid-template-columns: 39px minmax(0, 1fr);
+      padding: 14px 12px 12px;
+      gap: 12px;
+    }
+    & .brandEntry a { grid-column: 1 / -1; margin: 0; min-height: 52px; }
+    & .brandEntry .wave { height: 32px; gap: 1px; }
+    & .home .replace.inline { padding: 12px; }
+    & .home .replace.inline b { flex-basis: 100%; }
+    & .home .replace.inline button { padding-inline: 8px; flex-grow: 1; }
+    & .home .juryBrand[aria-pressed=true] { box-shadow: 0 0 0 3px var(--gold), 0 0 18px #ffda8759; }
+    & .home :is(.status, .juryBrand strong, .passname h2) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+    & .home .tools { flex-wrap: wrap; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    & .brandEntry, & .brandEntry .wave i { animation: none; }
   }
   & .pass.artist .artlink > .still { position: absolute; inset: 0; z-index: -1; }
   & .pass.artist .still:after {
@@ -117,6 +196,10 @@
   }
   @media (max-width: 1150px) {
     & .juryGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 761px) and (max-width: 980px) {
+    & .home .pass .stub { height: 104px; }
+    & .home .mainstage .wave { width: 23%; }
   }
   @media (max-width: 680px) {
     & .juryHeading { margin-top: 15px; flex-wrap: wrap; gap: 7px; }
@@ -329,12 +412,6 @@
     & .home .juryHeading { margin-bottom: 10px; }
     & .home .juryGrid { margin-bottom: 14px; gap: 10px; }
     & .home .juryBrand { padding: 11px 14px; min-height: 128px; }
-    & .home .juryBrand[data-id="banca-transilvania"] strong {
-      letter-spacing: -.04em;
-      white-space: nowrap;
-      transform-origin: left bottom;
-      transform: scaleX(.86);
-    }
     & .home .juryBrand .brandLogo { height: 44px; }
     & .home .juryBrand .chosen { font-size: 11px; }
     & .home .juryBrand .coke { width: 132px; }
@@ -343,4 +420,38 @@
     & .home .passname .brandLogo { height: 48px; }
     & .home .desks > a { padding-block: 7px; }
   }
+  @media (min-width: 1151px) {
+    & .home .juryBrand[data-id="banca-transilvania"] strong {
+      font-size: min(2.67vw, 51px);
+      letter-spacing: -.03em;
+    }
+    & .home:has(.brandEntry) .juryGrid { margin-bottom: 1.7dvh; }
+    & .home:has(.brandEntry) .juryBrand { min-height: clamp(115px, 15.5dvh, 210px); }
+    & .home:has(.brandEntry) .passes .pass { height: clamp(210px, 28.5dvh, 365px); }
+    & .home:has(.brandEntry) .desks { margin-top: 1.2dvh; }
+    & .home:has(.brandEntry) .tools { padding-block: 7px; }
+  }
+  @media (min-width: 1151px) and (max-height: 820px) {
+    & .home:has(.brandEntry) .juryHeading h1 { font-size: 37px; }
+    & .home:has(.brandEntry) .juryBrand { padding-block: 8px; gap: 5px; }
+    & .home:has(.brandEntry) .juryBrand strong { font-size: min(2.65vw, 38px); }
+    & .home .brandEntry { padding-block: 6px; margin-bottom: 10px; }
+    & .home .brandEntry a { min-height: 44px; }
+    & .home:has(.brandEntry) .pass .stub { height: 96px; }
+  }
+  @media (max-width: 430px) {
+    & .home .pass.artist .stub { padding-inline: 3px; }
+    & .home .pass.artist .stub select {
+      padding: 0 16px 0 5px;
+      font-size: clamp(12px, 3.8vw, 16px);
+      text-align: left;
+      background-position: right 9px center, right 4px center;
+    }
+  }
+  @media (max-width: 355px) {
+    & .home .juryHeading h1 { font-size: 28px; }
+    & .home .juryHeading .addBrand { padding-inline: 10px; }
+    & .home .juryBrand .brandLogo { max-width: 65%; }
+  }
 }
+
