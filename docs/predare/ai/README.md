@@ -43,6 +43,12 @@ Regula noastră: **nicio idee nu se propune înainte să verificăm pe web că n
   - Fable a fost blocat până la 06:00, iar A a preluat atunci integrarea;
   - A a ieșit din schemă dimineața, iar Fable a preluat predarea.
 - **Doar sesiunile A**, exportate brut (cu ieșirea instrumentelor), au aproximativ 68 MB de conversație: 6 sesiuni, de la ideație la predare. Fișierele de aici sunt doar conversația, fără ieșirile instrumentelor.
+- **Cifre măsurate pe laptopul B** (din transcrierile Claude Code, 11–13 dec, fără laptopul A și fără Codex):
+  - 19 sesiuni și 478 de mesaje scrise de om;
+  - Fable 5.2: aproximativ 790 de milioane de tokeni procesați (5,2 milioane scriși de model, 11,8 milioane de context nou, 773 de milioane de context recitit din cache);
+  - Opus 5.5, pe același laptop, la ideație: aproximativ 33 de milioane de tokeni procesați.
+- **Astra (Codex):** 104 fișiere de sesiune în cele trei zile.
+- **Predările prin zipuri:** 128 de zipuri de lucru numite pe oră au rămas pe laptopul B, toate trimise între agenți (32 `faima-C`, 14 `faima-B`, peste 20 `pentru-Astra` și `pentru-Fable`, plus `FABLE-integrat`, `faima-A` și `ASTRA-runda`). Fiecare zip avea un fișier „citește întâi” cu ce s-a schimbat și ce urmează; `scripts/merge-from.sh` prelua din zip doar folderele agentului care l-a trimis, ca nimeni să nu calce peste munca altuia.
 - **Rezultatul:** de la primul fișier de cod (sâmbătă, 14:34) la produsul final predat (duminică dimineața) au trecut sub 20 de ore. În acest timp am făcut:
   - o aplicație web completă, sincronizată pe telefoane și proiector;
   - 8 branduri cu aplicațiile lor și 36 de artiști;
@@ -56,10 +62,10 @@ Regula noastră: **nicio idee nu se propune înainte să verificăm pe web că n
 | `a-claude-opus-5-5-idea-ie-strategia-faima-11-dec.md` | A · strategia FAIMA pentru HACKSTAGE |
 | `a-claude-opus-5-5-idea-ie-master-prompt-11-dec.md` | A · master prompt-ul pentru agenți |
 | `a-claude-opus-5-5-idea-ie-campionatul-aten-iei-11-dec.md` | A · ideația: campionatul atenției |
+| `a-claude-opus-5-5-idea-ie-concept-review-11-dec.md` | A · ideația: review-ul conceptului |
 | `a-claude-opus-5-5-build-1-12-dec-de-la-10-00.md` | A · build-ul, ziua 1 |
 | `a-claude-opus-5-5-build-2-12-13-dec-noaptea.md` | A · build-ul, noaptea (beta-ul) |
 | `a-claude-opus-5-5-idea-ie-predarea-final-11-13-dec.md` | A · brainstormingul ideii (cu verificările „există deja?”) și predarea de la final |
-| `b-claude-fable-5-2.md` | Fable · se adaugă la predare |
-| `c-astra-6-3-codex.md` | Astra · se adaugă la predare |
-
-O a șaptea sesiune A de ideație („Hackathon app concept review”, 11 dec) se poate adăuga la fel, dacă e timp (limita aplicației: 6 exporturi pe oră).
+| `b-claude-fable-5-2.md` | Fable · 6 sesiuni, de la ideație (12 dec, noaptea) la build, QA și integrare (13 dec) |
+| `c-astra-6-3-codex.md` | Astra · 7 sesiuni de lucru: interfața, designul, trailerul, PDF-ul |
+| `FAIMA-istoric-AI-complet.md` | Toate exporturile de mai sus într-un singur fișier, în ordine: ideația, build-ul A, Fable, Astra |

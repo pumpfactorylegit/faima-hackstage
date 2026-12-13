@@ -4500,7 +4500,7 @@ This session is being continued from a previous conversation that ran out of con
 Summary:
 ## 1. Primary Request and Intent
 
-The user (team MrPLENTY, HACKSTAGE 2026 hackathon, București) runs a multi-agent build of **FAIMA**:
+The user (Victor, team MrPLENTY, HACKSTAGE 2026 hackathon, București) runs a multi-agent build of **FAIMA**:
 - **Laptop A** = me (Opus 5.5, the "second Pro account"), the "brain": data, API, AI, logic, scripts, merges.
 - **Laptop B** = **Fable 5.2**: UI/design. First the stage screens `/stage/*`, now the `/app` UI.
 - **Astra 6.3** = a Codex session (GPT-6.3): documents, scripts, verification. She tests the code on isolated copies and has found real bugs.
