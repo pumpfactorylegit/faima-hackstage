@@ -206,11 +206,11 @@ export function duel(cast: Record<string, { name: string; thumbnail: string | nu
   const climbText = (k: number, fallback: string) => climbs[k]?.[0] ? `urcă pe locul ${climbs[k][0].rank}` : fallback;
   const feed: DuelEvent[] = [
     ...ev(0, row(1), "a postat refrenul provocării"),
-    ...ev(1, row(2), `a postat varianta nouă, cu un vers nou, și conduce: ${de(at(1, 2)?.views ?? 0, "vizualizări")}`, "estimat"),
+    ...ev(1, row(2), (at(1, 2)?.views ?? 0) > 0 ? `a postat varianta nouă, cu un vers nou, și conduce: ${de(at(1, 2)?.views ?? 0, "vizualizări")}` : "a postat varianta nouă, cu un vers nou, și trece în frunte", "estimat"),
     ...ev(2, row(3), "a răspuns cu un clip live din concert"),
     ...ev(3, row(4), "a postat refrenul, acustic"),
-    ...ev(4, row(2), `a primit ${de(at(4, 2)?.continuations ?? 0, "continuări")} de la fani`),
-    ...ev(5, row(3), `ține ritmul: ${de(at(5, 3)?.views ?? 0, "vizualizări")}`, "estimat"),
+    ...ev(4, row(2), (at(4, 2)?.continuations ?? 0) > 0 ? `a primit ${de(at(4, 2)?.continuations ?? 0, "continuări")} de la fani` : "primește primele continuări de la fani"),
+    ...ev(5, row(3), (at(5, 3)?.views ?? 0) > 0 ? `ține ritmul: ${de(at(5, 3)?.views ?? 0, "vizualizări")}` : "ține ritmul", "estimat"),
     ...ev(6, row(1), `${climbText(6, "intră în cursă")}: fanii încep să-i continue refrenul`, "simulat"),
     ...ev(7, row(1), `${climbText(7, "urcă")}: fanii i-au trimis ${de(at(7, 1)?.continuations ?? 0, "continuări")} după un duet și se apropie de ${lead(7).name}: ${fmt(at(7, 1)?.score ?? 0)} față de ${fmt(lead(7).score)} de puncte`, "simulat"),
     ...ev(8, row(1), `trece pe locul 1 cu ${fmt(row(1)?.score ?? 0)} de puncte FAIMA, cele mai multe continuări de la fani. Semnează contractul următor.`, "simulat"),

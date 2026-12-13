@@ -2,8 +2,8 @@
   "provenance": "observat",
   "source": "Feed-ul RSS public YouTube al canalelor oficiale Global Records, citit la fiecare 10 minute",
   "from": "2026-12-12T09:11:28+00:00",
-  "to": "2026-12-13T04:09:01+00:00",
-  "readings": 147,
+  "to": "2026-12-13T04:29:15+00:00",
+  "readings": 151,
   "channels": 36,
   "selection": "Primii 5 artiști după ritmul observat (cel mai rapid clip al fiecăruia), din 36 canale, plus artiștii din demo (AMI, Alex Velea, Irina Rimes, Zodier). Nu e tot rosterul.",
   "limit": "Ritmul nu arată țara publicului și nu se compară cu primele ore ale clipurilor publicate înainte de prima citire.",
@@ -14,8 +14,8 @@
       "title": "Alex Velea - Norii | Official Video",
       "published": "2026-12-09T16:45:37+00:00",
       "firstViews": 81529,
-      "lastViews": 124612,
-      "viewsPerHour": 2272,
+      "lastViews": 124685,
+      "viewsPerHour": 2236,
       "series": [
         {
           "t": "2026-12-12T09:11:28+00:00",
@@ -464,6 +464,14 @@
         {
           "t": "2026-12-13T04:09:01+00:00",
           "v": 124612
+        },
+        {
+          "t": "2026-12-13T04:19:08+00:00",
+          "v": 124612
+        },
+        {
+          "t": "2026-12-13T04:29:15+00:00",
+          "v": 124685
         }
       ]
     },
@@ -473,8 +481,8 @@
       "title": "AMI - Doar un om pe acest Pământ | Official Music Video",
       "published": "2026-12-04T15:59:30+00:00",
       "firstViews": 331635,
-      "lastViews": 348766,
-      "viewsPerHour": 904,
+      "lastViews": 348783,
+      "viewsPerHour": 889,
       "series": [
         {
           "t": "2026-12-12T09:11:28+00:00",
@@ -923,6 +931,14 @@
         {
           "t": "2026-12-13T04:09:01+00:00",
           "v": 348766
+        },
+        {
+          "t": "2026-12-13T04:19:08+00:00",
+          "v": 348770
+        },
+        {
+          "t": "2026-12-13T04:29:15+00:00",
+          "v": 348783
         }
       ]
     },
@@ -932,8 +948,8 @@
       "title": "VESCAN x Andrei Banuta - Old Friend | Official Video",
       "published": "2025-12-08T19:45:28+00:00",
       "firstViews": 27133016,
-      "lastViews": 27137794,
-      "viewsPerHour": 834,
+      "lastViews": 27137854,
+      "viewsPerHour": 798,
       "series": [
         {
           "t": "2026-12-12T22:20:52+00:00",
@@ -1074,157 +1090,14 @@
         {
           "t": "2026-12-13T04:04:32+00:00",
           "v": 27137794
-        }
-      ]
-    },
-    {
-      "artist": "Andrei Bănuță",
-      "videoId": "I9l9iLxFd30",
-      "title": "Andrei Banuta - Vine Craciunul 🎄 Lyric Video",
-      "published": "2026-12-12T10:00:49+00:00",
-      "firstViews": 25612,
-      "lastViews": 30288,
-      "viewsPerHour": 816,
-      "series": [
-        {
-          "t": "2026-12-12T22:20:52+00:00",
-          "v": 25612
         },
         {
-          "t": "2026-12-12T22:31:00+00:00",
-          "v": 25973
+          "t": "2026-12-13T04:14:38+00:00",
+          "v": 27137854
         },
         {
-          "t": "2026-12-12T22:41:06+00:00",
-          "v": 26379
-        },
-        {
-          "t": "2026-12-12T22:51:14+00:00",
-          "v": 26643
-        },
-        {
-          "t": "2026-12-12T23:01:22+00:00",
-          "v": 26814
-        },
-        {
-          "t": "2026-12-12T23:11:29+00:00",
-          "v": 26921
-        },
-        {
-          "t": "2026-12-12T23:21:36+00:00",
-          "v": 26998
-        },
-        {
-          "t": "2026-12-12T23:31:43+00:00",
-          "v": 27051
-        },
-        {
-          "t": "2026-12-12T23:41:50+00:00",
-          "v": 27099
-        },
-        {
-          "t": "2026-12-12T23:51:57+00:00",
-          "v": 27099
-        },
-        {
-          "t": "2026-12-13T00:02:02+00:00",
-          "v": 27299
-        },
-        {
-          "t": "2026-12-13T00:12:09+00:00",
-          "v": 27405
-        },
-        {
-          "t": "2026-12-13T00:22:16+00:00",
-          "v": 27677
-        },
-        {
-          "t": "2026-12-13T00:32:23+00:00",
-          "v": 27902
-        },
-        {
-          "t": "2026-12-13T00:42:31+00:00",
-          "v": 28066
-        },
-        {
-          "t": "2026-12-13T00:52:37+00:00",
-          "v": 28295
-        },
-        {
-          "t": "2026-12-13T01:02:44+00:00",
-          "v": 28435
-        },
-        {
-          "t": "2026-12-13T01:12:50+00:00",
-          "v": 28435
-        },
-        {
-          "t": "2026-12-13T01:22:57+00:00",
-          "v": 28601
-        },
-        {
-          "t": "2026-12-13T01:33:04+00:00",
-          "v": 28866
-        },
-        {
-          "t": "2026-12-13T01:43:10+00:00",
-          "v": 29013
-        },
-        {
-          "t": "2026-12-13T01:53:16+00:00",
-          "v": 29125
-        },
-        {
-          "t": "2026-12-13T02:03:22+00:00",
-          "v": 29125
-        },
-        {
-          "t": "2026-12-13T02:13:29+00:00",
-          "v": 29354
-        },
-        {
-          "t": "2026-12-13T02:23:35+00:00",
-          "v": 29466
-        },
-        {
-          "t": "2026-12-13T02:33:41+00:00",
-          "v": 29466
-        },
-        {
-          "t": "2026-12-13T02:43:47+00:00",
-          "v": 29697
-        },
-        {
-          "t": "2026-12-13T02:53:52+00:00",
-          "v": 29806
-        },
-        {
-          "t": "2026-12-13T03:03:58+00:00",
-          "v": 29881
-        },
-        {
-          "t": "2026-12-13T03:14:04+00:00",
-          "v": 29950
-        },
-        {
-          "t": "2026-12-13T03:24:10+00:00",
-          "v": 30020
-        },
-        {
-          "t": "2026-12-13T03:34:16+00:00",
-          "v": 30020
-        },
-        {
-          "t": "2026-12-13T03:44:21+00:00",
-          "v": 30185
-        },
-        {
-          "t": "2026-12-13T03:54:27+00:00",
-          "v": 30250
-        },
-        {
-          "t": "2026-12-13T04:04:32+00:00",
-          "v": 30288
+          "t": "2026-12-13T04:24:44+00:00",
+          "v": 27137854
         }
       ]
     },
@@ -1234,8 +1107,8 @@
       "title": "❤️",
       "published": "2026-12-12T21:36:12+00:00",
       "firstViews": 132,
-      "lastViews": 5349,
-      "viewsPerHour": 813,
+      "lastViews": 5478,
+      "viewsPerHour": 792,
       "series": [
         {
           "t": "2026-12-12T21:44:06+00:00",
@@ -1392,6 +1265,173 @@
         {
           "t": "2026-12-13T04:09:01+00:00",
           "v": 5349
+        },
+        {
+          "t": "2026-12-13T04:19:08+00:00",
+          "v": 5349
+        },
+        {
+          "t": "2026-12-13T04:29:15+00:00",
+          "v": 5478
+        }
+      ]
+    },
+    {
+      "artist": "Andrei Bănuță",
+      "videoId": "I9l9iLxFd30",
+      "title": "Andrei Banuta - Vine Craciunul 🎄 Lyric Video",
+      "published": "2026-12-12T10:00:49+00:00",
+      "firstViews": 25612,
+      "lastViews": 30382,
+      "viewsPerHour": 787,
+      "series": [
+        {
+          "t": "2026-12-12T22:20:52+00:00",
+          "v": 25612
+        },
+        {
+          "t": "2026-12-12T22:31:00+00:00",
+          "v": 25973
+        },
+        {
+          "t": "2026-12-12T22:41:06+00:00",
+          "v": 26379
+        },
+        {
+          "t": "2026-12-12T22:51:14+00:00",
+          "v": 26643
+        },
+        {
+          "t": "2026-12-12T23:01:22+00:00",
+          "v": 26814
+        },
+        {
+          "t": "2026-12-12T23:11:29+00:00",
+          "v": 26921
+        },
+        {
+          "t": "2026-12-12T23:21:36+00:00",
+          "v": 26998
+        },
+        {
+          "t": "2026-12-12T23:31:43+00:00",
+          "v": 27051
+        },
+        {
+          "t": "2026-12-12T23:41:50+00:00",
+          "v": 27099
+        },
+        {
+          "t": "2026-12-12T23:51:57+00:00",
+          "v": 27099
+        },
+        {
+          "t": "2026-12-13T00:02:02+00:00",
+          "v": 27299
+        },
+        {
+          "t": "2026-12-13T00:12:09+00:00",
+          "v": 27405
+        },
+        {
+          "t": "2026-12-13T00:22:16+00:00",
+          "v": 27677
+        },
+        {
+          "t": "2026-12-13T00:32:23+00:00",
+          "v": 27902
+        },
+        {
+          "t": "2026-12-13T00:42:31+00:00",
+          "v": 28066
+        },
+        {
+          "t": "2026-12-13T00:52:37+00:00",
+          "v": 28295
+        },
+        {
+          "t": "2026-12-13T01:02:44+00:00",
+          "v": 28435
+        },
+        {
+          "t": "2026-12-13T01:12:50+00:00",
+          "v": 28435
+        },
+        {
+          "t": "2026-12-13T01:22:57+00:00",
+          "v": 28601
+        },
+        {
+          "t": "2026-12-13T01:33:04+00:00",
+          "v": 28866
+        },
+        {
+          "t": "2026-12-13T01:43:10+00:00",
+          "v": 29013
+        },
+        {
+          "t": "2026-12-13T01:53:16+00:00",
+          "v": 29125
+        },
+        {
+          "t": "2026-12-13T02:03:22+00:00",
+          "v": 29125
+        },
+        {
+          "t": "2026-12-13T02:13:29+00:00",
+          "v": 29354
+        },
+        {
+          "t": "2026-12-13T02:23:35+00:00",
+          "v": 29466
+        },
+        {
+          "t": "2026-12-13T02:33:41+00:00",
+          "v": 29466
+        },
+        {
+          "t": "2026-12-13T02:43:47+00:00",
+          "v": 29697
+        },
+        {
+          "t": "2026-12-13T02:53:52+00:00",
+          "v": 29806
+        },
+        {
+          "t": "2026-12-13T03:03:58+00:00",
+          "v": 29881
+        },
+        {
+          "t": "2026-12-13T03:14:04+00:00",
+          "v": 29950
+        },
+        {
+          "t": "2026-12-13T03:24:10+00:00",
+          "v": 30020
+        },
+        {
+          "t": "2026-12-13T03:34:16+00:00",
+          "v": 30020
+        },
+        {
+          "t": "2026-12-13T03:44:21+00:00",
+          "v": 30185
+        },
+        {
+          "t": "2026-12-13T03:54:27+00:00",
+          "v": 30250
+        },
+        {
+          "t": "2026-12-13T04:04:32+00:00",
+          "v": 30288
+        },
+        {
+          "t": "2026-12-13T04:14:38+00:00",
+          "v": 30382
+        },
+        {
+          "t": "2026-12-13T04:24:44+00:00",
+          "v": 30382
         }
       ]
     },
@@ -1401,8 +1441,8 @@
       "title": "asa nu :)))) #conert #zodier #buzau #amuzant #fyromania",
       "published": "2026-12-10T16:00:08+00:00",
       "firstViews": 33533,
-      "lastViews": 46917,
-      "viewsPerHour": 706,
+      "lastViews": 46924,
+      "viewsPerHour": 694,
       "series": [
         {
           "t": "2026-12-12T09:11:28+00:00",
@@ -1851,6 +1891,14 @@
         {
           "t": "2026-12-13T04:09:01+00:00",
           "v": 46917
+        },
+        {
+          "t": "2026-12-13T04:19:08+00:00",
+          "v": 46919
+        },
+        {
+          "t": "2026-12-13T04:29:15+00:00",
+          "v": 46924
         }
       ]
     },
@@ -1860,8 +1908,8 @@
       "title": "Irina Rimes - Picătura chinezească",
       "published": "2026-11-12T16:59:34+00:00",
       "firstViews": 847513,
-      "lastViews": 856485,
-      "viewsPerHour": 473,
+      "lastViews": 856492,
+      "viewsPerHour": 465,
       "series": [
         {
           "t": "2026-12-12T09:11:28+00:00",
@@ -2306,6 +2354,14 @@
         {
           "t": "2026-12-13T04:09:01+00:00",
           "v": 856485
+        },
+        {
+          "t": "2026-12-13T04:19:08+00:00",
+          "v": 856492
+        },
+        {
+          "t": "2026-12-13T04:29:15+00:00",
+          "v": 856492
         }
       ]
     }
@@ -2317,8 +2373,8 @@
       "title": "Alex Velea - Norii | Official Video",
       "published": "2026-12-09T16:45:37+00:00",
       "firstViews": 81529,
-      "lastViews": 124612,
-      "viewsPerHour": 2272
+      "lastViews": 124685,
+      "viewsPerHour": 2236
     },
     {
       "artist": "AMI",
@@ -2326,8 +2382,8 @@
       "title": "AMI - Doar un om pe acest Pământ | Official Music Video",
       "published": "2026-12-04T15:59:30+00:00",
       "firstViews": 331635,
-      "lastViews": 348766,
-      "viewsPerHour": 904
+      "lastViews": 348783,
+      "viewsPerHour": 889
     },
     {
       "artist": "Vescan",
@@ -2335,17 +2391,8 @@
       "title": "VESCAN x Andrei Banuta - Old Friend | Official Video",
       "published": "2025-12-08T19:45:28+00:00",
       "firstViews": 27133016,
-      "lastViews": 27137794,
-      "viewsPerHour": 834
-    },
-    {
-      "artist": "Andrei Bănuță",
-      "videoId": "I9l9iLxFd30",
-      "title": "Andrei Banuta - Vine Craciunul 🎄 Lyric Video",
-      "published": "2026-12-12T10:00:49+00:00",
-      "firstViews": 25612,
-      "lastViews": 30288,
-      "viewsPerHour": 816
+      "lastViews": 27137854,
+      "viewsPerHour": 798
     },
     {
       "artist": "INNA",
@@ -2353,8 +2400,17 @@
       "title": "❤️",
       "published": "2026-12-12T21:36:12+00:00",
       "firstViews": 132,
-      "lastViews": 5349,
-      "viewsPerHour": 813
+      "lastViews": 5478,
+      "viewsPerHour": 792
+    },
+    {
+      "artist": "Andrei Bănuță",
+      "videoId": "I9l9iLxFd30",
+      "title": "Andrei Banuta - Vine Craciunul 🎄 Lyric Video",
+      "published": "2026-12-12T10:00:49+00:00",
+      "firstViews": 25612,
+      "lastViews": 30382,
+      "viewsPerHour": 787
     },
     {
       "artist": "Zodier",
@@ -2362,8 +2418,8 @@
       "title": "asa nu :)))) #conert #zodier #buzau #amuzant #fyromania",
       "published": "2026-12-10T16:00:08+00:00",
       "firstViews": 33533,
-      "lastViews": 46917,
-      "viewsPerHour": 706
+      "lastViews": 46924,
+      "viewsPerHour": 694
     },
     {
       "artist": "Minelli",
@@ -2371,8 +2427,8 @@
       "title": "Minelli x florianrus - Ceruri Aurii | Official Video",
       "published": "2026-12-11T09:59:25+00:00",
       "firstViews": 15879,
-      "lastViews": 28913,
-      "viewsPerHour": 687
+      "lastViews": 28942,
+      "viewsPerHour": 677
     },
     {
       "artist": "Alina Eremia",
@@ -2380,8 +2436,8 @@
       "title": "Obsession unlocked❤️ #fyp #genulala #orchestral",
       "published": "2026-12-12T15:27:39+00:00",
       "firstViews": 395,
-      "lastViews": 6249,
-      "viewsPerHour": 482
+      "lastViews": 6298,
+      "viewsPerHour": 473
     },
     {
       "artist": "Irina Rimes",
@@ -2389,8 +2445,8 @@
       "title": "Irina Rimes - Picătura chinezească",
       "published": "2026-11-12T16:59:34+00:00",
       "firstViews": 847513,
-      "lastViews": 856485,
-      "viewsPerHour": 473
+      "lastViews": 856492,
+      "viewsPerHour": 465
     },
     {
       "artist": "Carla's Dreams",
@@ -2398,8 +2454,8 @@
       "title": "Carla's Dreams - Seara asta",
       "published": "2026-11-11T18:22:10+00:00",
       "firstViews": 1089941,
-      "lastViews": 1097929,
-      "viewsPerHour": 421
+      "lastViews": 1097955,
+      "viewsPerHour": 415
     },
     {
       "artist": "Eva Timush",
@@ -2407,8 +2463,8 @@
       "title": "Eva Timush x OSCAR - Fantasy | Official Music Video",
       "published": "2025-07-03T17:00:13+00:00",
       "firstViews": 11481986,
-      "lastViews": 11484007,
-      "viewsPerHour": 353
+      "lastViews": 11484046,
+      "viewsPerHour": 340
     },
     {
       "artist": "EMAA",
@@ -2416,8 +2472,8 @@
       "title": "EMAA - Noaptea | Official Video",
       "published": "2026-01-29T14:17:28+00:00",
       "firstViews": 7116442,
-      "lastViews": 7118161,
-      "viewsPerHour": 300
+      "lastViews": 7118252,
+      "viewsPerHour": 298
     },
     {
       "artist": "HOLY MOLLY",
@@ -2425,8 +2481,8 @@
       "title": "Holy Molly - 5 minute | live -  aproape: lansare",
       "published": "2026-12-09T15:02:30+00:00",
       "firstViews": 50155,
-      "lastViews": 51792,
-      "viewsPerHour": 286
+      "lastViews": 51824,
+      "viewsPerHour": 275
     },
     {
       "artist": "STEFANIA",
@@ -2434,8 +2490,8 @@
       "title": "Experimentul de azi: glass skin🧪",
       "published": "2026-11-13T17:09:48+00:00",
       "firstViews": 39747,
-      "lastViews": 41374,
-      "viewsPerHour": 284
+      "lastViews": 41395,
+      "viewsPerHour": 272
     },
     {
       "artist": "Erika Isac",
@@ -2443,8 +2499,8 @@
       "title": "Erika Isac - Îmi iau greșelile | Official Video",
       "published": "2026-12-11T15:03:45+00:00",
       "firstViews": 21540,
-      "lastViews": 22645,
-      "viewsPerHour": 193
+      "lastViews": 22659,
+      "viewsPerHour": 185
     },
     {
       "artist": "DJ Project",
@@ -2453,7 +2509,7 @@
       "published": "2024-11-20T13:33:09+00:00",
       "firstViews": 14865129,
       "lastViews": 14868288,
-      "viewsPerHour": 167
+      "viewsPerHour": 164
     },
     {
       "artist": "Cezar Guna",
@@ -2461,8 +2517,8 @@
       "title": "Cezar Guna x NOUA UNSPE - XS | Official Video",
       "published": "2024-12-18T15:04:32+00:00",
       "firstViews": 8093929,
-      "lastViews": 8096448,
-      "viewsPerHour": 133
+      "lastViews": 8096457,
+      "viewsPerHour": 131
     },
     {
       "artist": "ANTONIA",
@@ -2470,8 +2526,8 @@
       "title": "💁🏻‍♀️",
       "published": "2026-12-12T21:41:41+00:00",
       "firstViews": 81,
-      "lastViews": 900,
-      "viewsPerHour": 131
+      "lastViews": 925,
+      "viewsPerHour": 128
     },
     {
       "artist": "Olivia Addams",
@@ -2480,7 +2536,7 @@
       "published": "2026-10-23T08:00:18+00:00",
       "firstViews": 95603,
       "lastViews": 97547,
-      "viewsPerHour": 103
+      "viewsPerHour": 101
     },
     {
       "artist": "Gran Error",
@@ -2489,7 +2545,7 @@
       "published": "2026-05-24T08:46:12+00:00",
       "firstViews": 1657915,
       "lastViews": 1658351,
-      "viewsPerHour": 76
+      "viewsPerHour": 72
     },
     {
       "artist": "The Motans",
@@ -2498,7 +2554,7 @@
       "published": "2026-10-27T17:00:06+00:00",
       "firstViews": 555369,
       "lastViews": 556580,
-      "viewsPerHour": 64
+      "viewsPerHour": 63
     },
     {
       "artist": "Florian Rus",
@@ -2507,7 +2563,7 @@
       "published": "2026-12-10T21:44:09+00:00",
       "firstViews": 8,
       "lastViews": 1038,
-      "viewsPerHour": 62
+      "viewsPerHour": 61
     },
     {
       "artist": "Majii",
@@ -2516,7 +2572,7 @@
       "published": "2026-12-12T20:00:10+00:00",
       "firstViews": 399,
       "lastViews": 666,
-      "viewsPerHour": 47
+      "viewsPerHour": 44
     },
     {
       "artist": "SICKOTOY",
@@ -2525,7 +2581,7 @@
       "published": "2026-10-08T16:00:34+00:00",
       "firstViews": 732097,
       "lastViews": 732890,
-      "viewsPerHour": 42
+      "viewsPerHour": 41
     },
     {
       "artist": "YUKA",
@@ -2533,7 +2589,7 @@
       "title": "YUKA x Andrei Ursu - Cu tine vreau să îmbătrânesc | Official Visulizer",
       "published": "2026-11-27T14:02:01+00:00",
       "firstViews": 164464,
-      "lastViews": 164660,
+      "lastViews": 164668,
       "viewsPerHour": 34
     },
     {
@@ -2542,8 +2598,8 @@
       "title": "ADI - Ce ochi albaștri ai | Official Video",
       "published": "2025-10-30T13:32:16+00:00",
       "firstViews": 1707053,
-      "lastViews": 1707191,
-      "viewsPerHour": 24
+      "lastViews": 1707217,
+      "viewsPerHour": 27
     },
     {
       "artist": "Andrei Ursu",
@@ -2551,17 +2607,8 @@
       "title": "Andrei Ursu - La bine, la rău | Videoclip",
       "published": "2026-08-06T14:44:56+00:00",
       "firstViews": 358296,
-      "lastViews": 358387,
-      "viewsPerHour": 16
-    },
-    {
-      "artist": "RANDI",
-      "videoId": "jvnsDT8JHkk",
-      "title": "Randi x Holy Molly - Somnambul | Official Music Video",
-      "published": "2024-06-28T14:58:10+00:00",
-      "firstViews": 3535582,
-      "lastViews": 3535663,
-      "viewsPerHour": 14
+      "lastViews": 358409,
+      "viewsPerHour": 19
     },
     {
       "artist": "KILLA FONIC",
@@ -2570,6 +2617,15 @@
       "published": "2024-09-23T14:13:29+00:00",
       "firstViews": 612290,
       "lastViews": 612543,
+      "viewsPerHour": 13
+    },
+    {
+      "artist": "RANDI",
+      "videoId": "jvnsDT8JHkk",
+      "title": "Randi x Holy Molly - Somnambul | Official Music Video",
+      "published": "2024-06-28T14:58:10+00:00",
+      "firstViews": 3535582,
+      "lastViews": 3535663,
       "viewsPerHour": 13
     },
     {
@@ -2597,7 +2653,7 @@
       "published": "2026-02-17T09:52:32+00:00",
       "firstViews": 26780,
       "lastViews": 26904,
-      "viewsPerHour": 7
+      "viewsPerHour": 6
     },
     {
       "artist": "Bianca Dragomir",
@@ -2615,7 +2671,7 @@
       "published": "2024-10-24T13:32:02+00:00",
       "firstViews": 358055,
       "lastViews": 358076,
-      "viewsPerHour": 4
+      "viewsPerHour": 3
     },
     {
       "artist": "Bastien",

@@ -256,6 +256,18 @@ export function customBrandApp(d: BrandDef): BrandApp {
     { title: `Ultimele 3 secunde`, hook: "Publicul termină refrenul pe platforme.", format: "Refren deschis" },
     { title: `Harta ${n}`, hook: "Fiecare oraș aprinde un punct pe hartă.", format: "Hartă live" },
     { title: `Gala ${n}`, hook: "Punctele din campanie duc spre Gala FAIMA.", format: "Sezon" },
+    { title: `Provocarea ${n}`, hook: "O provocare simplă, pe care fanii o repetă în clipurile lor.", format: "Challenge" },
+    { title: `${n} în 15 secunde`, hook: "Fiecare artist spune povestea brandului în 15 secunde.", format: "Short" },
+    { title: `Culisele ${n}`, hook: "Culisele campaniei, filmate chiar de artiști.", format: "Behind the scenes" },
+    { title: `Versul fanilor`, hook: "Fanii aleg versul care rămâne în campanie.", format: "Refren deschis" },
+    { title: `${n} acasă`, hook: "Artiștii arată brandul în viața lor de zi cu zi.", format: "Vlog" },
+    { title: `Topul ${n}`, hook: "Clasamentul săptămânii, actualizat zilnic pe platforme.", format: "Clasament" },
+    { title: `Primul pas`, hook: "Fiecare artist arată unde a început.", format: "Poveste" },
+    { title: `${n} Unplugged`, hook: "Variante acustice ale refrenului campaniei.", format: "Acustic" },
+    { title: `Weekendul ${n}`, hook: "Două zile, un duel scurt, câștigă comunitatea.", format: "Duel · 2 zile" },
+    { title: `Colaborarea ${n}`, hook: "Doi artiști, un singur clip, două comunități.", format: "Colaborare" },
+    { title: `Reacțiile ${n}`, hook: "Artiștii reacționează la cele mai bune continuări ale fanilor.", format: "Reacții" },
+    { title: `Finala ${n}`, hook: "Ultima zi: cei mai buni doi se întâlnesc în duel.", format: "Finală" },
   ];
   return {
     brand: n,
